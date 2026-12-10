@@ -500,7 +500,7 @@ function sizeRing(){
  }
  SH.step=360/Math.max(SH.n,1);SH.R=Math.max(SH.w*.85,(SH.w/2)/Math.tan(Math.PI/Math.max(SH.n,3))*1.04);
  const sc=$('show');sc.style.setProperty('--w',SH.w+'px');sc.style.setProperty('--h',SH.h+'px');sc.style.setProperty('--per',Math.round(SH.R*1.1+SH.w*1.6)+'px');
- SH.cards.forEach((c,i)=>{c.el.style.transform=`rotateY(${i*SH.step}deg) translateZ(${SH.R}px)`});
+ SH.cards.forEach((c,i)=>{c.base=`rotateY(${i*SH.step}deg) translateZ(${SH.R}px)`;c.el.style.transform=c.base});
 }
 function cardFace(c,u){const ph=phEx(SH.cat,c.y,c.e);if(ph.length&&ph[0].v)return `<video muted loop playsinline preload="none" poster="${esc(img(ph[0].id,1000))}" data-src="${esc(vurl(ph[0].id))}"></video>`;return ph.length?slidesHtml(ph,1000,!!(SET.cover||{})[pathEx(SH.cat,c.y,c.e)]):art(c.e,matsFor(SH.cat,c.y,c.e)[0],c.e.prof||c.y.prof,u).replace('xMidYMid meet','xMidYMid slice')}
 function buildRing(keep){
@@ -521,7 +521,7 @@ const norm=a=>((a%360)+540)%360-180;
 function paint(){
  $('ring').style.transform=`translateZ(${-SH.R}px) rotateY(${-SH.ang}deg)`;
  let best=0,bd=999;
- SH.cards.forEach((c,i)=>{const r=Math.abs(norm(i*SH.step-SH.ang));if(r<bd){bd=r;best=i}const o=r>100?0:Math.max(0,Math.min(1,1.2-r/70));c.el.style.opacity=o.toFixed(3);c.el.style.visibility=o<.02?'hidden':'visible'});
+ SH.cards.forEach((c,i)=>{const r=Math.abs(norm(i*SH.step-SH.ang));if(r<bd){bd=r;best=i}const f=Math.max(0,1-r/SH.step);c.el.style.transform=`${c.base} translateZ(${(f*SH.w*.06).toFixed(1)}px) scale(${(.84+.16*f).toFixed(4)})`;const o=r>100?0:Math.max(0,Math.min(1,1.2-r/70));c.el.style.opacity=o.toFixed(3);c.el.style.visibility=o<.02?'hidden':'visible'});
  if(best!==SH.center){setTimeout(vidSync,0);if(SH.cards[SH.center])SH.cards[SH.center].el.classList.remove('on');SH.center=best;const c=SH.cards[best];if(c){c.el.classList.add('on');$('snm').textContent=c.e.n;$('sns').textContent=[c.y.n,c.e.t,...c.e.tags].filter(Boolean).join(' · ');$('sqrc').innerHTML=qrSvg(viewUrl(SH.cat,c.y,c.e));
   for(const b of $('sstyles').children)b.setAttribute('aria-pressed',+b.dataset.ss===c.si)}}
 }
@@ -531,10 +531,13 @@ let last=0;
 function tick(t){
  const dt=Math.min(.05,(t-(last||t))/1000);last=t;
  if(SH.mode==='show'){
-  if(SH.anim){const a=SH.anim,k=Math.min(1,(t-a.t0)/a.d),ease=1-Math.pow(1-k,4);SH.ang=a.from+(a.to-a.from)*ease;if(k>=1){SH.anim=null;if(a.done)a.done()}}
+  if(SH.anim){const a=SH.anim,k=Math.min(1,(t-a.t0)/a.d),ease=a.io?(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2):1-Math.pow(1-k,4);SH.ang=a.from+(a.to-a.from)*ease;if(k>=1){SH.anim=null;if(a.done)a.done()}}
   else if(!SH.drag){
    if(Math.abs(SH.vel)>.5){SH.ang+=SH.vel*dt;SH.vel*=Math.pow(.04,dt);if(Math.abs(SH.vel)<=.5){SH.vel=0;snap()}}
-   else if(SH.auto&&!reduce)SH.ang+=7*dt;
+   else if(SH.auto&&!reduce){
+    if(!SH.holdT)SH.holdT=t;
+    if(t-SH.holdT>4500){SH.holdT=0;const to=Math.round(SH.ang/SH.step)*SH.step+SH.step;SH.anim={from:SH.ang,to,t0:t,d:1900,io:true,done:()=>{SH.holdT=performance.now()}}}
+   }
   }
   paint();
   if(!SH.idle&&Date.now()-SH.idleT>15000)sleepShow();
