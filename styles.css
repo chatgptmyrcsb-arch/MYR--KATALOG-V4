@@ -826,3 +826,41 @@ html.tv .rv input{height:40px}
 .mcard .mrow small{color:var(--mut);font-size:12.5px}
 @media(max-width:760px){.settabs button{flex:0 0 auto}}
 .pv,.pv.gm{width:100%}
+
+/* ================= polish: phone kecil, sasaran sentuh, tulisan besar ================= */
+/* 1. header phone kecil: status sync jadi titik pada butang Settings; butang boleh turun baris */
+.tools{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+.logo{min-height:44px;align-items:center}
+#set{position:relative}
+@media(max-width:400px){
+ .nav{gap:10px}
+ .sync{display:none}
+ #set::after{content:"";position:absolute;top:5px;right:5px;width:10px;height:10px;border-radius:50%;background:var(--sc,#6f737a);box-shadow:0 0 0 2px var(--card)}
+ #set[data-sync=ok]{--sc:#22c55e}#set[data-sync=warn],#set[data-sync=busy],#set[data-sync=off]{--sc:#f5a524}#set[data-sync=err]{--sc:var(--red)}
+}
+@media(max-width:1080px){.tabs button{flex:1 1 auto;min-width:0;white-space:normal;line-height:1.15;padding:6px 8px}}
+@media(max-width:360px){.tabs button{font-size:12.5px;padding:6px}}
+/* 2. sasaran sentuh minimum 44px */
+.side button,.edit{width:44px;height:44px}
+@media(max-width:600px){.side{gap:6px}.side button{width:44px;height:44px}}
+.edit{font-size:16px}
+/* 3. tulisan besar dan skrin sempit: pilihan semasa turun bawah tajuk, tak dipotong */
+.ch.step{flex-wrap:wrap;row-gap:4px}
+.ch.step h2{min-width:0}
+@media(max-width:480px){.ch.step>span{flex-basis:100%;max-width:none;text-align:left;padding-left:36px;white-space:normal;color:var(--ink);font-size:14px}}
+.gt b{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:560px){.gt{flex:0 0 max(40%,9em)}}
+.tabs button{min-height:44px}.ib{width:44px;height:44px}.chip.flood,.sync,.kol{height:44px}
+@media(max-width:700px){.sync{width:44px}}
+
+/* Tulisan besar / skrin sempit: kad material tak bersesak */
+.kt em{white-space:nowrap}
+@media (max-width:360px){
+.hint3{margin-left:0}
+.mt{grid-template-columns:28px minmax(0,1fr) 22px;position:relative;gap:10px}
+.mt svg:first-child{width:28px;height:38px}
+.mt .chev{display:none}
+}
+@media (max-width:360px){
+.kt em{white-space:normal;border-radius:8px}
+}

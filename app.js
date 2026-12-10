@@ -262,7 +262,7 @@ function syncBadge(){
  else if(SYNC.state==='err'){t='Tiada sambungan';c='err'}
  else if(SYNC.state==='busy'&&!SYNC.at){t='Menyambung…';c='busy'}
  else{const m=Math.round((Date.now()-SYNC.at)/60000);t=!LOCAL.pin?'Disambung · tiada PIN':(m<1?'Sync · baru tadi':`Sync · ${m} min lalu`);c=!LOCAL.pin?'warn':'ok'}
- b.className='sync '+c;b.querySelector('span').textContent=t;
+ b.className='sync '+c;b.querySelector('span').textContent=t;const g=$('set');if(g){g.dataset.sync=c;g.setAttribute('aria-label','Settings · '+t)}
 }
 async function pull(){
  if(!API()){SYNC.state='off';syncBadge();return}
