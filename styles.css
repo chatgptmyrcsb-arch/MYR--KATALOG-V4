@@ -516,3 +516,23 @@ code{font-size:13px;background:var(--soft);padding:1px 6px;border-radius:6px}
 #setsave.dirty{background:var(--red);color:#fff}
 .sync.off i{background:#f5a524}
 .kol:focus:not(:focus-visible){outline:0}
+
+/* TV: kad bergerak lebih besar, tajuk lebih padat */
+@media(min-width:700px){
+ .stt{top:clamp(64px,9vh,110px)}
+ .stt h1{font-size:clamp(26px,3.4vw,60px)}
+ .stt p{margin-top:8px}
+ .scene{top:var(--top,clamp(190px,30vh,330px))}
+ .snow{bottom:calc(clamp(78px,10vh,120px) + env(safe-area-inset-bottom,0px))}
+ .snow b{font-size:clamp(18px,2vw,34px)}
+}
+/* TV & PC: kad paling besar */
+@media(min-width:700px){
+ .stt{top:clamp(22px,3.2vh,40px)}
+ .stt h1{font-size:clamp(22px,2.3vw,42px)}
+ .stt p{font-size:clamp(12px,.95vw,16px);margin-top:4px}
+ .snow{bottom:calc(clamp(52px,7vh,84px) + env(safe-area-inset-bottom,0px))}
+ .snow b{font-size:clamp(18px,1.8vw,32px)}
+ .shint{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+ .shd{pointer-events:none}.shd>*{pointer-events:auto}
+}

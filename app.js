@@ -488,9 +488,18 @@ const SH={cat:'dapur',cards:[],n:0,step:0,R:0,w:0,h:0,ang:0,vel:0,auto:true,anim
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function sizeRing(){
  const W=innerWidth,H=innerHeight;
- SH.w=Math.round(W<700?Math.min(W*.8,380):Math.min(W*.24,Math.max(300,(H*.42)*1.3),560));SH.h=Math.round(SH.w*.78);
- SH.step=360/Math.max(SH.n,1);SH.R=Math.max(SH.w*.75,(SH.w/2)/Math.tan(Math.PI/Math.max(SH.n,3))*1.06);
- const sc=$('show');sc.style.setProperty('--w',SH.w+'px');sc.style.setProperty('--h',SH.h+'px');sc.style.setProperty('--per',Math.round(SH.R*1.25+700)+'px');
+ const sc0=$('show'),tt=document.querySelector('.stt'),sn=document.querySelector('.snow');
+ if(W<700){SH.w=Math.round(Math.min(W*.84,400));SH.h=Math.round(SH.w*.78);sc0.style.removeProperty('--top')}
+ else{
+  /* kad tengah ambil ruang paling besar antara tajuk dan nama design */
+  const top=(tt?tt.getBoundingClientRect().bottom:H*.25)+18,bot=(sn?sn.getBoundingClientRect().top:H*.8)-14;
+  let h=Math.max(180,bot-top);let w=h/.6;
+  if(w>W*.68){w=W*.68;h=w*.6}
+  SH.w=Math.round(w);SH.h=Math.round(h);
+  sc0.style.setProperty('--top',Math.round(top+(bot-top-SH.h)/2)+'px');
+ }
+ SH.step=360/Math.max(SH.n,1);SH.R=Math.max(SH.w*.85,(SH.w/2)/Math.tan(Math.PI/Math.max(SH.n,3))*1.04);
+ const sc=$('show');sc.style.setProperty('--w',SH.w+'px');sc.style.setProperty('--h',SH.h+'px');sc.style.setProperty('--per',Math.round(SH.R*1.1+SH.w*1.6)+'px');
  SH.cards.forEach((c,i)=>{c.el.style.transform=`rotateY(${i*SH.step}deg) translateZ(${SH.R}px)`});
 }
 function cardFace(c,u){const ph=phEx(SH.cat,c.y,c.e);if(ph.length&&ph[0].v)return `<video muted loop playsinline preload="none" poster="${esc(img(ph[0].id,1000))}" data-src="${esc(vurl(ph[0].id))}"></video>`;return ph.length?slidesHtml(ph,1000,!!(SET.cover||{})[pathEx(SH.cat,c.y,c.e)]):art(c.e,matsFor(SH.cat,c.y,c.e)[0],c.e.prof||c.y.prof,u).replace('xMidYMid meet','xMidYMid slice')}
@@ -510,7 +519,7 @@ function buildRing(keep){
 }
 const norm=a=>((a%360)+540)%360-180;
 function paint(){
- $('ring').style.transform=`translateZ(${-SH.R}px) rotateX(-3deg) rotateY(${-SH.ang}deg)`;
+ $('ring').style.transform=`translateZ(${-SH.R}px) rotateY(${-SH.ang}deg)`;
  let best=0,bd=999;
  SH.cards.forEach((c,i)=>{const r=Math.abs(norm(i*SH.step-SH.ang));if(r<bd){bd=r;best=i}const o=r>100?0:Math.max(0,Math.min(1,1.2-r/70));c.el.style.opacity=o.toFixed(3);c.el.style.visibility=o<.02?'hidden':'visible'});
  if(best!==SH.center){setTimeout(vidSync,0);if(SH.cards[SH.center])SH.cards[SH.center].el.classList.remove('on');SH.center=best;const c=SH.cards[best];if(c){c.el.classList.add('on');$('snm').textContent=c.e.n;$('sns').textContent=[c.y.n,c.e.t,...c.e.tags].filter(Boolean).join(' · ');$('sqrc').innerHTML=qrSvg(viewUrl(SH.cat,c.y,c.e));
@@ -601,6 +610,7 @@ addEventListener('keydown',ev=>{
 });
 addEventListener('pointerdown',()=>{if(SH.mode==='cfg')SH.cfgT=Date.now()},true);
 addEventListener('resize',()=>{sizeRing();paint()});
+if(document.fonts)document.fonts.ready.then(()=>{sizeRing();paint()});
 addEventListener('scroll',()=>{const s=document.querySelector('.stage');if(s)s.classList.toggle('mini',innerWidth<1081&&scrollY>120)},{passive:true});
 setInterval(()=>{if(document.hidden)return;if(SH.mode==='show'){const c=SH.cards[SH.center];if(c&&!SH.anim)stepSlides(c.el)}else if(SH.mode==='cfg')stepSlides(document.querySelector('.pv.gm'))},3800);
 $('kol').addEventListener('click',()=>backToShow(false));
