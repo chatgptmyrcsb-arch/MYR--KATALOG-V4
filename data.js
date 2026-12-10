@@ -75,7 +75,7 @@ const COMPANY={nama:'MYR Furniture',alamat:'Showroom Lundang, Kota Bharu, Kelant
 
 /* ===== SAMBUNGAN =====
    api: URL Web App Google Apps Script (lihat PASANG-GOOGLE.md). Kosong = mod tanpa sambungan. */
-const CONFIG={api:''};
+const CONFIG={api:'https://script.google.com/macros/s/AKfycbzy4Wqx2jaawhEsGiaXoC4da3j1f1KgWr4kEE3kQMD6n9AQaHWQE4rjGZzuMKVUV3ikhg/exec'};
 
 const PR={
  klasik:{n:'Klasik',t:'Bingkai sederhana, sesuai semua gaya',sec:'M2 5H17V10H53V5H68V16H2Z'},
