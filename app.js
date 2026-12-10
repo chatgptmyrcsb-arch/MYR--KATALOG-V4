@@ -18,6 +18,9 @@ for(const c of CATS)for(const y of S[c].s){y.t0=y.t;for(const e of y.ex){e.key=s
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(er){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(er){}}};
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
+/* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
+const isTV=()=>LOCAL.tvMode==='on'||(LOCAL.tvMode!=='off'&&/Android/i.test(navigator.userAgent)&&!/Mobile/i.test(navigator.userAgent)&&(navigator.maxTouchPoints||0)===0);
+function tvClass(){document.documentElement.classList.toggle('tv',isTV())}
 {const q=new URLSearchParams(location.search),sb=q.get('sambung');if(sb&&/^https:\/\/script\.google(usercontent)?\.com\//.test(sb)){LOCAL.api=sb;ls.set('myr-local',LOCAL);JUSTLINKED=true;q.delete('sambung');try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}catch(er){}}}
 let SET=ls.get('myr-set',{});
 const API=()=>(LOCAL.api||D.CONFIG.api||new URLSearchParams(location.search).get('a')||'').trim();
@@ -328,6 +331,17 @@ const HK=[['hl','Handleless / J-profile'],['bar','Batang (bar)'],['knob','Tombol
 const TABS=[['mat','Material'],['des','Design'],['tv','Paparan TV'],['han','Handle'],['war','Warna'],['add','Item tambahan'],['co','Syarikat'],['con','Sambungan']];
 let draft=null,stab='mat',dcat='dapur',dsty=0,openMat='';
 let DIRTY=false;
+
+function matEd(id){const m=draft.mats[id],p=`mats.${id}`;
+   return `<div class="ed"><div class="ch"><h2>Ubah: ${esc(m.n)}</h2>${DEF.M[id]?'':`<button class="btn ghost" data-delmat="${id}">Padam material</button>`}</div>
+   <div class="g2">${inp(p+'.n','Nama')}${inp(p+'.sub','Penerangan ringkas')}
+   <label class="fld">Rupa lukisan<select data-sp="${p}.rupa">${opt(RUPA,m.rupa)}</select></label>
+   <label class="fld">Palet warna<select data-sp="${p}.col">${opt(PAL,m.col)}</select></label></div>
+   <label class="ad"><input type="checkbox" data-spb="${p}.banjir" ${m.banjir?'checked':''}><span>Kalis banjir (sesuai kawasan banjir)</span></label>
+   <label class="fld">Kelebihan (satu baris satu)<textarea data-spl="${p}.plus" rows="4">${esc((m.plus||[]).join('\n'))}</textarea></label>
+   <label class="fld">Spesifikasi (format "Label: nilai", satu baris satu)<textarea data-spd="${p}.det" rows="3">${esc((m.det||[]).map(r=>r.join(': ')).join('\n'))}</textarea></label>
+   <div class="g2">${inp(p+'.fit','Sesuai untuk')}${inp(p+'.warn','Amaran (kosongkan kalau tiada)')}${inp(p+'.body','Badan kabinet (kosong = standard)')}</div>
+   <div class="g4">${RL.map((l,i)=>`<label class="fld">${l} (1-5)<input type="number" min="0" max="5" data-spn="${p}.r.${i}" value="${esc((m.r||[])[i]??0)}"></label>`).join('')}</div></div>`}
 function openSet(){
  DIRTY=false;
  draft={mats:clone(M),avail:Object.fromEntries(CATS.map(c=>[c,AVAIL[c]?[...AVAIL[c]]:Object.keys(M)])),warna:clone(WARNA),handles:clone(HANDLE),addons:clone(ADDON),company:clone(COMPANY),styleText:clone(SET.styleText||{}),exText:clone(SET.exText||{}),customEx:clone(SET.customEx||{}),hideTv:clone(SET.hideTv||{}),cover:clone(SET.cover||{}),exCfg:clone(SET.exCfg||{}),tv:{...TV},local:clone(LOCAL)};
@@ -346,14 +360,14 @@ function cfgEff(c,y,d,path){
  const dh=(()=>{const want=e.hl?'hl':e.h==='#c9a54a'?'gold':'hitam';const h=draft.handles.find(h=>want==='hl'?h.k==='hl':h.id.includes(want))||draft.handles[0];return h?[h.id]:[]})();
  return {av,m:cf.m&&cf.m.length?cf.m:dm,h:cf.h&&cf.h.length?cf.h:dh,own:!!(cf.m&&cf.m.length||cf.h&&cf.h.length)};
 }
+let openDD='';
 function cfgHtml(c,y,d,path){
- const f=cfgEff(c,y,d,path);
- return `<details class="cfg"${f.own?' open':''}><summary><span>Material &amp; handle sesuai</span><em>${f.m.length} material · ${f.h.length} handle${f.own?'':' · ikut asal'}</em></summary>
-  <p class="mut">Tekan untuk pilih atau buang. Pelanggan cuma nampak material yang dipilih untuk design ni, dan handle yang dipilih keluar dulu.</p>
-  <div class="cfl">Material</div><div class="chips">${f.av.map(k=>`<button class="chip2" data-cfm="${esc(path)}|${k}" aria-pressed="${f.m.includes(k)}">${esc(draft.mats[k].n)}</button>`).join('')}</div>
-  <div class="cfl">Handle</div><div class="chips">${draft.handles.map(h=>{const p=phHandle(h);return `<button class="chip2 hc" data-cfh="${esc(path)}|${h.id}" aria-pressed="${f.h.includes(h.id)}">${p?`<img src="${esc(img(p.id,120))}" alt="">`:`<i style="background:${esc(h.c||'#333')}"></i>`}${esc(h.n)}</button>`}).join('')}</div>
-  ${f.own?`<button class="lnk" data-cfr="${esc(path)}">Kembali ke pilihan asal</button>`:''}
- </details>`;
+ const f=cfgEff(c,y,d,path),mN=f.m.map(k=>(draft.mats[k]||{}).n).filter(Boolean),hN=f.h.map(id=>(draft.handles.find(h=>h.id===id)||{}).n).filter(Boolean);
+ const dd=(kind,label,names,items)=>`<details class="dd2" data-dd="${esc(path)}|${kind}"${openDD===path+'|'+kind?' open':''}><summary><span class="dl">${label}</span><span class="dv">${esc(names.join(', '))}</span><em>${names.length}</em></summary><div class="ddo">${items}</div></details>`;
+ return `<div class="g2 cfg2">
+  ${dd('m','Material sesuai',mN,f.av.map(k=>`<button class="opt2" data-cfm="${esc(path)}|${k}" aria-pressed="${f.m.includes(k)}"><span class="ck"></span><span><b>${esc(draft.mats[k].n)}</b><small>${esc(draft.mats[k].sub||'')}</small></span></button>`).join(''))}
+  ${dd('h','Handle sesuai',hN,draft.handles.map(h=>{const p=phHandle(h);return `<button class="opt2" data-cfh="${esc(path)}|${h.id}" aria-pressed="${f.h.includes(h.id)}"><span class="ck"></span>${p?`<img src="${esc(img(p.id,120))}" alt="">`:`<i style="background:${esc(h.c||'#333')}"></i>`}<span><b>${esc(h.n)}</b><small>${esc(h.t||'')}</small></span></button>`}).join(''))}
+ </div>${f.own?`<button class="lnk rst" data-cfr="${esc(path)}">Kembali ke pilihan asal</button>`:'<p class="mut hint2">Ikut pilihan asal. Pilih sendiri kalau nak hadkan.</p>'}`;
 }
 function setRender(){
  $('settabs').innerHTML=TABS.map(([k,n])=>`<button aria-pressed="${k===stab}" data-stab="${k}">${n}</button>`).join('');
@@ -362,18 +376,9 @@ function setRender(){
  if(stab==='mat'){
   const ids=Object.keys(draft.mats);
   h+=`<p class="mut">Tick material yang MYR ada untuk setiap kategori. Tekan nama material untuk ubah keterangan.</p>
-  <div class="tbl"><table class="mx"><thead><tr><th>Material</th>${CATS.map(c=>`<th>${S[c].k}</th>`).join('')}</tr></thead><tbody>${ids.map(id=>`<tr><td><button class="lnk" data-om="${id}">${esc(draft.mats[id].n)}</button></td>${CATS.map(c=>`<td><input type="checkbox" class="cb" data-av="${c}|${id}" ${draft.avail[c].includes(id)?'checked':''} aria-label="${esc(draft.mats[id].n)} untuk ${S[c].n}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="tbl"><table class="mx"><thead><tr><th>Material</th>${CATS.map(c=>`<th>${S[c].k}</th>`).join('')}</tr></thead><tbody>${ids.map(id=>`<tr class="${openMat===id?'op':''}"><td><button class="lnk mrow" data-om="${id}" aria-expanded="${openMat===id}"><b>${esc(draft.mats[id].n)}</b><small>${esc(draft.mats[id].sub||'')}</small></button></td>${CATS.map(c=>`<td><input type="checkbox" class="cb" data-av="${c}|${id}" ${draft.avail[c].includes(id)?'checked':''} aria-label="${esc(draft.mats[id].n)} untuk ${S[c].n}"></td>`).join('')}</tr>${openMat===id?`<tr class="mxe"><td colspan="${CATS.length+1}">${matEd(id)}</td></tr>`:''}`).join('')}</tbody></table></div>
   <button class="btn ghost" data-addmat>+ Tambah material</button>`;
-  if(openMat&&draft.mats[openMat]){const id=openMat,m=draft.mats[id],p=`mats.${id}`;
-   h+=`<div class="ed"><div class="ch"><h2>Ubah: ${esc(m.n)}</h2>${DEF.M[id]?'':`<button class="btn ghost" data-delmat="${id}">Padam material</button>`}</div>
-   <div class="g2">${inp(p+'.n','Nama')}${inp(p+'.sub','Penerangan ringkas')}
-   <label class="fld">Rupa lukisan<select data-sp="${p}.rupa">${opt(RUPA,m.rupa)}</select></label>
-   <label class="fld">Palet warna<select data-sp="${p}.col">${opt(PAL,m.col)}</select></label></div>
-   <label class="ad"><input type="checkbox" data-spb="${p}.banjir" ${m.banjir?'checked':''}><span>Kalis banjir (sesuai kawasan banjir)</span></label>
-   <label class="fld">Kelebihan (satu baris satu)<textarea data-spl="${p}.plus" rows="4">${esc((m.plus||[]).join('\n'))}</textarea></label>
-   <label class="fld">Spesifikasi (format "Label: nilai", satu baris satu)<textarea data-spd="${p}.det" rows="3">${esc((m.det||[]).map(r=>r.join(': ')).join('\n'))}</textarea></label>
-   <div class="g2">${inp(p+'.fit','Sesuai untuk')}${inp(p+'.warn','Amaran (kosongkan kalau tiada)')}${inp(p+'.body','Badan kabinet (kosong = standard)')}</div>
-   <div class="g4">${RL.map((l,i)=>`<label class="fld">${l} (1-5)<input type="number" min="0" max="5" data-spn="${p}.r.${i}" value="${esc((m.r||[])[i]??0)}"></label>`).join('')}</div></div>`}
+
  }
  if(stab==='des'){
   const y=S[dcat].s[dsty]||S[dcat].s[0],sk=`${dcat}/${y.id}`,cust=draft.customEx[sk]||[];
@@ -423,12 +428,13 @@ function setRender(){
  if(stab==='co')h+=`<div class="g2">${inp('company.nama','Nama syarikat')}${inp('company.tel','No telefon syarikat')}${inp('company.alamat','Alamat showroom')}${inp('company.kilang','Alamat kilang')}</div><p class="mut">Keluar dalam brochure.</p>`;
  if(stab==='con')h+=`<p class="mut">Bahagian ni disimpan dalam telefon ni sahaja.</p><div class="g2">${inp('local.sales.n','Nama sales (dalam brochure)')}${inp('local.sales.p','No telefon sales','01x-xxx xxxx')}</div>
   <div class="g2">${inp('local.api','URL sambungan Google (Web App)','https://script.google.com/macros/s/.../exec')}${inp('local.pin','PIN pasukan','','password')}</div>
+  <label class="fld">Jenis peranti ni<select data-sp="local.tvMode">${opt([['auto','Kesan sendiri'],['on','TV showroom (main sahaja, sorok butang ubah)'],['off','Telefon / PC (boleh ubah)']],draft.local.tvMode||'auto')}</select></label>
   <div class="acts"><button class="btn ghost" data-test>Uji sambungan</button><button class="btn ghost" data-regal>Muat semula gambar</button></div><p class="mut" id="conmsg" role="status"></p>
   ${(draft.local.api||D.CONFIG.api)?`<div class="ed share"><div><h2 style="margin:0 0 4px;font-size:16px">Sambung peranti lain</h2><p class="mut" style="margin:0">Scan QR ni dengan telefon atau tablet lain, dan dia terus tersambung. Untuk APK dan TV, tampal URL dalam ruang URL di atas. Cara paling mudah untuk semua peranti: masukkan URL dalam <code>data.js</code>.</p></div><div class="shq">${qrSvg(location.origin+location.pathname+'?sambung='+encodeURIComponent(draft.local.api||D.CONFIG.api))}</div></div>`:''}`;
  $('setbody').innerHTML=h;markDirty();
 }
 async function saveSet(){
- const apiChanged=(LOCAL.api||'')!==(draft.local.api||'');
+ const apiChanged=(LOCAL.api||'')!==(draft.local.api||'');setTimeout(tvClass,0);
  LOCAL=draft.local;ls.set('myr-local',LOCAL);if(apiChanged){SYNC.sig='';SYNC.at=0;setTimeout(pull,50)}
  const shared={v:1,mats:draft.mats,avail:draft.avail,warna:draft.warna,handles:draft.handles,addons:draft.addons,company:draft.company,styleText:draft.styleText,exText:draft.exText,customEx:draft.customEx,hideTv:draft.hideTv,cover:draft.cover,exCfg:draft.exCfg,tv:draft.tv};
  for(const c of CATS)if(!shared.avail[c].length){toast(`Sekurang-kurangnya satu material untuk ${S[c].n}.`,3500);return}
@@ -453,8 +459,10 @@ $('setbody').addEventListener('change',ev=>{const t=ev.target,d=t.dataset;if(!t.
  if(d.dsty!==undefined){dsty=+t.value;setRender();return}
  if(d.sp&&t.tagName==='SELECT'){setPath(draft,d.sp,t.value);if(stab==='mat')setRender()}
 });
+$('setbody').addEventListener('toggle',ev=>{const t=ev.target;if(!t.matches||!t.matches('details.dd2'))return;
+ if(t.open){openDD=t.dataset.dd;for(const o of $('setbody').querySelectorAll('details.dd2[open]'))if(o!==t)o.open=false}else if(openDD===t.dataset.dd)openDD=''},true);
 $('setbody').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.om){openMat=openMat===d.om?'':d.om;setRender();return}
+ if(d.om){openMat=openMat===d.om?'':d.om;setRender();if(openMat)requestAnimationFrame(()=>{const r=$('setbody').querySelector('tr.op');if(r)r.scrollIntoView({block:'start',behavior:'smooth'})});return}
  if(d.addmat!==undefined){const id='m'+Date.now().toString(36);draft.mats[id]={n:'Material baru',sub:'',rupa:'flat',col:'lam',r:[3,3,3,3],plus:[],det:[],fit:'',warn:''};CATS.forEach(c=>draft.avail[c].push(id));openMat=id;setRender();return}
  if(d.delmat){delete draft.mats[d.delmat];CATS.forEach(c=>{draft.avail[c]=draft.avail[c].filter(x=>x!==d.delmat)});openMat='';setRender();return}
  if(d.addh!==undefined){draft.handles.push({id:'h'+Date.now().toString(36),n:'Handle baru',t:'',k:'bar',c:'#1e1e1e'});setRender();return}
@@ -470,7 +478,7 @@ $('setbody').addEventListener('click',async ev=>{const b=ev.target.closest('butt
   const dd=cust>=0?{custom:1,base:+draft.customEx[`${c}/${sid}`][cust].base||0,key}:{custom:0,key};
   const f=cfgEff(c,y,dd,path),cf=draft.exCfg[path]={m:[...f.m],h:[...f.h]},arr=d.cfm?cf.m:cf.h;
   const i=arr.indexOf(id);if(i>=0){if(arr.length===1){toast('Mesti ada sekurang-kurangnya satu.');return}arr.splice(i,1)}else arr.push(id);
-  const op=b.closest('details');setRender();const nd=$('setbody').querySelector(`[data-drop="${CSS.escape(path)}"] details`);if(nd&&op)nd.open=true;return}
+  openDD=path+'|'+(d.cfm?'m':'h');setRender();return}
  if(d.cov||d.addex||d.delex||d.addmat||d.delmat||d.addh||d.delh!==undefined||d.addw||d.delw||d.adda||d.dela!==undefined||d.nowimg){DIRTY=true;setTimeout(markDirty,0)}
  if(d.cov){const[p,id]=d.cov.split('|');draft.cover[p]=id;setRender();toast('Gambar utama dipilih. Tekan Simpan.');return}
  if(d.delm){if(b.dataset.sure!=='1'){for(const x of $('setbody').querySelectorAll('[data-sure]'))x.dataset.sure='';b.dataset.sure='1';toast('Tekan ✕ sekali lagi untuk padam.');return}try{await post('delete',{id:d.delm});toast('Dipadam.');await loadGallery(true)}catch(er){toast(er.message,4000)}return}
@@ -648,11 +656,18 @@ addEventListener('keydown',ev=>{
  if(SH.mode==='cfg'){SH.cfgT=Date.now();return}
  if(SH.mode!=='show')return;
  const k=ev.key;
- if(ev.target.closest&&ev.target.closest('.sstyles,.scats')&&(k==='Enter'||k===' '))return;
+ const row=ev.target.closest&&ev.target.closest('.sstyles,.scats');
+ if(row){SH.idleT=Date.now();
+  if(k==='Enter'||k===' ')return;
+  const bs=[...row.querySelectorAll('button')].filter(b=>b.offsetParent),i=bs.indexOf(ev.target);
+  if(k==='ArrowLeft'||k==='ArrowRight'){ev.preventDefault();const n=bs[Math.max(0,Math.min(bs.length-1,i+(k==='ArrowRight'?1:-1)))];if(n)n.focus();return}
+  if((k==='ArrowDown'&&row.classList.contains('scats'))||(k==='ArrowUp'&&row.classList.contains('sstyles'))){ev.preventDefault();$('show').focus();return}
+  if(k==='ArrowUp'||k==='ArrowDown'){ev.preventDefault();return}
+ }
  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(k)){ev.preventDefault();SH.kb=true;SH.idleT=Date.now();if(wake()&&k!=='ArrowLeft'&&k!=='ArrowRight')return;
   if(k==='ArrowLeft')spinTo(SH.center-1<0?SH.n-1:SH.center-1,false);
   if(k==='ArrowRight')spinTo((SH.center+1)%SH.n,false);
-  if(k==='ArrowUp'||k==='ArrowDown'){const C=S[SH.cat].s,cs=SH.cards[SH.center].si,ns=(cs+(k==='ArrowDown'?1:-1)+C.length)%C.length;const i=SH.cards.findIndex(c=>c.si===ns);spinTo(i,true)}
+  if(k==='ArrowUp'||k==='ArrowDown'){const r=$(k==='ArrowUp'?'scats':'sstyles'),b=r&&(r.querySelector('[aria-pressed=true]')||r.querySelector('button'));if(b){SH.auto=false;b.focus()}}
   if((k==='Enter'||k===' ')&&!SH.anim)openCard(SH.center);
  }
 });
@@ -685,6 +700,9 @@ if(VIEW){SH.mode='view';document.body.className='mode-view';$('view').hidden=fal
 else{load();render();
 SH.cat=st.cat;buildRing(false);styleChips();$('show').classList.add('idle');$('show').focus();keepAwake();requestAnimationFrame(tick);}
 if(JUSTLINKED)setTimeout(()=>toast('Peranti ni dah disambung. Isi PIN dalam Settings → Sambungan untuk upload.',5000),800);
-syncBadge();pull();
+tvClass();syncBadge();pull();
+{let ht=0;const start=ev=>{if(!ev.target.closest('.logo,.shd .brand,.shd>a,.shd>b,.shd>div:first-child'))return;clearTimeout(ht);ht=setTimeout(()=>{stab='tv';openSet();toast('Settings dibuka. Tekan Tutup bila siap.',3500)},3000)};
+ const stop=()=>clearTimeout(ht);addEventListener('pointerdown',start,true);addEventListener('pointerup',stop,true);addEventListener('pointercancel',stop,true);
+ let mk=0,mt=0;addEventListener('keydown',ev=>{if(ev.key==='ContextMenu'||ev.key==='m'){const n=Date.now();mk=n-mt<1500?mk+1:1;mt=n;if(mk>=3){mk=0;stab='tv';openSet()}}})}
 if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(er){}
 })();
