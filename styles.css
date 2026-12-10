@@ -725,3 +725,104 @@ body.mode-tvd .show{display:block}
 
 /* lagu latar TV: bunyi sahaja, tiada apa di skrin */
 .music{display:none!important}
+
+/* ================= polish halaman kedua (configurator) ================= */
+/* 1+2. gambar: nisbah lukisan 3:2, muat dalam skrin bersama nama design; lantai penuh lebar */
+.pv,.pv.gm{aspect-ratio:3/2;height:auto;background:linear-gradient(180deg,var(--wall) 0 87.5%,var(--floor) 87.5%)}
+.pv>svg{width:100%;height:100%;max-height:none}
+.pv.gm{background:#000}
+@media(min-width:1081px){.pv,.pv.gm{height:auto;min-height:0;max-height:calc(100svh - 250px)}}
+@media(max-width:1080px){.pv,.pv.gm{height:auto;max-height:46svh}.stage.mini .pv,.stage.mini .pv.gm{height:auto;max-height:24svh}}
+/* 3. label gaya atas gambar berulang dengan tajuk */
+.pv .fl.tl{display:none}
+/* 4. material dan warna: satu lajur penuh, nama material tak pecah */
+.two{grid-template-columns:minmax(0,1fr)}
+.two .card+.card{margin-top:0}
+/* 5. satu penanda sahaja: tanda pilih bila dipilih, anak panah untuk buka detail */
+.mt i{box-shadow:none;background:none}
+.mt[aria-pressed=true] i{box-shadow:none}
+/* 6. label warna satu baris, barisan sekata */
+.sw{gap:12px 8px}
+.sw button{width:64px}
+.sw button,.sw button[aria-pressed=true]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:grid}
+/* 7. tag gaya terpilih boleh dibaca atas latar putih */
+.pill[aria-pressed=true] .tg{color:var(--red)}
+/* 8. gambar handle lebih kemas */
+.hbig{grid-template-columns:repeat(auto-fill,minmax(120px,150px))}
+
+/* ================= susunan baru: langkah bernombor, senang baca ================= */
+.ch.step{align-items:baseline;margin-bottom:14px}
+.ch.step h2{display:flex;align-items:center;gap:10px;font-size:17px}
+.ch.step h2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#000;font-size:13px;font-weight:800;display:grid;place-items:center;flex:none}
+.ch.step>span{color:var(--ink);font-weight:600;font-size:14px;text-align:right;max-width:50%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint3{margin:-8px 0 12px 36px;color:var(--mut);font-size:13px}
+.card{padding:20px}
+
+/* gaya: jubin bergambar */
+.gy{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.gt{border:0;background:var(--soft);color:var(--ink);border-radius:16px;padding:6px 6px 10px;text-align:left;display:grid;gap:2px;transition:background .15s,box-shadow .15s}
+.gt .im{display:block;aspect-ratio:4/3;border-radius:11px;overflow:hidden;background:var(--wall);margin-bottom:6px}
+.gt .im svg,.gt .im img{width:100%;height:100%;object-fit:cover;display:block}
+.gt b{font-size:14px;line-height:1.2;padding:0 4px}
+.gt small{font-size:11.5px;font-weight:700;color:var(--red);padding:0 4px}
+.gt:hover{background:#26272b}
+.gt[aria-pressed=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--ink)}
+.sdesc{margin:14px 0 0;color:#c2c5cb;font-size:14px;line-height:1.5}
+@media(max-width:560px){.gy{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 4px;scrollbar-width:none}.gy::-webkit-scrollbar{display:none}.gt{flex:0 0 40%;scroll-snap-align:start}}
+
+/* material: kekuatan nampak terus */
+.mats{gap:8px}
+.mt{grid-template-columns:34px minmax(0,1fr) 22px 18px;gap:12px;padding:10px 10px 10px 12px;background:var(--soft);border-radius:16px;align-items:center}
+.mt svg:first-child{width:34px;height:46px}
+.mt:hover{background:#26272b}
+.mt[aria-pressed=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--ink)}
+.mt b{font-size:15px}
+.mt small{font-size:12.5px;margin-top:1px}
+.kt{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.kt:empty{display:none}
+.kt em{font-style:normal;font-size:11.5px;font-weight:600;color:#d6d8dc;background:#ffffff12;border-radius:999px;padding:1px 8px}
+.kt em.kb{color:#9fe6b9;background:#22c55e22}
+
+/* warna: lebih lapang */
+.sw{gap:14px 10px}
+.des{align-items:start}.dz{display:flex;flex-direction:column;align-self:start}
+.gt{align-content:start}
+
+/* ================= Settings: senang guna di phone, tablet, TV dan web ================= */
+.settabs{flex-wrap:wrap;overflow:visible;padding-bottom:14px}
+.settabs button{min-height:40px}
+@media(max-width:760px){.settabs{gap:6px}.settabs button{flex:1 1 auto;padding:8px 12px}.sethd{padding:14px 16px 8px}.setbody{padding:4px 14px 40px}}
+/* material: kad, bukan jadual */
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.mcard{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:6px 14px 14px;display:grid;gap:8px}
+.mcard .mrow{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;padding:8px 0;text-decoration:none}
+.mcard .mrow>span:first-child{display:grid;gap:2px;min-width:0}
+.mcard .mrow b{font-size:15px;text-decoration:none}
+.medit{flex:none;background:var(--soft);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--ink)}
+.mcard .mrow:hover .medit{background:var(--ink);color:#000}
+.mcats{display:flex;gap:6px;flex-wrap:wrap}
+.mchip{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--soft);font-size:13.5px;font-weight:600;color:var(--mut);cursor:pointer}
+.mchip input{appearance:none;width:18px;height:18px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #6f737a;margin:0;cursor:pointer}
+.mchip input:checked{box-shadow:none;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.mchip:has(input:checked){color:var(--ink);background:#e11d2a26}
+.mchip:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+/* warna: baris padat */
+.wrow2{grid-template-columns:52px minmax(0,1fr);gap:6px 12px;padding:10px 0}
+.wsw{width:52px;height:52px;border-radius:12px}
+.wf{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.wf input{padding:8px 11px;font-size:15px}
+.wa{gap:8px}
+@media(max-width:520px){.wf{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.wsw{grid-row:span 2}}
+/* handle: padat, rupa + warna sebelah-menyebelah */
+.hed{grid-template-columns:56px minmax(0,1fr)}
+.hed .hi.big{width:56px;height:56px}
+.hed .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:520px){.hed .g2>:nth-child(-n+2){grid-column:1/-1}}
+/* TV: fokus remote jelas dalam Settings */
+html.tv #setdlg button:focus,html.tv #setdlg input:focus,html.tv #setdlg select:focus,html.tv #setdlg textarea:focus{outline:4px solid #fff;outline-offset:2px}
+html.tv .settabs button,html.tv .setbody .btn{min-height:48px;font-size:15px}
+html.tv .rv input{height:40px}
+.mcard .mrow{background:none;border:0;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.mcard .mrow small{color:var(--mut);font-size:12.5px}
+@media(max-width:760px){.settabs button{flex:0 0 auto}}
+.pv,.pv.gm{width:100%}
