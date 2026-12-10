@@ -57,13 +57,19 @@ App kesan sendiri jenis peranti. Boleh paksa dalam Settings → Sambungan → "J
 
 | Peranti | Apa keluar |
 |---|---|
-| **TV** | Karusel + QR dengan arahan scan. Tekan gambar: detail produk macam brochure (gambar besar, spesifikasi, kelebihan material, QR). Tiada configurator, tiada brochure. Settings cuma ada Paparan TV dan Sambungan. Lagu latar main di TV sahaja. |
+| **TV** | Karusel + QR dengan arahan scan. Tekan gambar: kiri kabinet, kanan keterangan (spesifikasi, kelebihan material, QR). Tekan ▶ atau butang **Ubah warna & material** untuk tukar material, warna dan handle; gambar kiri berubah terus. Back atau **Siap** balik ke keterangan, dan QR bawa pilihan tu ke telefon customer. Pilihan reset bila tukar design, balik ke koleksi atau 90 saat tiada orang guna. Tiada brochure PDF di TV. Settings cuma ada Paparan TV dan Sambungan. Lagu latar main di TV sahaja. |
 | **Phone** | Terus buka katalog (tiada karusel). Tekan material: helaian detail besar keluar dari bawah. |
 | **Web (PC / tablet)** | Karusel sebagai pintu masuk, kemudian katalog dua lajur. Tekan material: panel detail besar di tengah. |
 
 Dalam Settings → Material (phone dan web), tekan nama material untuk buka editor besar di depan.
 
 **Lagu latar (TV sahaja, bunyi sahaja):** Settings → Paparan TV → Lagu latar → **Upload lagu MP3**, kemudian Simpan. Atau letak fail bernama `lagu.mp3` dalam folder app dan hantar dengan `katalog.bat`. Lagu terus main bila app APK dibuka di TV dan ulang tanpa henti. Tiada apa keluar di skrin. Link YouTube tak boleh main senyap, jadi guna MP3.
+
+## Cara app kenal TV
+
+1. **APK baru:** app tanya Android sendiri sama ada peranti tu TV (mod TV atau Android TV / Leanback). Kalau ya, app terus guna paparan TV.
+2. **APK lama atau browser:** app teka. Android, tiada perkataan "Mobile", dan tiada skrin sentuh = TV. Sesetengah TV box gagal teka ni.
+3. **Paksa sendiri (paling pasti):** Settings → Sambungan → **Jenis peranti ni** → *TV showroom*, kemudian Simpan. Disimpan dalam TV tu sahaja.
 
 ## Mod paparan showroom (TV)
 
@@ -75,6 +81,7 @@ App dibuka dengan karusel 3D latar hitam. Kad gambar kabinet berputar sendiri.
 - **Butang Koleksi** (kiri atas) atau butang back: kad flip balik ke karusel.
 - Kalau tak disentuh selama 15 saat, karusel berputar sendiri semula. Kalau configurator dibiar 3 minit, app kembali ke karusel.
 - **Remote TV:** ◀ ▶ tukar kad, ▲ ▼ tukar gaya, OK buka kad, Back kembali.
+- **Remote di detail TV:** ▶ ubah warna & material, ▲ ▼ design lain, Back kembali ke koleksi. Semasa ubah: ▲ ▼ pilih baris, ◀ ▶ tukar pilihan, OK atau Back siap.
 - Kad guna gambar projek sebenar yang diupload. Design yang belum ada gambar guna lukisan.
 
 Cara pasang di TV showroom:

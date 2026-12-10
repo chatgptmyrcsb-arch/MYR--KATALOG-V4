@@ -676,9 +676,6 @@ html.dev-phone .show{display:none!important}
 .sqrt b{display:block;font-size:clamp(14px,1.1vw,20px);color:#fff;letter-spacing:-.01em}
 .sqrt ol{margin:6px 0 0;padding-left:1.25em;color:#d6d8dc;font-size:clamp(12px,.9vw,16px);line-height:1.45}
 .sqrt small{display:block;margin-top:6px;color:#9b9ea6;font-size:clamp(11px,.75vw,14px);line-height:1.35}
-html.dev-web .sqrt ol,html.dev-web .sqrt small{display:none}
-html.dev-web .sqrt b::after{content:"Scan dengan kamera telefon";display:block;font-size:13px;font-weight:500;color:#9b9ea6;margin-top:2px}
-@media(max-width:1000px){html.dev-web .sqrt{display:none}}
 html.dev-tv .sqr{opacity:1!important}
 html.dev-tv .sqrc{width:clamp(120px,9vw,170px)}
 @media(min-width:1001px){html.dev-tv .sstyles{right:clamp(420px,34vw,560px)}}
@@ -864,3 +861,63 @@ html.tv .rv input{height:40px}
 @media (max-width:360px){
 .kt em{white-space:normal;border-radius:8px}
 }
+
+/* ===== TV detail: keterangan dulu, ▶ untuk ubah pilihan ===== */
+.tvpos{margin-left:auto;color:#d6d8dc;font-size:clamp(14px,1vw,18px)}
+.tvkey{display:inline-flex;align-items:center;gap:8px;color:#9b9ea6}
+.tvkey kbd{display:inline-grid;place-items:center;min-width:2em;height:1.8em;padding:0 .45em;margin-left:10px;border-radius:7px;background:#ffffff14;color:#fff;font:700 .9em/1 Inter,system-ui,sans-serif}
+.tvkey kbd:first-child{margin-left:0}
+.tvgo{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;margin-top:22px;border:0;border-radius:999px;background:var(--ink);color:#000;font:700 clamp(16px,1.2vw,22px)/1 Inter,system-ui,sans-serif;height:clamp(52px,3.6vw,64px);padding:0 clamp(22px,1.6vw,30px);cursor:pointer}
+.tvgo svg{width:1.1em;height:1.1em}
+.tvgo:focus,.tvgo:focus-visible,.tvgo.on{outline:4px solid var(--red);outline-offset:4px}
+.tvpick{position:absolute;left:clamp(18px,2vw,36px);bottom:clamp(16px,1.8vw,30px);display:flex;align-items:center;gap:10px;background:#fffffff0;color:#151517;border-radius:999px;padding:8px 18px 8px 10px;font-size:clamp(14px,1.05vw,19px);font-weight:600;box-shadow:0 6px 24px #0000001f}
+.tvpick em{width:1.5em;height:1.5em;border-radius:50%;background-size:cover;box-shadow:inset 0 0 0 1px #0002}
+.tvd.editing .tvart{animation:fin .25s ease}
+.tved{gap:14px}
+.tved h1{margin-bottom:0}
+.tved .tvdesc{margin-bottom:6px}
+.tvrow{border-radius:20px;padding:14px 16px;background:#151517;outline:3px solid transparent;transition:outline-color .15s,background .15s}
+.tvrow.on{outline-color:#fff;background:#1c1d20}
+.tvrow h2{display:flex;justify-content:space-between;gap:16px;margin:0 0 10px;font-size:clamp(14px,1vw,18px);font-weight:600;color:#9b9ea6}
+.tvrow h2 span{color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvopts{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px;margin:-4px;scroll-behavior:smooth}
+.tvopts::-webkit-scrollbar{display:none}
+.tvo{flex:none;display:inline-flex;align-items:center;gap:10px;border:0;border-radius:14px;background:#1e1f22;color:#cfd1d6;font:600 clamp(15px,1.05vw,19px)/1.1 Inter,system-ui,sans-serif;min-height:52px;padding:8px 16px;cursor:pointer}
+.tvo svg{width:24px;height:34px;flex:none}
+.tvo[aria-pressed=true]{background:#fff;color:#000}
+.tvrow.on .tvo:focus,.tvrow.on .tvo:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.tvo:focus:not(:focus-visible){outline:0}
+.tvrow.dots .tvo:not(:first-child){padding:0;width:52px;border-radius:50%;justify-content:center;background:none}
+.tvrow.dots .tvo em{width:44px;height:44px;border-radius:50%;background-size:cover;box-shadow:inset 0 0 0 1px #fff3}
+.tvrow.dots .tvo[aria-pressed=true]:not(:first-child){box-shadow:0 0 0 3px #fff}
+.tvo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tvdone{margin-top:6px;background:#ffffff14;color:#fff}
+.tvdone.on,.tvdone:focus{background:#fff;color:#000}
+.tvqr small{display:block;margin-top:6px;color:#9fe6b9;font-size:clamp(12px,.9vw,16px)}
+.vpick{margin:-4px 0 14px;padding:10px 14px;border-radius:14px;background:var(--soft);font-size:14px}
+.vpick b{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+.tvi>*{flex-shrink:0}
+@media (max-height:640px) and (min-width:901px){
+.tvi{padding:20px 28px 14px}
+.tvi .eye{font-size:13px}
+.tvi h1{font-size:32px;margin:4px 0 6px}
+.tvi .vtags{margin-bottom:6px}
+.tvdesc{font-size:14px;margin-bottom:8px}
+.tvspec{font-size:13px}.tvspec td{padding:5px 0}.tvspec tr.opt{display:none}
+.tvi h2{margin:10px 0 6px;font-size:14px}
+.tvi .plus{gap:4px}.tvi .plus li{font-size:13px}.tvi .plus li:nth-child(n+3){display:none}
+.tvgo{height:44px;margin-top:12px;font-size:15px;padding:0 20px}
+.tvqr{padding-top:12px;gap:12px}.tvqr svg{width:84px}.tvqr b{font-size:14px}.tvqr ol{font-size:12px;margin-top:2px;line-height:1.35}
+.tved{gap:8px}
+.tvrow{padding:8px 12px;border-radius:14px}
+.tvrow h2{margin-bottom:6px;font-size:13px}
+.tvo{min-height:44px;font-size:14px;padding:6px 12px}.tvo svg{width:18px;height:26px}
+.tvrow.dots .tvo:not(:first-child){width:44px}.tvrow.dots .tvo em{width:36px;height:36px}
+.tvdone{margin-top:2px}
+.tvpick{font-size:13px}
+}
+
+/* QR karusel: arahan scan sentiasa keluar, semua peranti */
+@media(max-width:1000px){.sqr{padding:10px 14px 10px 10px}.sqrt small{display:none}}
+@media(max-width:1100px){html.dev-tv .sqrc{width:96px}html.dev-tv .sqr{max-width:300px}}
+@media(max-width:1100px){html.dev-tv #shint{display:none}}

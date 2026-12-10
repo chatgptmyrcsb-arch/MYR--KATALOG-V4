@@ -19,7 +19,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const isTV=()=>LOCAL.tvMode==='on'||(LOCAL.tvMode!=='off'&&/Android/i.test(navigator.userAgent)&&!/Mobile/i.test(navigator.userAgent)&&(navigator.maxTouchPoints||0)===0);
+const isTV=()=>LOCAL.tvMode==='on'||(LOCAL.tvMode!=='off'&&/MYRTV/.test(navigator.userAgent))||(LOCAL.tvMode!=='off'&&/Android/i.test(navigator.userAgent)&&!/Mobile/i.test(navigator.userAgent)&&(navigator.maxTouchPoints||0)===0);
 function tvClass(){document.documentElement.classList.toggle('tv',isTV())}
 /* Tiga paparan: TV (karusel + detail produk), phone (terus ke katalog), web (karusel + katalog dua lajur) */
 const DEV=isTV()?'tv':(Math.min(innerWidth,screen.width||innerWidth)<760?'phone':'web');
@@ -176,30 +176,82 @@ $('matdlg').addEventListener('keydown',ev=>{
  if(ev.key==='Tab'){const f=[...$('mbox').querySelectorAll('button')];if(!f.length)return;const a=f[0],z=f[f.length-1];if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}}
 });
 
-/* ---------- TV: detail produk (macam brochure, tiada configurator) ---------- */
+/* ---------- TV: detail produk (brochure dulu, ▶ untuk ubah pilihan) ---------- */
+const TVS={ed:false,row:0,m:0,w:-1,h:-1,key:''};
+function tvsReset(){Object.assign(TVS,{ed:false,row:0,m:0,w:-1,h:-1,key:''})}
+function tvdCtx(){
+ const c=SH.cards[SH.center];if(!c)return null;const{y,e}=c,cat=SH.cat,key=`${cat}/${y.id}/${e.key}`;
+ if(TVS.key!==key){const k=TVS.ed;tvsReset();TVS.key=key;TVS.ed=k}
+ const ms=matsFor(cat,y,e);if(TVS.m>=ms.length)TVS.m=0;
+ const k=ms[TVS.m],m=M[k]||{},cols=WARNA[m.col]||[];if(TVS.w>=cols.length)TVS.w=-1;
+ const dh=defHandle(e)[0],hi=TVS.h>=0?TVS.h:Math.max(0,HANDLE.findIndex(h=>h.id===dh));
+ const hd=HANDLE[hi]||null,col=TVS.w>=0?cols[TVS.w]:null,prof=e.prof||y.prof||'klasik';
+ const changed=TVS.m>0||TVS.w>=0||TVS.h>=0;
+ return{c,y,e,cat,ms,k,m,cols,col,hi,hd,prof,changed};
+}
+function tvdOpts(x){return{col:x.col?{...x.col,tex:x.col.img?img(x.col.img,400):''}:null,...(x.hd?{hd:x.hd}:{})}}
+function tvdUrl(x){const u=new URL(viewUrl(x.cat,x.y,x.e));if(x.changed){u.searchParams.set('m',x.k);if(x.col)u.searchParams.set('w',String(TVS.w));if(x.hd)u.searchParams.set('h',x.hd.id)}return u.toString()}
+const tvdPick=x=>`${esc(x.m.n||'-')} · ${esc(x.col?x.col.n:'Warna asal')} · ${esc(x.hd?x.hd.n:'Ikut design')}`;
+function tvdRows(x){
+ const R=[{id:'m',t:'Material pintu',v:x.m.n,n:x.ms.length,cur:TVS.m,item:i=>{const k=x.ms[i];return `${doorSw(x.e,k,x.prof,'TS'+i,{})}<span>${esc(M[k].n)}</span>`}},
+  {id:'w',t:'Warna',v:x.col?x.col.n:'Asal',n:x.cols.length+1,cur:TVS.w+1,dot:1,item:i=>i?`<em style="${swStyle(x.cols[i-1])}"></em><span class="sr">${esc(x.cols[i-1].n)}</span>`:`<span>Asal</span>`},
+  {id:'h',t:'Handle',v:x.hd?x.hd.n:'Ikut design',n:HANDLE.length,cur:x.hi,item:i=>`<span>${esc(HANDLE[i].n)}</span>`}];
+ return R;
+}
 function tvdRender(){
- const c=SH.cards[SH.center];if(!c)return;const{y,e}=c,cat=SH.cat;
- const ph=phEx(cat,y,e),ms=matsFor(cat,y,e),k=ms[0],m=M[k]||{},prof=e.prof||y.prof||'klasik';
- const hd=defHandle(e).map(id=>HANDLE.find(h=>h.id===id)).filter(Boolean);
- const media=ph.length?(ph[0].v?`<video muted loop playsinline autoplay poster="${esc(img(ph[0].id,2000))}" src="${esc(vurl(ph[0].id))}"></video>`:slidesHtml(ph,2200,!!(SET.cover||{})[pathEx(cat,y,e)])):`<div class="tvart">${art(e,k,prof,'TVD')}</div>`;
- const rows=[['Gaya',y.n],['Material pintu',`${m.n||'-'}${m.sub?` (${m.sub})`:''}`],...(ms.length>1?[['Pilihan material lain',ms.slice(1).map(x=>(M[x]||{}).n).filter(Boolean).join(', ')]]:[]),...(isShk(k)?[['Profil pintu',PR[prof].n]]:[]),['Handle',hd.map(h=>h.n).join(' + ')||'Ikut design'],['Badan kabinet',m.body||'Chipboard Resin E1 (boleh upgrade ke Blockboard / Aluminium)']];
- const pos=SH.center+1;
- $('tvd').innerHTML=`<div class="tvm">${media}${ph.length>1?`<span class="tvn">${ph.length} gambar projek</span>`:''}</div>
- <div class="tvi">
+ const x=tvdCtx();if(!x)return;const{y,e,cat,ms,k,m}=x;
+ const ph=phEx(cat,y,e),useArt=TVS.ed||x.changed||!ph.length;
+ const media=useArt?`<div class="tvart">${art(e,k,x.prof,'TVD',tvdOpts(x))}</div>`:(ph[0].v?`<video muted loop playsinline autoplay poster="${esc(img(ph[0].id,2000))}" src="${esc(vurl(ph[0].id))}"></video>`:slidesHtml(ph,2200,!!(SET.cover||{})[pathEx(cat,y,e)]));
+ const pos=SH.center+1,back=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+ let side;
+ if(TVS.ed){
+  const R=tvdRows(x);if(TVS.row>R.length)TVS.row=R.length;
+  side=`<div class="tvi tved"><p class="eye">${esc(e.n)}</p><h1 id="tvdt" tabindex="-1">Ubah pilihan</h1><p class="tvdesc">Gambar di kiri berubah terus.</p>
+  ${R.map((r,ri)=>`<div class="tvrow${ri===TVS.row?' on':''}${r.dot?' dots':''}" role="group" aria-label="${esc(r.t)}"><h2>${esc(r.t)}<span>${esc(r.v)}</span></h2><div class="tvopts">${Array.from({length:r.n},(_,i)=>`<button class="tvo" data-tvo="${r.id}:${i}" aria-pressed="${i===r.cur}"${r.dot&&i?` aria-label="${esc(x.cols[i-1].n)}"`:''}>${r.item(i)}</button>`).join('')}</div></div>`).join('')}
+  <button class="tvgo tvdone${TVS.row===R.length?' on':''}" data-tvd="done">${back}Siap, tengok keterangan</button></div>`;
+ }else{
+  const rows=[['Gaya',y.n],['Material pintu',`${m.n||'-'}${m.sub?` (${m.sub})`:''}`],...(x.changed?[['Warna',x.col?x.col.n:'Warna asal design']]:ms.length>1?[['Pilihan material lain',ms.filter(z=>z!==k).map(z=>(M[z]||{}).n).filter(Boolean).join(', ')]]:[]),...(isShk(k)?[['Profil pintu',PR[x.prof].n]]:[]),['Handle',x.hd?x.hd.n:'Ikut design'],['Badan kabinet',m.body||'Chipboard Resin E1 (boleh upgrade ke Blockboard / Aluminium)']];
+  side=`<div class="tvi">
   <p class="eye">${esc(S[cat].n)} · ${esc(y.n)}</p>
   <h1 id="tvdt">${esc(e.n)}</h1>${tagsHtml(e.tags,'vtags')}
   <p class="tvdesc">${esc(e.t)}${e.t?'. ':''}${esc(y.t)}</p>
-  <table class="tvspec"><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
-  ${(m.plus||[]).length?`<h2>Kelebihan ${esc(m.n)}</h2><ul class="plus">${m.plus.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-  <div class="tvqr">${qrSvg(viewUrl(cat,y,e))}<div><b>Tengok di telefon anda</b><ol><li>Buka kamera telefon</li><li>Halakan ke kod QR ini</li><li>Tekan pautan yang keluar</li></ol></div></div>
- </div>
- <div class="tvbar"><button class="tvb" data-tvd="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kembali ke koleksi</button>
-  <span class="tvpos">${pos} / ${SH.n}</span>
+  <table class="tvspec"><tbody>${rows.map(r=>`<tr${/lain|Badan/.test(r[0])?' class="opt"':''}><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
+  ${(m.plus||[]).length?`<h2>Kelebihan ${esc(m.n)}</h2><ul class="plus">${m.plus.slice(0,4).map(z=>`<li>${esc(z)}</li>`).join('')}</ul>`:''}
+  <button class="tvgo" data-tvd="edit">Ubah warna & material<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="tvqr">${qrSvg(tvdUrl(x))}<div><b>Tengok di telefon anda</b><ol><li>Buka kamera telefon</li><li>Halakan ke kod QR ini</li><li>Tekan pautan yang keluar</li></ol>${x.changed?'<small>Pilihan yang anda ubah ikut sekali.</small>':''}</div></div>
+ </div>`;
+ }
+ $('tvd').classList.toggle('editing',TVS.ed);
+ $('tvd').innerHTML=`<div class="tvm">${media}${!useArt&&ph.length>1?`<span class="tvn">${ph.length} gambar projek</span>`:''}${useArt&&(TVS.ed||x.changed)?`<span class="tvpick">${x.col?`<em style="${swStyle(x.col)}"></em>`:''}${tvdPick(x)}</span>`:''}</div>
+ ${side}
+ <div class="tvbar"><button class="tvb" data-tvd="back">${back}Kembali ke koleksi</button>
+  <span class="tvpos">Design ${pos} / ${SH.n}</span>
   <button class="tvb" data-tvd="-1" aria-label="Design sebelum">‹</button><button class="tvb" data-tvd="1" aria-label="Design seterusnya">›</button>
-  <span class="tvkey">◀ ▶ design lain · Back kembali</span></div>`;
+  <span class="tvkey">${TVS.ed?'<kbd>▲▼</kbd>Pilih baris<kbd>◀▶</kbd>Tukar<kbd>Back</kbd>Siap':'<kbd>▶</kbd>Ubah warna & material<kbd>▲▼</kbd>Design lain<kbd>Back</kbd>Koleksi'}</span></div>`;
 }
-function tvdStep(d){const i=(SH.center+d+SH.n)%SH.n;SH.ang=i*SH.step;SH.anim=null;SH.vel=0;paint();const c=SH.cards[SH.center];if(c){st.s=c.si;st.e=c.ei}SH.cfgT=Date.now();tvdRender()}
-$('tvd').addEventListener('click',ev=>{const b=ev.target.closest('[data-tvd]');if(!b)return;SH.cfgT=Date.now();if(b.dataset.tvd==='back')backToShow(false);else tvdStep(+b.dataset.tvd)});
+function tvdFocus(){const b=$('tvd').querySelector(TVS.ed?'.tvrow.on .tvo[aria-pressed=true],.tvdone.on':'.tvgo');if(b)b.focus({preventScroll:false});if(b&&TVS.ed)b.scrollIntoView({block:'nearest'})}
+function tvdEdit(on){TVS.ed=on;TVS.row=0;tvdRender();tvdFocus()}
+function tvdSet(id,i){const x=tvdCtx();if(!x)return;
+ if(id==='m'){i=Math.max(0,Math.min(x.ms.length-1,i));if(i!==TVS.m){TVS.m=i;TVS.w=-1}}
+ else if(id==='w')TVS.w=Math.max(-1,Math.min(x.cols.length-1,i-1));
+ else if(id==='h')TVS.h=Math.max(0,Math.min(HANDLE.length-1,i));
+ tvdRender();tvdFocus()}
+function tvdStep(d){const i=(SH.center+d+SH.n)%SH.n;SH.ang=i*SH.step;SH.anim=null;SH.vel=0;paint();const c=SH.cards[SH.center];if(c){st.s=c.si;st.e=c.ei}SH.cfgT=Date.now();const ed=TVS.ed;tvsReset();TVS.ed=ed;tvdRender();tvdFocus()}
+$('tvd').addEventListener('click',ev=>{SH.cfgT=Date.now();const o=ev.target.closest('[data-tvo]');if(o){const[id,i]=o.dataset.tvo.split(':');const R=['m','w','h'];TVS.row=R.indexOf(id);tvdSet(id,+i);return}
+ const b=ev.target.closest('[data-tvd]');if(!b)return;const a=b.dataset.tvd;
+ if(a==='back')backToShow(false);else if(a==='edit')tvdEdit(true);else if(a==='done')tvdEdit(false);else tvdStep(+a)});
+function tvdKey(ev){const k=ev.key;
+ if(TVS.ed){const x=tvdCtx(),R=tvdRows(x);
+  if(k==='ArrowUp'||k==='ArrowDown'){ev.preventDefault();TVS.row=Math.max(0,Math.min(R.length,TVS.row+(k==='ArrowDown'?1:-1)));tvdRender();tvdFocus();return}
+  if(k==='ArrowLeft'||k==='ArrowRight'){ev.preventDefault();const r=R[TVS.row];if(r)tvdSet(r.id,r.cur+(k==='ArrowRight'?1:-1));return}
+  if(k==='Backspace'||k==='Escape'||k==='BrowserBack'||k==='GoBack'){ev.preventDefault();tvdEdit(false);return}
+  if(k==='Enter'||k===' '){if(TVS.row<R.length){ev.preventDefault();tvdEdit(false)}return}
+  return}
+ if(k==='ArrowRight'){ev.preventDefault();tvdEdit(true);return}
+ if(k==='ArrowUp'||k==='ArrowDown'){ev.preventDefault();tvdStep(k==='ArrowDown'?1:-1);return}
+ if(k==='ArrowLeft'){ev.preventDefault();return}
+ if((k==='Enter'||k===' '||k==='Backspace')&&!(ev.target.closest&&ev.target.closest('button'))){ev.preventDefault();backToShow(false)}
+}
 
 /* ---------- lagu latar: TV sahaja (phone dan web tak main lagu) ---------- */
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:''};
@@ -224,18 +276,19 @@ function findPath(p){const[c,yid,key]=String(p||'').split('/');const C=S[c];if(!
 let VMEDIA=[],VNAME='',VMAT=null;
 function renderView(){
  const f=findPath(VIEW)||{c:'dapur',y:S.dapur.s[0],e:S.dapur.s[0].ex[0]};const{c,y,e}=f;
- const media=phEx(c,y,e),ms=matsFor(c,y,e);VMEDIA=media;VNAME=e.n;VMAT={list:ms,e,prof:e.prof||y.prof};
+ const media=phEx(c,y,e),ms=matsFor(c,y,e);{const qm=VIEWQ.get('m');if(qm&&ms.includes(qm)){ms.splice(ms.indexOf(qm),1);ms.unshift(qm)}}
+ const qcols=WARNA[(M[ms[0]]||{}).col]||[],qw=VIEWQ.get('m')===ms[0]?qcols[+VIEWQ.get('w')]:null,qh=HANDLE.find(h=>h.id===VIEWQ.get('h'))||null,qo={col:qw?{...qw,tex:qw.img?img(qw.img,400):''}:null,...(qh?{hd:qh}:{})},qpick=VIEWQ.get('m')&&ms[0]===VIEWQ.get('m')?`${M[ms[0]].n} · ${qw?qw.n:'Warna asal'}${qh?' · '+qh.n:''}`:'';VMEDIA=media;VNAME=e.n;VMAT={list:ms,e,prof:e.prof||y.prof};
  const sn=VIEWQ.get('s')||'',sp=VIEWQ.get('p')||'';
  const ap=VIEWQ.get('a')||'';
  const keep=(sn?`&s=${encodeURIComponent(sn)}`:'')+(sp?`&p=${encodeURIComponent(sp)}`:'')+(ap?`&a=${encodeURIComponent(ap)}`:'');
  const tel=t=>`<a href="tel:${esc(String(t).replace(/[^0-9+]/g,''))}">${esc(t)}</a>`;
- const hero=media.length?(media[0].v?`<video controls playsinline preload="metadata" poster="${esc(img(media[0].id,1600))}" src="${esc(vurl(media[0].id))}"></video>`:`<button class="vimg" data-vg="0" aria-label="Buka gambar"><img src="${esc(img(media[0].id,1600))}" alt="${esc(e.n)}"></button>`):`<div class="vdraw">${art(e,ms[0],e.prof||y.prof,'V')}</div>`;
+ const hero=media.length?(media[0].v?`<video controls playsinline preload="metadata" poster="${esc(img(media[0].id,1600))}" src="${esc(vurl(media[0].id))}"></video>`:`<button class="vimg" data-vg="0" aria-label="Buka gambar"><img src="${esc(img(media[0].id,1600))}" alt="${esc(e.n)}"></button>`):`<div class="vdraw">${art(e,ms[0],e.prof||y.prof,'V',qo)}</div>`;
  document.title=`${e.n} · ${COMPANY.nama}`;
  $('view').innerHTML=`<header class="vh"><div class="slogo"><b>MYR</b><span>${esc(COMPANY.nama)}</span></div></header>
  <div class="vhero">${hero}</div>
  <div class="vbody">
   <p class="eye">${esc(S[c].n)} · ${esc(y.n)}</p><h1>${esc(e.n)}</h1>${tagsHtml(e.tags,'vtags')}
-  <p class="vdesc">${esc(e.t)}. ${esc(y.t)}</p>
+  <p class="vdesc">${esc(e.t)}. ${esc(y.t)}</p>${qpick?`<p class="vpick"><b>Pilihan anda dari TV</b>${esc(qpick)}</p>`:''}
   ${media.length>1?`<h2>Gambar projek <span>${media.length}</span></h2><div class="vgrid">${media.map((m,i)=>`<button data-vg="${i}" aria-label="Buka gambar ${i+1}"><img src="${esc(img(m.id,500))}" alt="" loading="lazy">${m.v?'<span>▶</span>':''}</button>`).join('')}</div>`:''}
   <h2>Pilihan material <span>${ms.length}</span></h2><p class="vhint">Tekan material untuk tengok kelebihan dan spesifikasi.</p><div class="vmats">${ms.map((k,i)=>`<button class="vmat" data-vm="${i}" aria-haspopup="dialog">${doorSw(e,k,e.prof||y.prof,'VM'+i,{})}<span><b>${esc(M[k].n)}${M[k].banjir?'<span class="fb">Kalis banjir</span>':''}</b><small>${esc(M[k].sub)}</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')}</div>
   ${y.ex.length>1?`<h2>Design lain gaya ${esc(y.n)}</h2><div class="vother">${y.ex.filter(x=>x!==e).map((x,i)=>`<a href="?lihat=${encodeURIComponent(`${c}/${y.id}/${x.key}`)}${keep}"><span class="im">${thumb(c,y,x,matsFor(c,y,x)[0],x.prof||y.prof,'VO'+i)}</span><b>${esc(x.n)}</b></a>`).join('')}</div>`:''}
@@ -364,7 +417,7 @@ function broHTML(){
  <div class="for">Disediakan untuk: <b>${esc(st.cust||'Pelanggan')}</b></div>
  <div class="pic">${art(e,st.mat,st.prof,'BR',o)}</div>
  <div class="cols">
-  <div><h2>Pilihan anda</h2><table><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
+  <div><h2>Pilihan anda</h2><table><tbody>${rows.map(r=>`<tr${/lain|Badan/.test(r[0])?' class="opt"':''}><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
    ${hh.length||(colObj()&&colObj().img)?`<div class="hh">${colObj()&&colObj().img?`<figure><img src="${esc(img(colObj().img,400))}" alt=""><figcaption>${esc(colName())}</figcaption></figure>`:''}${hh.map(h=>`<figure>${hIcon(h,1)}<figcaption>${esc(h.n)}</figcaption></figure>`).join('')}</div>`:''}</div>
   <div><h2>Kelebihan ${esc(m.n)}</h2><ul>${(m.plus||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    ${st.priceOn&&pr?`<div class="price"><span>Harga</span><b>RM ${pr.toLocaleString('en-MY',{maximumFractionDigits:2})}</b>${st.priceNote?`<span>${esc(st.priceNote)}</span>`:''}</div>`:''}
@@ -399,8 +452,8 @@ $('track').addEventListener('dblclick',ev=>{const s=ev.target.closest('.slide');
 $('gx').addEventListener('click',()=>closeGal());$('gp').addEventListener('click',()=>stepG(-1));$('gnx').addEventListener('click',()=>stepG(1));
 $('gdel').addEventListener('click',async()=>{const p=gl[gi()];if(!p)return;const b=$('gdel');if(b.dataset.sure!==p.id){b.dataset.sure=p.id;toast('Tekan sekali lagi untuk padam gambar ni.');return}b.dataset.sure='';try{await post('delete',{id:p.id});toast('Dipadam.');closeGal();await loadGallery(true)}catch(er){toast(er.message,4000)}});
 let SKIPPOP=0;
-window.addEventListener('popstate',()=>{if(SKIPPOP>0){SKIPPOP--;return}if(!$('matdlg').hidden){closeMatSheet(true);return}if(!$('gal').hidden){closeGal(true);return}if(typeof SH!=='undefined'&&(SH.mode==='cfg'||SH.mode==='tvd'))backToShow(true)});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'||ev.key==='BrowserBack'||ev.key==='GoBack'){if(!$('matdlg').hidden)closeMatSheet();else if(!$('gal').hidden)closeGal();else if(!$('setdlg').hidden&&openMat){const id=openMat;openMat='';setRender();const r=$('setbody').querySelector(`[data-om="${id}"]`);if(r)r.focus()}else if(!$('setdlg').hidden||!$('brodlg').hidden||!$('qrdlg').hidden)closeSheets();else if(SH.mode==='cfg'||SH.mode==='tvd')backToShow(false)}if($('gal').hidden)return;if(ev.key==='ArrowLeft')stepG(-1);if(ev.key==='ArrowRight')stepG(1)});
+window.addEventListener('popstate',()=>{if(SKIPPOP>0){SKIPPOP--;return}if(!$('matdlg').hidden){closeMatSheet(true);return}if(!$('gal').hidden){closeGal(true);return}if(typeof SH!=='undefined'&&SH.mode==='tvd'&&TVS.ed){tvdEdit(false);try{history.pushState({tvd:1},'')}catch(er){SH.pushed=false}return}if(typeof SH!=='undefined'&&(SH.mode==='cfg'||SH.mode==='tvd'))backToShow(true)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'||ev.key==='BrowserBack'||ev.key==='GoBack'){if(!$('matdlg').hidden)closeMatSheet();else if(!$('gal').hidden)closeGal();else if(!$('setdlg').hidden&&openMat){const id=openMat;openMat='';setRender();const r=$('setbody').querySelector(`[data-om="${id}"]`);if(r)r.focus()}else if(!$('setdlg').hidden||!$('brodlg').hidden||!$('qrdlg').hidden)closeSheets();else if(SH.mode==='cfg'||(SH.mode==='tvd'&&!TVS.ed))backToShow(false)}if($('gal').hidden)return;if(ev.key==='ArrowLeft')stepG(-1);if(ev.key==='ArrowRight')stepG(1)});
 
 /* ---------- Settings ---------- */
 const RUPA=[['flat','Rata (laminate)'],['gloss','Rata berkilat'],['shkpaint','Shaker bercat'],['shk','Shaker kayu'],['glass','Kaca frame aluminium'],['alu','Aluminium rata'],['alushk','Aluminium Shaker']];
@@ -718,7 +771,7 @@ function openCard(i){
  SH.mode='flip';document.body.className='mode-flip';vidSync();
  f.getBoundingClientRect();
  requestAnimationFrame(()=>{f.classList.add('open');Object.assign(f.style,{left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px'})});
- setTimeout(()=>{if(DEV==='tv'){SH.mode='tvd';SH.cfgT=Date.now();document.body.className='mode-tvd';tvdRender();$('tvd').hidden=false;f.hidden=true;try{history.pushState({tvd:1},'');SH.pushed=true}catch(er){SH.pushed=false}$('tvd').focus();return}
+ setTimeout(()=>{if(DEV==='tv'){SH.mode='tvd';SH.cfgT=Date.now();document.body.className='mode-tvd';tvsReset();tvdRender();$('tvd').hidden=false;f.hidden=true;try{history.pushState({tvd:1},'');SH.pushed=true}catch(er){SH.pushed=false}tvdFocus();return}
   SH.mode='cfg';SH.cfgT=Date.now();document.body.className='mode-cfg';f.hidden=true;window.scrollTo(0,0);try{history.pushState({cfg:1},'');SH.pushed=true}catch(er){SH.pushed=false}if(SH.kb)$('kol').focus()},reduce?60:820);
 }
 function backToShow(fromPop){
@@ -759,9 +812,7 @@ sc.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)retur
 addEventListener('keydown',ev=>{
  if(SH.mode==='cfg'){SH.cfgT=Date.now();return}
  if(SH.mode==='tvd'){if(!$('setdlg').hidden)return;SH.cfgT=Date.now();const k=ev.key;
-  if(k==='ArrowLeft'||k==='ArrowRight'){ev.preventDefault();tvdStep(k==='ArrowRight'?1:-1);return}
-  if((k==='Enter'||k===' '||k==='Backspace')&&!(ev.target.closest&&ev.target.closest('button'))){ev.preventDefault();backToShow(false)}
-  return}
+  tvdKey(ev);return}
  if(SH.mode!=='show')return;
  const k=ev.key;
  const row=ev.target.closest&&ev.target.closest('.sstyles,.scats');

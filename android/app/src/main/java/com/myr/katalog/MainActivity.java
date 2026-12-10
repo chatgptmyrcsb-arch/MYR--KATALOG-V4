@@ -53,7 +53,16 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(true);
-        s.setUserAgentString(s.getUserAgentString() + " MYRKatalogApp");
+        boolean tv = false;
+        try {
+            android.app.UiModeManager um = (android.app.UiModeManager) getSystemService(UI_MODE_SERVICE);
+            tv = (um != null && um.getCurrentModeType() == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION)
+                    || getPackageManager().hasSystemFeature("android.software.leanback")
+                    || getPackageManager().hasSystemFeature("android.hardware.type.television");
+        } catch (Exception e) {
+            // anggap bukan TV
+        }
+        s.setUserAgentString(s.getUserAgentString() + " MYRKatalogApp" + (tv ? " MYRTV" : ""));
 
         web.addJavascriptInterface(new Bridge(), "MYRAndroid");
 
