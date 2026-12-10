@@ -1,0 +1,38 @@
+name: Terbit katalog
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tanda versi app
+        run: echo "${GITHUB_SHA::7}" > version.txt
+      - name: Tukar versi cache app
+        run: sed -i "s/const V='myr-v1'/const V='myr-${GITHUB_SHA::7}'/" sw.js
+      - name: Sediakan fail web sahaja
+        run: |
+          mkdir -p _site
+          cp index.html styles.css app.js data.js draw.js sw.js manifest.webmanifest version.txt _site/
+          cp -r icons _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
