@@ -1,1 +1,111 @@
+<<<<<<< HEAD
 # MYR--KATALOG-V4
+=======
+# Katalog MYR Furniture (PWA untuk staff)
+
+App katalog design kabinet dapur, wardrobe dan kabinet TV. Mod paparan karusel 3D untuk TV showroom, dan configurator untuk staff di showroom dan di tapak. Boleh install kat telefon macam app, dan boleh dibuka tanpa internet.
+
+## Pasang kali pertama
+
+### A. Terbitkan app (GitHub Pages)
+
+**Cara paling mudah (Windows):** double-click **`katalog.bat`**, kemudian pilih **1. Pasang kali pertama**. Lepas tu, setiap kali ada perubahan, pilih **2. Hantar update**.
+
+Menu dalam `katalog.bat`:
+
+1. Pasang kali pertama: cipta repo, hantar semua fail, dan buka halaman Pages.
+2. Hantar update: simpan dan hantar perubahan. Web update sendiri dalam 1-2 minit.
+3. Preview dalam PC: buka app di `http://localhost:8080` (perlu Python).
+4. Buka link app, APK dan status build.
+
+Cara manual:
+
+
+1. Buat repo baru kat GitHub, contoh `myr-katalog`. Repo kena **Public** kalau guna akaun GitHub percuma.
+2. Upload semua fail dalam folder ni ke branch `main`. Folder `.github` pun kena masuk sekali.
+3. Pergi **Settings → Pages**. Kat bahagian **Source**, pilih **GitHub Actions**.
+4. Tunggu tab **Actions** jadi hijau. Link app: `https://NAMA-AKAUN.github.io/myr-katalog/`
+
+### B. Sambung Google (Settings bersama + gambar)
+
+Ikut langkah dalam **PASANG-GOOGLE.md**. Tanpa langkah ni, app tetap jalan, tapi settings cuma disimpan dalam telefon masing-masing dan upload gambar tak boleh.
+
+## App Android (APK) untuk telefon dan TV
+
+Repo ni keluarkan dua benda, macam app CRM:
+
+- **Web (PWA):** `https://NAMA-AKAUN.github.io/myr-katalog/`
+- **APK Android:** dibina sendiri oleh GitHub Actions setiap kali folder `android/` berubah, atau bila tekan **Actions → Bina APK → Run workflow**.
+
+Link muat turun APK (tetap, tak berubah):
+
+`https://github.com/NAMA-AKAUN/myr-katalog/releases/download/apk/MYR-Katalog.apk`
+
+APK tu buka web app dari GitHub Pages. Jadi bila web dikemas kini, app dalam telefon dan TV terus dapat versi baru, tak payah install APK semula. APK cuma perlu dibina semula kalau ada perubahan dalam folder `android/`.
+
+**Pasang di telefon Android:** buka link APK dalam Chrome, muat turun, dan tekan fail tu. Kalau keluar amaran, benarkan "Install unknown apps" untuk Chrome.
+
+**Pasang di Android TV / TV box:**
+
+1. Dalam Play Store TV, install app **Downloader**.
+2. Buka Downloader, taip link APK, dan tekan Go.
+3. Benarkan "Install unknown apps" untuk Downloader bila diminta, kemudian Install.
+4. App **Katalog MYR** keluar dalam senarai app TV. Skrin TV tak tidur selagi app dibuka.
+
+Nota keselamatan: fail `android/app/myr.keystore` ialah kunci tandatangan APK. Kalau repo Public, lebih selamat simpan kunci tu sebagai Secret `KEYSTORE_BASE64` (Settings → Secrets → Actions) dan padam fail tu dari repo. Workflow akan guna Secret tu kalau ada. Guna kunci yang sama setiap kali, kalau tidak APK baru tak boleh install atas APK lama.
+
+## Install kat telefon (PWA)
+
+- **Android (Chrome):** buka link app → menu ⋮ → **Install app**.
+- **iPhone (Safari):** buka link app → butang Share → **Add to Home Screen**.
+
+## Mod paparan showroom (TV)
+
+App dibuka dengan karusel 3D latar hitam. Kad gambar kabinet berputar sendiri.
+
+- **Sentuh skrin sekali:** putaran berhenti, dan pilihan kategori serta gaya keluar.
+- **Tekan gaya:** karusel berputar ke design gaya tu dan berhenti di tengah.
+- **Tekan kad di tengah:** kad flip dan buka configurator.
+- **Butang Koleksi** (kiri atas) atau butang back: kad flip balik ke karusel.
+- Kalau tak disentuh selama 15 saat, karusel berputar sendiri semula. Kalau configurator dibiar 3 minit, app kembali ke karusel.
+- **Remote TV:** ◀ ▶ tukar kad, ▲ ▼ tukar gaya, OK buka kad, Back kembali.
+- Kad guna gambar projek sebenar yang diupload. Design yang belum ada gambar guna lukisan.
+
+Cara pasang di TV showroom:
+
+- **Android TV / TV box:** buka link app dalam Chrome, kemudian **Install app**, dan tekan ikon skrin penuh (kanan atas). Skrin tak akan tidur selagi app dibuka.
+- **Smart TV lain:** buka link dalam browser TV. Kalau remote tak jalan, guna tetikus wireless.
+
+## Settings (ikon gear, kanan atas)
+
+Settings dikongsi dengan semua staff. Nak simpan kena ada PIN pasukan.
+
+| Tab | Guna untuk |
+|---|---|
+| Material | Tick material yang ada untuk Dapur / Wardrobe / TV. Ubah nama, kelebihan, spesifikasi, markah. Tambah material baru. |
+| Design | Ubah nama dan keterangan setiap gaya dan design. Upload gambar terus ikut design. |
+| Handle | Tambah, ubah atau padam handle. Upload gambar handle sebenar. |
+| Warna | Tambah atau buang warna dalam setiap palet. |
+| Item tambahan | Tambah item dan pilih kategori yang boleh pilih item tu. |
+| Syarikat | Nama, alamat, telefon syarikat untuk brochure. |
+| Sambungan | Nama dan telefon sales, URL Google, PIN (disimpan dalam telefon ni sahaja). |
+
+## Brochure
+
+1. Isi nama customer dan ukuran (pilihan).
+2. Tick **Ada harga** kalau nak letak harga, kemudian isi jumlah dan nota.
+3. Tekan **Jana brochure**, kemudian pilih **Muat turun HTML** atau **Cetak / simpan PDF**.
+
+## Fail dalam repo
+
+| Fail | Guna untuk |
+|---|---|
+| `index.html`, `styles.css`, `app.js` | Rupa dan fungsi app |
+| `data.js` | Nilai asal: gaya, design, material, warna, handle, item. Juga `CONFIG.api` (URL Google). |
+| `draw.js` | Lukisan kabinet yang berubah ikut material, warna dan handle |
+| `android/` | Projek app Android (APK) yang buka web app |
+| `google/Code.gs` | Kod untuk Google Apps Script (Settings bersama + gambar Drive) |
+| `.github/workflows/pages.yml` | Terbit web setiap kali ada push |
+| `.github/workflows/build-apk.yml` | Bina APK dan letak dalam Releases |
+| `manifest.webmanifest`, `sw.js`, `icons/` | Bahagian PWA (install dan offline) |
+>>>>>>> dfa7ec5 (Katalog MYR)
