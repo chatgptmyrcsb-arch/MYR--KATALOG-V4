@@ -28,7 +28,7 @@ document.documentElement.classList.add('dev-'+DEV);
 let SET=ls.get('myr-set',{});
 const API=()=>(LOCAL.api||D.CONFIG.api||new URLSearchParams(location.search).get('a')||'').trim();
 let M,WARNA,HANDLE,ADDON,COMPANY,AVAIL;
-const TVDEF={hold:3.5,glide:3,side:76,big:64,musicOn:1,music:'https://youtu.be/MYPVQccHhAQ',vol:60};
+const TVDEF={hold:3.5,glide:3,side:76,big:64,musicOn:1,music:'lagu.mp3',vol:60};
 let TV={...TVDEF};
 function apply(){
  TV={...TVDEF,...(SET.tv||{})};
@@ -202,20 +202,19 @@ $('tvd').addEventListener('click',ev=>{const b=ev.target.closest('[data-tvd]');i
 /* ---------- lagu latar: TV sahaja (phone dan web tak main lagu) ---------- */
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:''};
 const MUS={src:''};
-function ytCmd(func,args){const f=$('music').querySelector('iframe');if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:args||[]}),'*')}
-function musicVol(){const v=Math.max(0,Math.min(100,+TV.vol||0)),a=$('music').querySelector('audio');if(a)a.volume=v/100;else ytCmd('setVolume',[v])}
+function musicVol(){const v=Math.max(0,Math.min(100,+TV.vol||0)),a=$('music').querySelector('audio');if(a)a.volume=v/100}
 function musicSync(){
  if(DEV!=='tv')return;
- const want=TV.musicOn&&TV.music?String(TV.music).trim():'',box=$('music');
+ let want=TV.musicOn&&TV.music?String(TV.music).trim():'';
+ if(want&&ytId(want))want='lagu.mp3'; /* link YouTube tak boleh main tanpa player di skrin: guna fail MP3 */
+ const box=$('music');box.hidden=true;
  if(want===MUS.src){musicVol();return}
- MUS.src=want;box.innerHTML='';box.hidden=!want;if(!want)return;
- const id=ytId(want);
- if(id){box.className='music yt';box.innerHTML=`<iframe title="Lagu latar showroom" src="https://www.youtube.com/embed/${id}?autoplay=1&loop=1&playlist=${id}&controls=0&playsinline=1&enablejsapi=1&rel=0&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><span>Lagu latar</span>`;
-  box.querySelector('iframe').addEventListener('load',()=>setTimeout(()=>{musicVol();ytCmd('playVideo')},900))}
- else{box.className='music au';box.innerHTML=`<audio src="${esc(want)}" autoplay loop></audio>`;musicVol();const a=box.querySelector('audio');const p=a.play();if(p&&p.catch)p.catch(()=>{})}
+ MUS.src=want;box.innerHTML='';if(!want)return;
+ box.innerHTML=`<audio src="${esc(want)}" autoplay loop preload="auto"></audio>`;musicVol();
+ const a=box.querySelector('audio');const p=a.play();if(p&&p.catch)p.catch(()=>{});
 }
 /* browser boleh sekat bunyi sebelum ada sentuhan: sentuhan / butang remote pertama mulakan lagu */
-function musicKick(){if(DEV!=='tv'||!MUS.src)return;const a=$('music').querySelector('audio');if(a){if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}}else{ytCmd('unMute');ytCmd('playVideo')}}
+function musicKick(){if(DEV!=='tv'||!MUS.src)return;const a=$('music').querySelector('audio');if(a&&a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}}
 addEventListener('pointerdown',musicKick,true);addEventListener('keydown',musicKick,true);
 
 /* ---------- halaman customer (?lihat=...) ---------- */
@@ -301,23 +300,23 @@ function pickUpload(path,label,after){
  upTarget={path,label,after};$('up').value='';$('up').click();
 }
 async function uploadFiles(files,t){
- files=files.filter(f=>/^(image|video)\//.test(f.type));if(!files.length||!t)return;
+ files=files.filter(f=>/^(image|video|audio)\//.test(f.type)||/\.mp3$/i.test(f.name));if(!files.length||!t)return;
  let ok=0,last=null,skip=0;
  for(const [i,f] of files.entries()){
-  const vid=f.type.startsWith('video/');
+  const aud=f.type.startsWith('audio/')||/\.mp3$/i.test(f.name),vid=aud||f.type.startsWith('video/');
   if(vid&&f.size>VMAX){skip++;continue}
   if(t.onFile&&!vid)await t.onFile(f);
-  toast(`Upload ${i+1}/${files.length}${vid?' (video, mungkin lambat)':''}…`,0);
+  toast(`Upload ${i+1}/${files.length}${aud?' (lagu, mungkin lambat)':vid?' (video, mungkin lambat)':''}…`,0);
   try{
    const d=new Date(),stamp=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}${String(d.getSeconds()).padStart(2,'0')}-${i+1}`;
-   const ext=vid?((f.name.match(/\.[a-z0-9]+$/i)||['.mp4'])[0].toLowerCase()):'.jpg';
+   const ext=vid?((f.name.match(/\.[a-z0-9]+$/i)||[aud?'.mp3':'.mp4'])[0].toLowerCase()):'.jpg';
    const data=vid?await readB64(f):await toB64(f);
-   const j=await post('upload',{path:t.path,name:stamp+ext,mime:vid?(f.type||'video/mp4'):'image/jpeg',data});ok++;last=j.id;
+   const j=await post('upload',{path:t.path,name:stamp+ext,mime:vid?(f.type||(aud?'audio/mpeg':'video/mp4')):'image/jpeg',data});ok++;last=j.id;
   }catch(er){toast(er.message,4500);return}
  }
  toast(`${ok} fail masuk ke ${t.label}.${skip?` ${skip} video terlalu besar (had 35MB).`:''}`,4000);if(t.after)t.after(last);await loadGallery(true);
 }
-$('up').addEventListener('change',ev=>{uploadFiles([...ev.target.files],upTarget)});
+$('up').addEventListener('change',ev=>{const t=upTarget;ev.target.accept='image/*,video/*';uploadFiles([...ev.target.files],t)});
 
 /* ---------- brochure ---------- */
 function broHTML(){
@@ -511,11 +510,12 @@ function setRender(){
    ${sl('big','Saiz kad tengah',40,80,2,'% lebar skrin','Kad tengah tak akan lebih besar dari ruang antara tajuk dan nama.')}
    ${sl('side','Saiz kad kiri dan kanan',55,100,1,'%','Lebih kecil = kad tengah lebih menonjol.')}
    <div class="acts"><button class="btn ghost" data-tvr>Guna tetapan asal</button></div></div>
-   <div class="ed"><div class="ch"><h2>Lagu latar</h2><span class="mut">Main di TV sahaja</span></div>
+   <div class="ed"><div class="ch"><h2>Lagu latar</h2><span class="mut">Main di TV sahaja, tiada apa keluar di skrin</span></div>
    <label class="ad"><input type="checkbox" data-spb="tv.musicOn" ${v.musicOn?'checked':''}><span>Main lagu di TV showroom</span></label>
-   <label class="fld">Link lagu (YouTube atau fail MP3)<input data-sp="tv.music" value="${esc(v.music||'')}" placeholder="https://youtu.be/..." inputmode="url" autocomplete="off"></label>
+   <div class="acts" style="justify-content:flex-start"><button class="btn dark" data-upmus>Upload lagu MP3</button><span class="mut" style="font-size:13px">${/drive\.google/.test(v.music||'')?'Lagu dari upload sedang dipakai.':(v.music||'')==='lagu.mp3'?'Guna fail lagu.mp3 dalam folder app.':'Guna link di bawah.'}</span></div>
+   <label class="fld">Atau link fail MP3<input data-sp="tv.music" value="${esc(v.music||'')}" placeholder="lagu.mp3 atau https://.../lagu.mp3" inputmode="url" autocomplete="off"></label>
    ${sl('vol','Kuat bunyi',0,100,5,'%','Telefon dan web tak main lagu.')}
-   <p class="mut" style="margin:0;font-size:13px">YouTube: kad kecil player keluar di penjuru kiri atas (syarat YouTube). Kalau keluar "Video unavailable", pemilik video tak benarkan embed, jadi guna link MP3. Lagu terus main bila app dibuka di TV (guna app APK). Kalau dibuka dalam browser Chrome, browser mungkin tahan bunyi sampai skrin disentuh sekali.</p></div>`;
+   <p class="mut" style="margin:0;font-size:13px">Lagu terus main bila app (APK) dibuka di TV, dan ulang tanpa henti. Link YouTube tak boleh main senyap, jadi guna fail MP3 (maksimum 35MB). Tekan Simpan selepas upload.</p></div>`;
  }
  if(stab==='co')h+=`<div class="g2">${inp('company.nama','Nama syarikat')}${inp('company.tel','No telefon syarikat')}${inp('company.alamat','Alamat showroom')}${inp('company.kilang','Alamat kilang')}</div><p class="mut">Keluar dalam brochure.</p>`;
  if(stab==='con')h+=`<p class="mut">Bahagian ni disimpan dalam telefon ni sahaja.</p><div class="g2">${inp('local.sales.n','Nama sales (dalam brochure)')}${inp('local.sales.p','No telefon sales','01x-xxx xxxx')}</div>
@@ -565,6 +565,7 @@ $('setbody').addEventListener('click',async ev=>{const b=ev.target.closest('butt
  if(d.delh!==undefined){draft.handles.splice(+d.delh,1);setRender();return}
  if(d.uph!==undefined){const h=draft.handles[+d.uph];pickUpload(`handle/${h.id}`,h.n,id=>{h.img=id;setRender()});return}
  if(d.upex){pickUpload(d.upex,d.lbl);return}
+ if(b.hasAttribute('data-upmus')){if(!canUpload())return;upTarget={path:'lagu',label:'lagu latar',after:id=>{draft.tv.music=vurl(id);draft.tv.musicOn=1;DIRTY=true;TV={...draft.tv};musicSync();setRender();toast('Lagu dimuat naik. Tekan Simpan supaya TV guna lagu ni.',5000)}};$('up').value='';$('up').accept='audio/*,.mp3';$('up').click();return}
  if(d.stab){stab=d.stab;setRender();return}
  if(d.cfm||d.cfh||d.cfr||d.tvr!==undefined){DIRTY=true;setTimeout(markDirty,0)}
  if(d.tvr!==undefined){draft.tv={...TVDEF};TV={...TVDEF};musicSync();setRender();return}

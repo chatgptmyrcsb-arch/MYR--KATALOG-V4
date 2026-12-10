@@ -63,7 +63,7 @@ App kesan sendiri jenis peranti. Boleh paksa dalam Settings → Sambungan → "J
 
 Dalam Settings → Material (phone dan web), tekan nama material untuk buka editor besar di depan.
 
-**Lagu latar (TV sahaja):** Settings → Paparan TV → Lagu latar. Letak link YouTube atau link fail MP3. Lagu terus main bila app APK dibuka di TV. Player YouTube keluar sebagai kad kecil di penjuru (syarat YouTube). Kalau keluar "Video unavailable", pemilik video tak benarkan embed: guna link MP3.
+**Lagu latar (TV sahaja, bunyi sahaja):** Settings → Paparan TV → Lagu latar → **Upload lagu MP3**, kemudian Simpan. Atau letak fail bernama `lagu.mp3` dalam folder app dan hantar dengan `katalog.bat`. Lagu terus main bila app APK dibuka di TV dan ulang tanpa henti. Tiada apa keluar di skrin. Link YouTube tak boleh main senyap, jadi guna MP3.
 
 ## Mod paparan showroom (TV)
 
