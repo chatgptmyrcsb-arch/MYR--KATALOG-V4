@@ -536,3 +536,36 @@ code{font-size:13px;background:var(--soft);padding:1px 6px;border-radius:6px}
  .shint{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
  .shd{pointer-events:none}.shd>*{pointer-events:auto}
 }
+
+/* nama design sentiasa duduk atas pill gaya, tak bertindih */
+@media(min-width:700px){.snow{bottom:calc(var(--sb,76px) + 10px + env(safe-area-inset-bottom,0px))}}
+@media(min-width:700px){.show:not(.idle) .stt{opacity:0;transition:opacity .15s}}
+
+/* bar masa: tunjuk bila design seterusnya datang */
+.sbar{display:block;width:min(160px,30vw);height:3px;margin:12px auto 0;border-radius:3px;background:#ffffff1f;overflow:hidden}
+.sbar i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+.cc.on{box-shadow:0 40px 90px #000e,0 0 0 1px #ffffff2e}
+/* tetapan design: material & handle */
+.cfg{border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:4px 0 12px;background:#0f0f10}
+.cfg summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer;font-weight:600;list-style:none}
+.cfg summary::-webkit-details-marker{display:none}
+.cfg summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+.cfg[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.cfg summary em{font-style:normal;font-weight:500;color:var(--mut);font-size:13px;margin-left:auto}
+.cfg[open]{padding-bottom:14px}
+.cfl{font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip2{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:600;font-size:14px}
+.chip2[aria-pressed=true]{background:var(--ink);color:#0b0b0c;border-color:var(--ink)}
+.chip2[aria-pressed=true]::before{content:"✓";font-weight:800}
+.chip2.hc{padding-left:6px}
+.chip2.hc img,.chip2.hc i{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.cfg .lnk{margin-top:12px;background:none;border:0;color:var(--mut);text-decoration:underline;padding:8px 0;min-height:44px}
+.rng{gap:8px}
+.rv{display:flex;align-items:center;gap:14px}
+.rv input{flex:1;accent-color:var(--red);height:32px}
+.rv b{min-width:120px;text-align:right;font-variant-numeric:tabular-nums}
+.rng small{font-size:13px}
+.chip2.hc i{box-shadow:inset 0 0 0 2px #ffffff40}
+.rng{display:grid;padding:14px 0;border-top:1px solid var(--line)}
+.rng:first-of-type{border-top:0}

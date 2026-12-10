@@ -22,7 +22,10 @@ let JUSTLINKED=false;
 let SET=ls.get('myr-set',{});
 const API=()=>(LOCAL.api||D.CONFIG.api||new URLSearchParams(location.search).get('a')||'').trim();
 let M,WARNA,HANDLE,ADDON,COMPANY,AVAIL;
+const TVDEF={hold:3.5,glide:3,side:76,big:64};
+let TV={...TVDEF};
 function apply(){
+ TV={...TVDEF,...(SET.tv||{})};
  M={...clone(DEF.M),...clone(SET.mats||{})};window.MYR.M=M;
  WARNA=clone(SET.warna||DEF.WARNA);HANDLE=clone(SET.handles||DEF.HANDLE);ADDON=clone(SET.addons||DEF.ADDON);
  COMPANY={...DEF.COMPANY,...(SET.company||{})};AVAIL=SET.avail||{};
@@ -55,6 +58,8 @@ const tagsHtml=(t,cls)=>t&&t.length?`<span class="${cls||'tags'}">${t.map(x=>`<i
 const st={cat:'dapur',s:0,e:0,mat:null,prof:null,col:-1,hids:[],px:'',flood:false,adds:new Set(),note:'',cust:'',size:'',priceOn:false,price:'',priceNote:'',dd:false};
 const cur=()=>{const C=S[st.cat],y=C.s[st.s],e=y.ex[st.e];return{C,y,e,ms:matsFor(st.cat,y,e)}};
 function matsFor(c,y,e){
+ const cf=(SET.exCfg||{})[`${c}/${y.id}/${e.key}`];
+ if(cf&&cf.m&&cf.m.length){const l=cf.m.filter(k=>M[k]);if(l.length)return l}
  const custom=Object.keys(M).filter(k=>!DEF.M[k]);
  let list=[...new Set([...(e.m||y.m),...custom])].filter(k=>M[k]);
  if(AVAIL[c])list=list.filter(k=>AVAIL[c].includes(k));
@@ -68,7 +73,7 @@ function fix(){
  const{y,e,ms}=cur();
  if(!ms.includes(st.mat)){st.mat=st.flood?(ms.find(k=>M[k].banjir)||ms[0]):ms[0];st.col=-1}
  const px=st.cat+y.id+st.e;
- if(st.px!==px){st.prof=e.prof||y.prof||'klasik';st.hids=defHandle(e);st.col=-1;st.px=px;st.pv=phEx(st.cat,y,e).length?'g':'l';st.pvAuto=true}
+ if(st.px!==px){st.prof=e.prof||y.prof||'klasik';{const cf=(SET.exCfg||{})[`${st.cat}/${y.id}/${e.key}`];st.hids=cf&&cf.h&&cf.h.length?cf.h.filter(id=>HANDLE.some(h=>h.id===id)):defHandle(e);if(!st.hids.length)st.hids=defHandle(e)}st.col=-1;st.px=px;st.pv=phEx(st.cat,y,e).length?'g':'l';st.pvAuto=true}
  st.hids=st.hids.filter(id=>HANDLE.some(h=>h.id===id));
  if(st.col>=pal().length)st.col=-1;
 }
@@ -320,12 +325,12 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'||ev.key==='Browser
 const RUPA=[['flat','Rata (laminate)'],['gloss','Rata berkilat'],['shkpaint','Shaker bercat'],['shk','Shaker kayu'],['glass','Kaca frame aluminium'],['alu','Aluminium rata'],['alushk','Aluminium Shaker']];
 const PAL=[['lam','Laminate'],['paint','Cat'],['wood','Kayu'],['alu','Aluminium'],['glass','Kaca']];
 const HK=[['hl','Handleless / J-profile'],['bar','Batang (bar)'],['knob','Tombol (knob)'],['edge','Edge pull']];
-const TABS=[['mat','Material'],['des','Design'],['han','Handle'],['war','Warna'],['add','Item tambahan'],['co','Syarikat'],['con','Sambungan']];
+const TABS=[['mat','Material'],['des','Design'],['tv','Paparan TV'],['han','Handle'],['war','Warna'],['add','Item tambahan'],['co','Syarikat'],['con','Sambungan']];
 let draft=null,stab='mat',dcat='dapur',dsty=0,openMat='';
 let DIRTY=false;
 function openSet(){
  DIRTY=false;
- draft={mats:clone(M),avail:Object.fromEntries(CATS.map(c=>[c,AVAIL[c]?[...AVAIL[c]]:Object.keys(M)])),warna:clone(WARNA),handles:clone(HANDLE),addons:clone(ADDON),company:clone(COMPANY),styleText:clone(SET.styleText||{}),exText:clone(SET.exText||{}),customEx:clone(SET.customEx||{}),hideTv:clone(SET.hideTv||{}),cover:clone(SET.cover||{}),local:clone(LOCAL)};
+ draft={mats:clone(M),avail:Object.fromEntries(CATS.map(c=>[c,AVAIL[c]?[...AVAIL[c]]:Object.keys(M)])),warna:clone(WARNA),handles:clone(HANDLE),addons:clone(ADDON),company:clone(COMPANY),styleText:clone(SET.styleText||{}),exText:clone(SET.exText||{}),customEx:clone(SET.customEx||{}),hideTv:clone(SET.hideTv||{}),cover:clone(SET.cover||{}),exCfg:clone(SET.exCfg||{}),tv:{...TV},local:clone(LOCAL)};
  $('setdlg').hidden=false;document.body.style.overflow='hidden';setRender();
 }
 const opt=(list,v)=>list.map(([k,n])=>`<option value="${k}" ${k===v?'selected':''}>${n}</option>`).join('');
@@ -334,6 +339,22 @@ function getPath(o,path){return path.split('.').reduce((x,k)=>x==null?x:x[k],o)}
 const inp=(path,label,ph,type)=>`<label class="fld">${label}<input data-sp="${path}" value="${esc(getPath(draft,path)??'')}" ${ph?`placeholder="${esc(ph)}"`:''} ${type?`type="${type}"`:''}></label>`;
 const withCoverD=(p,l)=>{const c=(draft&&draft.cover||{})[p];if(!c)return l;const i=l.findIndex(x=>x.id===c);return i>0?[l[i],...l.slice(0,i),...l.slice(i+1)]:l};
 function markDirty(){const b=$('setsave');if(!b)return;b.classList.toggle('dirty',DIRTY);b.textContent=DIRTY?'Simpan perubahan':'Simpan'}
+function cfgEff(c,y,d,path){
+ const cf=draft.exCfg[path]||{},e=y.exBase[d.custom?d.base:y.exBase.findIndex(b=>b.key===d.key)]||y.exBase[0];
+ const av=(draft.avail[c]||Object.keys(draft.mats)).filter(k=>draft.mats[k]);
+ let dm=[...new Set(e.m||y.m||[])].filter(k=>av.includes(k));if(!dm.length)dm=av;
+ const dh=(()=>{const want=e.hl?'hl':e.h==='#c9a54a'?'gold':'hitam';const h=draft.handles.find(h=>want==='hl'?h.k==='hl':h.id.includes(want))||draft.handles[0];return h?[h.id]:[]})();
+ return {av,m:cf.m&&cf.m.length?cf.m:dm,h:cf.h&&cf.h.length?cf.h:dh,own:!!(cf.m&&cf.m.length||cf.h&&cf.h.length)};
+}
+function cfgHtml(c,y,d,path){
+ const f=cfgEff(c,y,d,path);
+ return `<details class="cfg"${f.own?' open':''}><summary><span>Material &amp; handle sesuai</span><em>${f.m.length} material · ${f.h.length} handle${f.own?'':' · ikut asal'}</em></summary>
+  <p class="mut">Tekan untuk pilih atau buang. Pelanggan cuma nampak material yang dipilih untuk design ni, dan handle yang dipilih keluar dulu.</p>
+  <div class="cfl">Material</div><div class="chips">${f.av.map(k=>`<button class="chip2" data-cfm="${esc(path)}|${k}" aria-pressed="${f.m.includes(k)}">${esc(draft.mats[k].n)}</button>`).join('')}</div>
+  <div class="cfl">Handle</div><div class="chips">${draft.handles.map(h=>{const p=phHandle(h);return `<button class="chip2 hc" data-cfh="${esc(path)}|${h.id}" aria-pressed="${f.h.includes(h.id)}">${p?`<img src="${esc(img(p.id,120))}" alt="">`:`<i style="background:${esc(h.c||'#333')}"></i>`}${esc(h.n)}</button>`}).join('')}</div>
+  ${f.own?`<button class="lnk" data-cfr="${esc(path)}">Kembali ke pilihan asal</button>`:''}
+ </details>`;
+}
 function setRender(){
  $('settabs').innerHTML=TABS.map(([k,n])=>`<button aria-pressed="${k===stab}" data-stab="${k}">${n}</button>`).join('');
  $('setst').textContent=API()?(LOCAL.pin?'Disambung · simpan untuk semua staff':'Disambung · masukkan PIN untuk simpan'):'Belum disambung · simpan dalam telefon ni sahaja';
@@ -369,6 +390,7 @@ function setRender(){
     <div class="g2"><label class="fld">Nama design<input data-sp="${nm}" value="${esc(nv)}"></label><label class="fld">Keterangan<input data-sp="${tt}" value="${esc(tv)}"></label></div>
     <label class="fld">Tag projek (asingkan dengan koma)<input data-sp="${d.custom?`customEx.${sk}.${d.ci}.tags`:`${k}.tags`}" value="${esc(d.custom?(cust[d.ci].tags||''):(getPath(draft,k+'.tags')??''))}" placeholder="Contoh: Siap Jan 2026, Pasir Mas, Shaker Ply"></label>
     ${d.custom?`<div class="g2"><label class="fld">Lukisan ikut design<select data-sp="customEx.${sk}.${d.ci}.base">${y.exBase.map((b,bi)=>`<option value="${bi}" ${bi===d.base?'selected':''}>${esc(b.n0)}</option>`).join('')}</select></label><div class="acts" style="align-self:end"><button class="btn ghost" data-delex="${sk}|${d.ci}">Padam design ni</button></div></div>`:''}
+    ${cfgHtml(dcat,y,d,path)}
     <div class="media">${media.map(m=>`<figure class="${(draft.cover[path]===m.id||(!draft.cover[path]&&m===media[0]))?'cov':''}"><img src="${esc(img(m.id,300))}" alt="" loading="lazy">${m.v?'<span class="vb">▶</span>':''}<button class="mc" data-cov="${esc(path)}|${esc(m.id)}" title="Jadikan gambar utama" aria-label="Jadikan gambar utama">★</button><button class="mx2" data-delm="${esc(m.id)}" title="Padam" aria-label="Padam">✕</button></figure>`).join('')}
      <button class="addm" data-upex="${esc(path)}" data-lbl="${esc(nv)}">${PLUS}<span>Gambar / video</span></button></div>
    </div>`}).join('')}
@@ -389,6 +411,15 @@ function setRender(){
   h+=draft.addons.map((a,i)=>`<div class="ed"><div class="g2">${inp(`addons.${i}.n`,'Nama item')}<div class="fld">Kategori<div class="chips">${CATS.map(c=>`<label class="ad sm"><input type="checkbox" data-afor="${i}|${c}" ${(a.for||[]).includes(c)?'checked':''}><span>${S[c].k}</span></label>`).join('')}</div></div></div><div class="acts"><label class="ad sm"><input type="checkbox" data-spb="addons.${i}.note" ${a.note?'checked':''}><span>Ada ruang nota</span></label><button class="btn ghost" data-dela="${i}">Padam</button></div></div>`).join('')+`<button class="btn ghost" data-adda>+ Tambah item</button>`;
  }
  if(stab==='con'&&!draft.local.api&&!D.CONFIG.api)h+=`<div class="ed warnbox"><b>Peranti ni belum disambung.</b> Tampal URL Web App Google (hujung /exec) di bawah, isi PIN, kemudian tekan Uji sambungan.</div>`;
+ if(stab==='tv'){const v=draft.tv;
+  const sl=(k,label,min,max,step,unit,hint)=>`<label class="fld rng">${label}<span class="rv"><input type="range" data-tvs="${k}" min="${min}" max="${max}" step="${step}" value="${v[k]}"><b id="tvv-${k}">${v[k]}${unit}</b></span><small class="mut">${hint}</small></label>`;
+  h+=`<div class="ed"><div class="ch"><h2>Carousel di TV showroom</h2></div>
+   ${sl('hold','Masa berhenti setiap design',1,10,.5,' saat','Berapa lama satu design duduk di tengah sebelum gerak.')}
+   ${sl('glide','Masa bergerak ke design sebelah',1,6,.5,' saat','Lebih besar = gerak lebih perlahan.')}
+   ${sl('big','Saiz kad tengah',40,80,2,'% lebar skrin','Kad tengah tak akan lebih besar dari ruang antara tajuk dan nama.')}
+   ${sl('side','Saiz kad kiri dan kanan',55,100,1,'%','Lebih kecil = kad tengah lebih menonjol.')}
+   <div class="acts"><button class="btn ghost" data-tvr>Guna tetapan asal</button></div></div>`;
+ }
  if(stab==='co')h+=`<div class="g2">${inp('company.nama','Nama syarikat')}${inp('company.tel','No telefon syarikat')}${inp('company.alamat','Alamat showroom')}${inp('company.kilang','Alamat kilang')}</div><p class="mut">Keluar dalam brochure.</p>`;
  if(stab==='con')h+=`<p class="mut">Bahagian ni disimpan dalam telefon ni sahaja.</p><div class="g2">${inp('local.sales.n','Nama sales (dalam brochure)')}${inp('local.sales.p','No telefon sales','01x-xxx xxxx')}</div>
   <div class="g2">${inp('local.api','URL sambungan Google (Web App)','https://script.google.com/macros/s/.../exec')}${inp('local.pin','PIN pasukan','','password')}</div>
@@ -399,7 +430,7 @@ function setRender(){
 async function saveSet(){
  const apiChanged=(LOCAL.api||'')!==(draft.local.api||'');
  LOCAL=draft.local;ls.set('myr-local',LOCAL);if(apiChanged){SYNC.sig='';SYNC.at=0;setTimeout(pull,50)}
- const shared={v:1,mats:draft.mats,avail:draft.avail,warna:draft.warna,handles:draft.handles,addons:draft.addons,company:draft.company,styleText:draft.styleText,exText:draft.exText,customEx:draft.customEx,hideTv:draft.hideTv,cover:draft.cover};
+ const shared={v:1,mats:draft.mats,avail:draft.avail,warna:draft.warna,handles:draft.handles,addons:draft.addons,company:draft.company,styleText:draft.styleText,exText:draft.exText,customEx:draft.customEx,hideTv:draft.hideTv,cover:draft.cover,exCfg:draft.exCfg,tv:draft.tv};
  for(const c of CATS)if(!shared.avail[c].length){toast(`Sekurang-kurangnya satu material untuk ${S[c].n}.`,3500);return}
  SET=shared;ls.set('myr-set',SET);apply();render();
  if(API()&&LOCAL.pin){$('setsave').disabled=true;try{await post('saveSettings',{settings:shared});SYNC.sig=JSON.stringify(shared);SYNC.state='ok';SYNC.at=Date.now();syncBadge();toast('Disimpan untuk semua staff.')}catch(er){toast('Disimpan dalam telefon ni. '+er.message,4500)}$('setsave').disabled=false}
@@ -407,6 +438,7 @@ async function saveSet(){
  DIRTY=false;closeSheets();
 }
 $('setbody').addEventListener('input',ev=>{const t=ev.target,d=t.dataset;DIRTY=true;markDirty();
+ if(d.tvs){draft.tv[d.tvs]=+t.value;const o=$('tvv-'+d.tvs);if(o)o.textContent=t.value+(d.tvs==='hold'||d.tvs==='glide'?' saat':d.tvs==='big'?'% lebar skrin':'%');TV={...draft.tv};return}
  if(d.sp)setPath(draft,d.sp,t.value);
  if(d.spn)setPath(draft,d.spn,Math.max(0,Math.min(5,+t.value||0)));
  if(d.spl)setPath(draft,d.spl,t.value.split('\n').map(s=>s.trim()).filter(Boolean));
@@ -430,6 +462,15 @@ $('setbody').addEventListener('click',async ev=>{const b=ev.target.closest('butt
  if(d.uph!==undefined){const h=draft.handles[+d.uph];pickUpload(`handle/${h.id}`,h.n,id=>{h.img=id;setRender()});return}
  if(d.upex){pickUpload(d.upex,d.lbl);return}
  if(d.stab){stab=d.stab;setRender();return}
+ if(d.cfm||d.cfh||d.cfr||d.tvr!==undefined){DIRTY=true;setTimeout(markDirty,0)}
+ if(d.tvr!==undefined){draft.tv={...TVDEF};TV={...TVDEF};setRender();return}
+ if(d.cfr){delete draft.exCfg[d.cfr];setRender();return}
+ if(d.cfm||d.cfh){const[path,id]=(d.cfm||d.cfh).split('|'),[c,sid,key]=path.split('/'),y=S[c].s.find(x=>x.id===sid);
+  const cust=(draft.customEx[`${c}/${sid}`]||[]).findIndex(x=>x.key===key);
+  const dd=cust>=0?{custom:1,base:+draft.customEx[`${c}/${sid}`][cust].base||0,key}:{custom:0,key};
+  const f=cfgEff(c,y,dd,path),cf=draft.exCfg[path]={m:[...f.m],h:[...f.h]},arr=d.cfm?cf.m:cf.h;
+  const i=arr.indexOf(id);if(i>=0){if(arr.length===1){toast('Mesti ada sekurang-kurangnya satu.');return}arr.splice(i,1)}else arr.push(id);
+  const op=b.closest('details');setRender();const nd=$('setbody').querySelector(`[data-drop="${CSS.escape(path)}"] details`);if(nd&&op)nd.open=true;return}
  if(d.cov||d.addex||d.delex||d.addmat||d.delmat||d.addh||d.delh!==undefined||d.addw||d.delw||d.adda||d.dela!==undefined||d.nowimg){DIRTY=true;setTimeout(markDirty,0)}
  if(d.cov){const[p,id]=d.cov.split('|');draft.cover[p]=id;setRender();toast('Gambar utama dipilih. Tekan Simpan.');return}
  if(d.delm){if(b.dataset.sure!=='1'){for(const x of $('setbody').querySelectorAll('[data-sure]'))x.dataset.sure='';b.dataset.sure='1';toast('Tekan ✕ sekali lagi untuk padam.');return}try{await post('delete',{id:d.delm});toast('Dipadam.');await loadGallery(true)}catch(er){toast(er.message,4000)}return}
@@ -453,7 +494,7 @@ $('setsave').addEventListener('click',saveSet);
 /* ---------- events utama ---------- */
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b||b.closest('.gal')||b.closest('#setdlg .setbody')||b.closest('#settabs'))return;const d=b.dataset;
- if(b.hasAttribute('data-close')){if(b.closest('#setdlg')&&DIRTY&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Buang perubahan?';toast('Ada perubahan belum disimpan. Tekan "Buang perubahan?" untuk tutup tanpa simpan, atau tekan Simpan.',5000);setTimeout(()=>{b.dataset.sure='';b.textContent='Tutup'},5000);return}if(b.closest('#setdlg')){DIRTY=false;b.dataset.sure='';b.textContent='Tutup'}closeSheets();return}
+ if(b.hasAttribute('data-close')){if(b.closest('#setdlg')&&DIRTY&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Buang perubahan?';toast('Ada perubahan belum disimpan. Tekan "Buang perubahan?" untuk tutup tanpa simpan, atau tekan Simpan.',5000);setTimeout(()=>{b.dataset.sure='';b.textContent='Tutup'},5000);return}if(b.closest('#setdlg')){TV={...TVDEF,...(SET.tv||{})};DIRTY=false;b.dataset.sure='';b.textContent='Tutup'}closeSheets();return}
  if(d.cat){st.cat=d.cat;st.s=0;st.e=0;st.mat=null;st.adds.clear();st.dd=false;render();window.scrollTo({top:0});return}
  if(d.s!==undefined){st.s=+d.s;st.e=0;st.mat=null;st.dd=false;render();return}
  if(d.e!==undefined){st.e=+d.e;render();return}
@@ -492,9 +533,13 @@ function sizeRing(){
  if(W<700){SH.w=Math.round(Math.min(W*.84,400));SH.h=Math.round(SH.w*.78);sc0.style.removeProperty('--top')}
  else{
   /* kad tengah ambil ruang paling besar antara tajuk dan nama design */
-  const top=(tt?tt.getBoundingClientRect().bottom:H*.25)+18,bot=(sn?sn.getBoundingClientRect().top:H*.8)-14;
+  const hd=document.querySelector('.shd'),ss=$('sstyles');
+  const ssH=ss?Math.max(ss.scrollHeight,40):40;sc0.style.setProperty('--sb',(ssH+20)+'px');
+  const snH=sn?sn.getBoundingClientRect().height:50;
+  const top=Math.max(tt?tt.getBoundingClientRect().bottom:0,hd?hd.getBoundingClientRect().bottom:0)+16;
+  const bot=H-(ssH+20)-10-snH-12;
   let h=Math.max(180,bot-top);let w=h/.6;
-  if(w>W*.68){w=W*.68;h=w*.6}
+  if(w>W*TV.big/100){w=W*TV.big/100;h=w*.6}
   SH.w=Math.round(w);SH.h=Math.round(h);
   sc0.style.setProperty('--top',Math.round(top+(bot-top-SH.h)/2)+'px');
  }
@@ -521,22 +566,22 @@ const norm=a=>((a%360)+540)%360-180;
 function paint(){
  $('ring').style.transform=`translateZ(${-SH.R}px) rotateY(${-SH.ang}deg)`;
  let best=0,bd=999;
- SH.cards.forEach((c,i)=>{const r=Math.abs(norm(i*SH.step-SH.ang));if(r<bd){bd=r;best=i}const f=Math.max(0,1-r/SH.step);c.el.style.transform=`${c.base} translateZ(${(f*SH.w*.06).toFixed(1)}px) scale(${(.84+.16*f).toFixed(4)})`;const o=r>100?0:Math.max(0,Math.min(1,1.2-r/70));c.el.style.opacity=o.toFixed(3);c.el.style.visibility=o<.02?'hidden':'visible'});
+ SH.cards.forEach((c,i)=>{const r=Math.abs(norm(i*SH.step-SH.ang));if(r<bd){bd=r;best=i}const f=Math.max(0,1-r/SH.step);c.el.style.transform=`${c.base} translateZ(${(f*SH.w*.06).toFixed(1)}px) scale(${(TV.side/100+(1-TV.side/100)*f).toFixed(4)})`;const o=r>100?0:Math.max(0,Math.min(1,1.2-r/70));c.el.style.opacity=o.toFixed(3);c.el.style.visibility=o<.02?'hidden':'visible'});
  if(best!==SH.center){setTimeout(vidSync,0);if(SH.cards[SH.center])SH.cards[SH.center].el.classList.remove('on');SH.center=best;const c=SH.cards[best];if(c){c.el.classList.add('on');$('snm').textContent=c.e.n;$('sns').textContent=[c.y.n,c.e.t,...c.e.tags].filter(Boolean).join(' · ');$('sqrc').innerHTML=qrSvg(viewUrl(SH.cat,c.y,c.e));
   for(const b of $('sstyles').children)b.setAttribute('aria-pressed',+b.dataset.ss===c.si)}}
 }
 function vidSync(){SH.cards.forEach((c,i)=>{const v=c.el&&c.el.querySelector('video');if(!v)return;const d=Math.min(Math.abs(i-SH.center),SH.n-Math.abs(i-SH.center));if(SH.mode==='show'&&d<=1){if(!v.getAttribute('src'))v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{try{v.pause()}catch(er){}}})}
-function styleChips(){$('sstyles').innerHTML=S[SH.cat].s.map((y,i)=>`<button data-ss="${i}" aria-pressed="false">${esc(y.n)}</button>`).join('');SH.center=-1;paint()}
+function styleChips(){$('sstyles').innerHTML=S[SH.cat].s.map((y,i)=>`<button data-ss="${i}" aria-pressed="false">${esc(y.n)}</button>`).join('');SH.center=-1;sizeRing();paint()}
 let last=0;
 function tick(t){
  const dt=Math.min(.05,(t-(last||t))/1000);last=t;
  if(SH.mode==='show'){
   if(SH.anim){const a=SH.anim,k=Math.min(1,(t-a.t0)/a.d),ease=a.io?(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2):1-Math.pow(1-k,4);SH.ang=a.from+(a.to-a.from)*ease;if(k>=1){SH.anim=null;if(a.done)a.done()}}
-  else if(!SH.drag){
+  else if(!SH.drag){if(!SH.auto||SH.anim){const bar=$('sbar');if(bar&&bar.style.transform!=='scaleX(0)')bar.style.transform='scaleX(0)'}
    if(Math.abs(SH.vel)>.5){SH.ang+=SH.vel*dt;SH.vel*=Math.pow(.04,dt);if(Math.abs(SH.vel)<=.5){SH.vel=0;snap()}}
    else if(SH.auto&&!reduce){
-    if(!SH.holdT)SH.holdT=t;
-    if(t-SH.holdT>4500){SH.holdT=0;const to=Math.round(SH.ang/SH.step)*SH.step+SH.step;SH.anim={from:SH.ang,to,t0:t,d:1900,io:true,done:()=>{SH.holdT=performance.now()}}}
+    if(!SH.holdT)SH.holdT=t;{const bar=$('sbar');if(bar)bar.style.transform=`scaleX(${Math.min(1,(t-SH.holdT)/(TV.hold*1000)).toFixed(3)})`}
+    if(t-SH.holdT>TV.hold*1000){SH.holdT=0;const to=Math.round(SH.ang/SH.step)*SH.step+SH.step;SH.anim={from:SH.ang,to,t0:t,d:TV.glide*1000,io:true,done:()=>{SH.holdT=performance.now()}}}
    }
   }
   paint();
@@ -632,7 +677,7 @@ showInst();
 let VER=null;
 const getVer=()=>fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>t&&t.trim()).catch(()=>null);
 getVer().then(v=>{VER=v});
-setInterval(async()=>{if(!VER||SH.mode!=='show'||!SH.idle)return;const v=await getVer();if(v&&v!==VER)location.reload()},20*60*1000);
+setInterval(async()=>{if(!VER||SH.mode!=='show'||!SH.idle)return;const v=await getVer();if(v&&v!==VER)location.reload()},3*60*1000);
 
 document.addEventListener('error',ev=>{const t=ev.target;if(t&&t.tagName==='IMG')t.style.visibility='hidden'},true);
 if(window.MYRAndroid){const f=$('sfs');if(f)f.hidden=true}
