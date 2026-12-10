@@ -29,7 +29,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html styles.css app.js data.js draw.js sw.js manifest.webmanifest version.txt _site/
-          cp -r icons _site/
+          cp -r icons lib _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

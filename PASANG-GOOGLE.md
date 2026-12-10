@@ -11,7 +11,7 @@ Sekali je, lebih kurang 10 minit. Guna akaun Google syarikat (contoh akaun Gmail
 
 1. Dalam Sheet tu, tekan **Extensions → Apps Script**.
 2. Padam semua kod yang ada, kemudian tampal semua isi fail `google/Code.gs`.
-3. Cari baris `props.setProperty('PIN', '1234');` dan tukar `1234` kepada PIN pasukan.
+3. Cari baris `const PIN_PASUKAN = '1234';` dan tukar `1234` kepada PIN pasukan.
 4. Tekan ikon **Save** (disket).
 
 ## 3. Jalan setup
@@ -45,7 +45,7 @@ Lepas tu, setiap staff kena:
 
 ## Guna harian
 
-- **Upload gambar projek:** pilih design, tekan butang **+** kat atas gambar, dan pilih gambar (boleh banyak sekali). Gambar dikecilkan sendiri sebelum upload.
+- **Upload gambar / video projek:** tekan ✎ sebelah nama design, atau butang **+** kat atas gambar. Boleh pilih banyak sekali. Gambar dikecilkan sendiri; video maksimum 35MB.
 - **Tengok gambar:** tekan ikon kamera. Gambar keluar skrin penuh, leret kiri kanan.
 - **Padam gambar:** dalam gallery, tekan 🗑 dua kali.
 - **Gambar handle:** Settings → Handle → Upload gambar.
@@ -54,7 +54,7 @@ Lepas tu, setiap staff kena:
 
 ## Tukar PIN
 
-Buka Apps Script, tukar nombor dalam fungsi `tukarPin`, dan jalan fungsi tu. Lepas tu bagi tahu staff PIN baru. PIN dalam fungsi `setup` pun tukar sama, supaya tak tertukar balik kalau setup dijalan semula.
+Buka Apps Script, tukar `PIN_PASUKAN` di atas sekali, tekan Save, kemudian pilih fungsi `tukarPin` dan tekan Run. Lepas tu bagi tahu staff PIN baru.
 
 ## Kalau kod `Code.gs` dikemas kini
 

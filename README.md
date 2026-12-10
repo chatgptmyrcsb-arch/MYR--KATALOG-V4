@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# MYR--KATALOG-V4
-=======
 # Katalog MYR Furniture (PWA untuk staff)
 
 App katalog design kabinet dapur, wardrobe dan kabinet TV. Mod paparan karusel 3D untuk TV showroom, dan configurator untuk staff di showroom dan di tapak. Boleh install kat telefon macam app, dan boleh dibuka tanpa internet.
@@ -9,14 +6,9 @@ App katalog design kabinet dapur, wardrobe dan kabinet TV. Mod paparan karusel 3
 
 ### A. Terbitkan app (GitHub Pages)
 
-**Cara paling mudah (Windows):** double-click **`katalog.bat`**, kemudian pilih **1. Pasang kali pertama**. Lepas tu, setiap kali ada perubahan, pilih **2. Hantar update**.
+Kali pertama: buat repo `myr-katalog` (Public) dan drag semua isi folder ni ke GitHub ("uploading an existing file").
 
-Menu dalam `katalog.bat`:
-
-1. Pasang kali pertama: cipta repo, hantar semua fail, dan buka halaman Pages.
-2. Hantar update: simpan dan hantar perubahan. Web update sendiri dalam 1-2 minit.
-3. Preview dalam PC: buka app di `http://localhost:8080` (perlu Python).
-4. Buka link app, APK dan status build.
+Lepas tu, bila ada perubahan: double-click **`katalog.bat`**. Dia akan sambung folder ni ke repo (tanya nama akaun sekali je), dan hantar semua perubahan. Web dan app update sendiri dalam 1-2 minit.
 
 Cara manual:
 
@@ -83,12 +75,33 @@ Settings dikongsi dengan semua staff. Nak simpan kena ada PIN pasukan.
 | Tab | Guna untuk |
 |---|---|
 | Material | Tick material yang ada untuk Dapur / Wardrobe / TV. Ubah nama, kelebihan, spesifikasi, markah. Tambah material baru. |
-| Design | Ubah nama dan keterangan setiap gaya dan design. Upload gambar terus ikut design. |
+| Design | Ubah nama dan keterangan. Upload gambar dan video terus dalam kad design (PC boleh drag), pilih ★ gambar utama, padam ✕. Tambah design baru sendiri. Pilih design mana keluar di TV. |
 | Handle | Tambah, ubah atau padam handle. Upload gambar handle sebenar. |
 | Warna | Tambah atau buang warna dalam setiap palet. |
 | Item tambahan | Tambah item dan pilih kategori yang boleh pilih item tu. |
 | Syarikat | Nama, alamat, telefon syarikat untuk brochure. |
 | Sambungan | Nama dan telefon sales, URL Google, PIN (disimpan dalam telefon ni sahaja). |
+
+## Gambar dan video
+
+- Butang ✎ sebelah nama design (skrin utama) terus buka kad design tu dalam Settings.
+- Dalam kad design: tekan **+ Gambar / video**, atau drag fail dari PC ke dalam kad.
+- ★ = gambar utama. Gambar atau video ★ yang keluar dalam karusel TV.
+- Video maksimum 35MB. Video yang dihantar melalui WhatsApp biasanya dah cukup kecil. Video main sendiri tanpa bunyi bila kad dia di tengah karusel.
+- **+ Tambah design baru**: untuk projek sebenar yang tak ada dalam senarai. Pilih "Lukisan ikut design" untuk lukisan dan material asas.
+
+## Tag projek dan QR untuk customer
+
+- **Tag projek:** Settings → Design → "Tag projek", asingkan dengan koma, contoh `Siap Jan 2026, Pasir Mas, Shaker Ply`. Tag keluar atas kad TV, bawah nama design, dalam brochure dan halaman customer.
+- **QR di TV:** penjuru kanan bawah karusel tunjuk QR design yang di tengah. Customer scan, dan terus buka halaman design tu di telefon dia.
+- **QR dalam configurator:** butang QR atas gambar. Tunjuk kat customer untuk scan, atau salin link dan hantar.
+- **QR dalam brochure:** keluar sekali di bawah.
+- Halaman customer cuma tunjuk gambar, video, tag, material dan contact sales. Tiada Settings, dan tiada butang upload.
+- Supaya QR jalan untuk semua customer, masukkan URL Google dalam `data.js` (`CONFIG.api`).
+
+## Swatch warna sebenar
+
+Settings → Warna. Tekan petak warna untuk upload gambar swatch dari buku sampel. Warna asas dikira sendiri dari gambar tu, dan pintu dalam lukisan dibalut dengan corak gambar tu. Isi **Kod** kalau nak kod pembekal keluar dalam brochure.
 
 ## Brochure
 
@@ -102,10 +115,10 @@ Settings dikongsi dengan semua staff. Nak simpan kena ada PIN pasukan.
 |---|---|
 | `index.html`, `styles.css`, `app.js` | Rupa dan fungsi app |
 | `data.js` | Nilai asal: gaya, design, material, warna, handle, item. Juga `CONFIG.api` (URL Google). |
+| `lib/qrcode.js` | Library QR (MIT) |
 | `draw.js` | Lukisan kabinet yang berubah ikut material, warna dan handle |
 | `android/` | Projek app Android (APK) yang buka web app |
 | `google/Code.gs` | Kod untuk Google Apps Script (Settings bersama + gambar Drive) |
 | `.github/workflows/pages.yml` | Terbit web setiap kali ada push |
 | `.github/workflows/build-apk.yml` | Bina APK dan letak dalam Releases |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Bahagian PWA (install dan offline) |
->>>>>>> dfa7ec5 (Katalog MYR)

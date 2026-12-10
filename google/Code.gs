@@ -1,25 +1,39 @@
 /**
  * Katalog MYR — sambungan Google (Sheet + Drive)
- * Settings disimpan dalam Sheet ni. Gambar disimpan dalam folder Google Drive "MYR Katalog Gambar".
+ * Settings disimpan dalam Sheet ni. Gambar dan video disimpan dalam folder Google Drive "MYR Katalog Gambar".
  * Cara pasang: lihat PASANG-GOOGLE.md
  */
 const ROOT_NAME = 'MYR Katalog Gambar';
+const SHEET_NAME = 'Katalog MYR Settings';
 const CHUNK = 40000;
+const PIN_PASUKAN = '1234';   // <-- PIN pasukan. Tukar, kemudian jalan tukarPin()
 
-/** Jalan SEKALI selepas tampal kod ni. Tukar PIN di bawah dulu. */
+/** Jalan SEKALI selepas tampal kod ni. Selamat dijalan semula (data tak hilang, PIN tak berubah). */
 function setup() {
   const props = PropertiesService.getScriptProperties();
-  props.setProperty('PIN', '1234');           // <-- TUKAR PIN PASUKAN DI SINI
-  root_();
-  const ss = SpreadsheetApp.getActive();
-  if (!ss.getSheetByName('settings')) ss.insertSheet('settings');
-  if (!ss.getSheetByName('log')) ss.insertSheet('log').appendRow(['Masa', 'Staff', 'Tindakan', 'Butiran']);
+  if (!props.getProperty('PIN')) props.setProperty('PIN', PIN_PASUKAN);
+  const s = ss_();
+  if (!s.getSheetByName('settings')) s.insertSheet('settings');
+  if (!s.getSheetByName('log')) s.insertSheet('log').appendRow(['Masa', 'Staff', 'Tindakan', 'Butiran']);
+  Logger.log('Siap. Sheet: ' + s.getUrl());
   Logger.log('Siap. Folder gambar: ' + root_().getUrl());
 }
 
-/** Tukar PIN kemudian: tukar nombor di bawah, kemudian jalan fungsi ni. */
+/** Tukar PIN: tukar PIN_PASUKAN di atas, Save, kemudian jalan fungsi ni. */
 function tukarPin() {
-  PropertiesService.getScriptProperties().setProperty('PIN', '1234');
+  PropertiesService.getScriptProperties().setProperty('PIN', PIN_PASUKAN);
+  Logger.log('PIN ditukar.');
+}
+
+/** Sheet settings: guna Sheet yang skrip ni duduk dalam, atau cipta satu kalau skrip berdiri sendiri. */
+function ss_() {
+  try { const a = SpreadsheetApp.getActive(); if (a) return a; } catch (x) {}
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('SHEET');
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (x) {} }
+  const s = SpreadsheetApp.create(SHEET_NAME);
+  props.setProperty('SHEET', s.getId());
+  return s;
 }
 
 function doGet(e) {
@@ -76,8 +90,8 @@ function doPost(e) {
 
 /* ---------- settings dalam Sheet (lajur A, dipecah supaya muat) ---------- */
 function sheet_() {
-  const ss = SpreadsheetApp.getActive();
-  return ss.getSheetByName('settings') || ss.insertSheet('settings');
+  const s = ss_();
+  return s.getSheetByName('settings') || s.insertSheet('settings');
 }
 function readSettings_() {
   const sh = sheet_();
@@ -95,8 +109,8 @@ function writeSettings_(obj) {
   if (parts.length) sh.getRange(1, 1, parts.length, 1).setNumberFormat('@').setValues(parts);
 }
 function log_(by, what, detail) {
-  const ss = SpreadsheetApp.getActive();
-  const sh = ss.getSheetByName('log') || ss.insertSheet('log');
+  const s = ss_();
+  const sh = s.getSheetByName('log') || s.insertSheet('log');
   sh.appendRow([new Date(), by || '-', what, detail || '']);
 }
 
@@ -143,11 +157,13 @@ function gallery_(fresh) {
     const it = folder.getFiles();
     while (it.hasNext()) {
       const f = it.next();
-      if (!/^image\//.test(f.getMimeType())) continue;
+      const mime = f.getMimeType();
+      const isVid = /^video\//.test(mime);
+      if (!/^image\//.test(mime) && !isVid) continue;
       if (f.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) {
         try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (x) {}
       }
-      files.push({ id: f.getId(), n: f.getName() });
+      files.push(isVid ? { id: f.getId(), n: f.getName(), v: 1 } : { id: f.getId(), n: f.getName() });
     }
     if (files.length && path) out[path] = files.sort((a, b) => a.n.localeCompare(b.n, undefined, { numeric: true }));
     const sub = folder.getFolders();

@@ -15,15 +15,16 @@ function handleSvg(hd,x,y,w,h,drw){
 }
 function art(e0,mat,prof,u,opt){
  opt=opt||{};let e=e0;
- if(opt.col)e={...e0,c:opt.col.c,w:opt.col.w?1:0,p:opt.col.c,...(e0.c2?{}:{c2:undefined}),...(e0.ic?{}:{ic:undefined})};
+ if(opt.col)e={...e0,c:opt.col.c,w:opt.col.w?1:0,p:opt.col.c,tex:opt.col.tex||'',...(e0.c2?{}:{c2:undefined}),...(e0.ic?{}:{ic:undefined})};
  const lk=look(mat,e,prof),hd=opt.hd||{k:e.hl?'hl':'bar',c:e.h||'#3a3530'};
  const paint=(col,w)=>(lk.paint&&w)?(e.p||'#e6dccd'):col;
  const useW=w=>w&&lk.wood&&!lk.paint;
- const fA=useW(e.w)?`url(#a${u})`:paint(e.c,e.w);
- const c2=e.c2||e.c,w2=e.c2?e.w2:e.w,fB=useW(w2)?`url(#b${u})`:paint(c2,w2);
- const ic=e.ic||e.c,iw=e.ic?e.iw:e.w,fC=useW(iw)?`url(#c${u})`:paint(ic,iw);
+ const tex=e.tex&&lk.k!=='gls'?e.tex:'';
+ const fA=tex?`url(#t${u})`:useW(e.w)?`url(#a${u})`:paint(e.c,e.w);
+ const c2=e.c2||e.c,w2=e.c2?e.w2:e.w,fB=(tex&&!e.c2)?fA:useW(w2)?`url(#b${u})`:paint(c2,w2);
+ const ic=e.ic||e.c,iw=e.ic?e.iw:e.w,fC=(tex&&!e.ic)?fA:useW(iw)?`url(#c${u})`:paint(ic,iw);
  const wd=(id,col)=>`<pattern id="${id}" width="7" height="40" patternUnits="userSpaceOnUse"><rect width="7" height="40" fill="${col}"/><path d="M1.5 0q2 20 0 40M5 0q-1.5 20 1 40" stroke="#3b2416" stroke-opacity=".2" fill="none"/></pattern>`;
- let o=`<svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Lukisan ${e.n}, ${((window.MYR.M||{})[mat]||{}).n||''}"><defs>${wd('a'+u,e.c)}${wd('b'+u,c2)}${wd('c'+u,ic)}<linearGradient id="g${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef7f9"/><stop offset="1" stop-color="#93b9c3"/></linearGradient><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f0"/><stop offset="1" stop-color="#eaf5f8"/></linearGradient><pattern id="m${u}" width="80" height="60" patternUnits="userSpaceOnUse"><rect width="80" height="60" fill="#ebe8e3"/><path d="M0 40C20 30 30 50 50 20S70 10 80 5M10 60C25 45 40 55 60 35" stroke="#a9a39b" stroke-opacity=".55" fill="none"/></pattern></defs><rect width="240" height="160" fill="var(--wall)"/><rect y="140" width="240" height="20" fill="var(--floor)"/>`;
+ let o=`<svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Lukisan ${e.n}, ${((window.MYR.M||{})[mat]||{}).n||''}"><defs>${tex?`<pattern id="t${u}" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="${e.c}"/><image href="${tex}" width="60" height="60" preserveAspectRatio="xMidYMid slice"/></pattern>`:''}${wd('a'+u,e.c)}${wd('b'+u,c2)}${wd('c'+u,ic)}<linearGradient id="g${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef7f9"/><stop offset="1" stop-color="#93b9c3"/></linearGradient><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f0"/><stop offset="1" stop-color="#eaf5f8"/></linearGradient><pattern id="m${u}" width="80" height="60" patternUnits="userSpaceOnUse"><rect width="80" height="60" fill="#ebe8e3"/><path d="M0 40C20 30 30 50 50 20S70 10 80 5M10 60C25 45 40 55 60 35" stroke="#a9a39b" stroke-opacity=".55" fill="none"/></pattern></defs><rect width="240" height="160" fill="var(--wall)"/><rect y="140" width="240" height="20" fill="var(--floor)"/>`;
  const arch=(x,y,w,h)=>{const r=w/2;return `M${x} ${y+h}V${y+r}A${r} ${r} 0 0 1 ${x+w} ${y+r}V${y+h}Z`};
  const shkIn=(x,y,w,h,drw)=>{const P=lk.prof,i=drw?3:P==='nipis'?2.5:5,ln=`fill="none" stroke="#00000050" stroke-width="1.2"`;let s=`<rect x="${x+i}" y="${y+i}" width="${w-2*i}" height="${h-2*i}" fill="#000" fill-opacity=".05"/>`;
    if(P==='arch'&&!drw&&h>w)s+=`<path d="${arch(x+i,y+i,w-2*i,h-2*i)}" ${ln}/>`;
@@ -104,7 +105,8 @@ function doorSw(e,mat,prof,u,opt){ /* satu pintu dekat, 44x58 */
  opt=opt||{};const lk=look(mat,e,prof);const col=opt.col||{c:e.c,w:e.w};
  const c=(lk.paint&&col.w)?(e.p||'#e6dccd'):col.c,wood=col.w&&lk.wood&&!lk.paint;
  const hd=opt.hd||{k:e.hl?'hl':'bar',c:e.h||'#3a3530'};
- let fill=wood?`url(#sw${u})`:c,s=`<svg viewBox="0 0 44 58" aria-hidden="true"><defs><pattern id="sw${u}" width="7" height="40" patternUnits="userSpaceOnUse"><rect width="7" height="40" fill="${c}"/><path d="M1.5 0q2 20 0 40M5 0q-1.5 20 1 40" stroke="#3b2416" stroke-opacity=".22" fill="none"/></pattern><linearGradient id="sg${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef7f9"/><stop offset="1" stop-color="#93b9c3"/></linearGradient></defs>`;
+ const tx=col.tex&&lk.k!=='gls'?col.tex:'';
+ let fill=tx?`url(#st${u})`:wood?`url(#sw${u})`:c,s=`<svg viewBox="0 0 44 58" aria-hidden="true"><defs>${tx?`<pattern id="st${u}" width="44" height="58" patternUnits="userSpaceOnUse"><rect width="44" height="58" fill="${c}"/><image href="${tx}" width="44" height="58" preserveAspectRatio="xMidYMid slice"/></pattern>`:''}<pattern id="sw${u}" width="7" height="40" patternUnits="userSpaceOnUse"><rect width="7" height="40" fill="${c}"/><path d="M1.5 0q2 20 0 40M5 0q-1.5 20 1 40" stroke="#3b2416" stroke-opacity=".22" fill="none"/></pattern><linearGradient id="sg${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef7f9"/><stop offset="1" stop-color="#93b9c3"/></linearGradient></defs>`;
  const ins=`<rect x="8" y="8" width="28" height="42" fill="#000" fill-opacity=".05" stroke="#00000055" stroke-width="1.3"/>`;
  if(lk.k==='gls')s+=`<rect x="1" y="1" width="42" height="56" rx="2" fill="#a9aeb3"/><rect x="4" y="4" width="36" height="50" fill="url(#sg${u})"/><path d="M8 48L36 10" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>`;
  else if(lk.k==='alu')s+=`<rect x="1" y="1" width="42" height="56" rx="2" fill="#b4b9be"/><rect x="4" y="4" width="36" height="50" fill="${fill}"/>`+(lk.ashk?ins:'');
