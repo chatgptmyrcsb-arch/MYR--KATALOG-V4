@@ -68,8 +68,11 @@ Dalam Settings → Material (phone dan web), tekan nama material untuk buka edit
 ## Cara app kenal TV
 
 1. **APK baru:** app tanya Android sendiri sama ada peranti tu TV (mod TV atau Android TV / Leanback). Kalau ya, app terus guna paparan TV.
-2. **APK lama atau browser:** app teka. Android, tiada perkataan "Mobile", dan tiada skrin sentuh = TV. Sesetengah TV box gagal teka ni.
-3. **Paksa sendiri (paling pasti):** Settings → Sambungan → **Jenis peranti ni** → *TV showroom*, kemudian Simpan. Disimpan dalam TV tu sahaja.
+2. **APK lama:** kalau app dibuka dalam APK dan skrin melintang yang besar (bukan telefon), app anggap TV. Tablet yang buka APK secara melintang pun akan jadi TV; tukar di Settings kalau tak mahu.
+3. **Nama TV atau TV box:** app kenal terus Android TV, Google TV, Samsung (Tizen), LG (webOS), Sony BRAVIA, Sharp AQUOS, Panasonic VIERA, Hisense VIDAA, Xiaomi Mi Box / Mi TV / TV stick, Chromecast, Fire TV, Astro Ulti Box, unifi TV, Coocaa, Skyworth, Changhong, Devant, dan TV box Android biasa (X96, H96, T95, MXQ, TX3).
+4. **Jenama TV popular** (Toshiba, TCL, Philips, Haier, Sharp, Panasonic, Hisense, Sony, Samsung, LG, Xiaomi, Realme, Acer, Polytron, Prism, Nokia, Pensonic, Akira, iSonic): dikira TV bila skrin besar melintang dan bukan tablet.
+5. **Lain-lain:** Android tanpa "Mobile" dan tanpa skrin sentuh.
+6. **Paksa sendiri (paling pasti):** Settings → Sambungan → **Jenis peranti ni** → *TV showroom*, kemudian Simpan. Disimpan dalam TV tu sahaja.
 
 ## Mod paparan showroom (TV)
 

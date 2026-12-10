@@ -19,8 +19,16 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='10 Dis · TV ubah pilihan';
-const isTV=()=>LOCAL.tvMode==='on'||(LOCAL.tvMode!=='off'&&/MYRTV/.test(navigator.userAgent))||(LOCAL.tvMode!=='off'&&/Android/i.test(navigator.userAgent)&&!/Mobile/i.test(navigator.userAgent)&&(navigator.maxTouchPoints||0)===0);
+const APPV='10 Dis · TV dikesan v3';
+/* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
+const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
+const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
+const isTV=()=>{if(LOCAL.tvMode==='on')return true;if(LOCAL.tvMode==='off')return false;const ua=navigator.userAgent;
+ if(TV_PASTI.test(ua))return true;
+ const sw=screen.width||innerWidth,sh=screen.height||innerHeight,big=Math.min(sw,sh)>=500&&sw>sh,tab=/Tab|Pad|SM-[TXP]\d/i.test(ua);
+ if(/MYRKatalogApp/.test(ua)&&big)return true;
+ if(/Android/i.test(ua)&&big&&!tab&&TV_JENAMA.test(ua)&&(/\bTV\b|_TV|TV_/i.test(ua)||!/Mobile/i.test(ua)))return true;
+ return /Android/i.test(ua)&&!/Mobile/i.test(ua)&&(navigator.maxTouchPoints||0)===0};
 function tvClass(){document.documentElement.classList.toggle('tv',isTV())}
 /* Tiga paparan: TV (karusel + detail produk), phone (terus ke katalog), web (karusel + katalog dua lajur) */
 const DEV=isTV()?'tv':(Math.min(innerWidth,screen.width||innerWidth)<760?'phone':'web');
