@@ -51,6 +51,20 @@ Nota keselamatan: fail `android/app/myr.keystore` ialah kunci tandatangan APK. K
 - **Android (Chrome):** buka link app → menu ⋮ → **Install app**.
 - **iPhone (Safari):** buka link app → butang Share → **Add to Home Screen**.
 
+## Paparan ikut peranti (auto)
+
+App kesan sendiri jenis peranti. Boleh paksa dalam Settings → Sambungan → "Jenis peranti ni".
+
+| Peranti | Apa keluar |
+|---|---|
+| **TV** | Karusel + QR dengan arahan scan. Tekan gambar: detail produk macam brochure (gambar besar, spesifikasi, kelebihan material, QR). Tiada configurator, tiada brochure. Settings cuma ada Paparan TV dan Sambungan. Lagu latar main di TV sahaja. |
+| **Phone** | Terus buka katalog (tiada karusel). Tekan material: helaian detail besar keluar dari bawah. |
+| **Web (PC / tablet)** | Karusel sebagai pintu masuk, kemudian katalog dua lajur. Tekan material: panel detail besar di tengah. |
+
+Dalam Settings → Material (phone dan web), tekan nama material untuk buka editor besar di depan.
+
+**Lagu latar (TV sahaja):** Settings → Paparan TV → Lagu latar. Letak link YouTube atau link fail MP3. Lagu terus main bila app APK dibuka di TV. Player YouTube keluar sebagai kad kecil di penjuru (syarat YouTube). Kalau keluar "Video unavailable", pemilik video tak benarkan embed: guna link MP3.
+
 ## Mod paparan showroom (TV)
 
 App dibuka dengan karusel 3D latar hitam. Kad gambar kabinet berputar sendiri.
