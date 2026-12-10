@@ -921,3 +921,4 @@ html.tv .rv input{height:40px}
 @media(max-width:1000px){.sqr{padding:10px 14px 10px 10px}.sqrt small{display:none}}
 @media(max-width:1100px){html.dev-tv .sqrc{width:96px}html.dev-tv .sqr{max-width:300px}}
 @media(max-width:1100px){html.dev-tv #shint{display:none}}
+.devnow{margin:4px 0 8px;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:14px;color:var(--mut)}.devnow b{color:var(--ink)}

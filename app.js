@@ -19,6 +19,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
+const APPV='10 Dis · TV ubah pilihan';
 const isTV=()=>LOCAL.tvMode==='on'||(LOCAL.tvMode!=='off'&&/MYRTV/.test(navigator.userAgent))||(LOCAL.tvMode!=='off'&&/Android/i.test(navigator.userAgent)&&!/Mobile/i.test(navigator.userAgent)&&(navigator.maxTouchPoints||0)===0);
 function tvClass(){document.documentElement.classList.toggle('tv',isTV())}
 /* Tiga paparan: TV (karusel + detail produk), phone (terus ke katalog), web (karusel + katalog dua lajur) */
@@ -575,6 +576,7 @@ function setRender(){
  if(stab==='co')h+=`<div class="g2">${inp('company.nama','Nama syarikat')}${inp('company.tel','No telefon syarikat')}${inp('company.alamat','Alamat showroom')}${inp('company.kilang','Alamat kilang')}</div><p class="mut">Keluar dalam brochure.</p>`;
  if(stab==='con')h+=`<p class="mut">Bahagian ni disimpan dalam telefon ni sahaja.</p><div class="g2">${inp('local.sales.n','Nama sales (dalam brochure)')}${inp('local.sales.p','No telefon sales','01x-xxx xxxx')}</div>
   <div class="g2">${inp('local.api','URL sambungan Google (Web App)','https://script.google.com/macros/s/.../exec')}${inp('local.pin','PIN pasukan','','password')}</div>
+  <p class="devnow">Peranti ni dikesan sebagai <b>${DEV==='tv'?'TV':DEV==='phone'?'Telefon':'Web / tablet'}</b> · Versi app <b>${APPV}</b></p>
   <label class="fld">Jenis peranti ni<select data-sp="local.tvMode">${opt([['auto','Kesan sendiri'],['on','TV showroom (main sahaja, sorok butang ubah)'],['off','Telefon / PC (boleh ubah)']],draft.local.tvMode||'auto')}</select></label>
   <div class="acts"><button class="btn ghost" data-test>Uji sambungan</button><button class="btn ghost" data-regal>Muat semula gambar</button></div><p class="mut" id="conmsg" role="status"></p>
   ${(draft.local.api||D.CONFIG.api)?`<div class="ed share"><div><h2 style="margin:0 0 4px;font-size:16px">Sambung peranti lain</h2><p class="mut" style="margin:0">Scan QR ni dengan telefon atau tablet lain, dan dia terus tersambung. Untuk APK dan TV, tampal URL dalam ruang URL di atas. Cara paling mudah untuk semua peranti: masukkan URL dalam <code>data.js</code>.</p></div><div class="shq">${qrSvg(location.origin+location.pathname+'?sambung='+encodeURIComponent(draft.local.api||D.CONFIG.api))}</div></div>`:''}`;
