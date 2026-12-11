@@ -1687,3 +1687,9 @@ img[data-fit]{object-fit:contain!important;transform:none!important;background:#
  .cmat{font-size:max(7.5px,calc(var(--w) * .0088))!important}
  .cband .ctg{font-size:max(8px,calc(var(--w) * .0092))!important}
 }
+/* gradient ikut panjang tulisan: gelap di kiri bawah sahaja, pudar ke kanan & atas */
+@media (min-width:701px){
+ .cband{right:auto!important;max-width:75%;padding-right:calc(var(--w) * .1)!important;background:radial-gradient(120% 130% at 0% 100%,#000000c8 0%,#00000088 45%,#0000 72%)!important}
+ .cband b,.cband p,.cband .ctg,.cmat{text-shadow:0 1px 3px #0009,0 0 12px #0007}
+ .cmb u{box-shadow:0 0 3px #0008}
+}
