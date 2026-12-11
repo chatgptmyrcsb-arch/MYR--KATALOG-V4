@@ -19,7 +19,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='11 Dis · TV Material detail penuh';
+const APPV='11 Dis · Settings Material → 3D';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -498,7 +498,14 @@ function matEd(id){const m=draft.mats[id],p=`mats.${id}`;
    <label class="fld">Kelebihan (satu baris satu)<textarea data-spl="${p}.plus" rows="4">${esc((m.plus||[]).join('\n'))}</textarea></label>
    <label class="fld">Spesifikasi (format "Label: nilai", satu baris satu)<textarea data-spd="${p}.det" rows="3">${esc((m.det||[]).map(r=>r.join(': ')).join('\n'))}</textarea></label>
    <div class="g2">${inp(p+'.fit','Sesuai untuk')}${inp(p+'.warn','Amaran (kosongkan kalau tiada)')}${inp(p+'.body','Badan kabinet (kosong = standard)')}</div>
-   <div class="g4">${RL.map((l,i)=>`<label class="fld">${l} (1-5)<input type="number" min="0" max="5" data-spn="${p}.r.${i}" value="${esc((m.r||[])[i]??0)}"></label>`).join('')}</div></div>`}
+   <div class="g4">${RL.map((l,i)=>`<label class="fld">${l} (1-5)<input type="number" min="0" max="5" data-spn="${p}.r.${i}" value="${esc((m.r||[])[i]??0)}"></label>`).join('')}</div>${mat3dEd(id,m,p)}</div>`}
+/* halaman 3D Material: teras + teks setiap lapisan (kelebihan, bar, kalis banjir & nama di atas pun dipakai di sana) */
+function mat3dEd(id,m,p){const B=window.MYRMaterial&&MYRMaterial.base?MYRMaterial.base(id,m.n):null;
+ if(!B)return `<p class="mehint">Paparan 3D: tiada model 3D untuk material ni lagi. Kelebihan, bar penilaian dan kalis banjir tetap dipakai di halaman produk.</p>`;
+ const cur=B.L.map((d,i)=>{const x=(m.lap||[])[i];return [(x&&x[0])||d[0],(x&&x[1])||d[1]]});
+ return `<div class="me3d"><p class="mehint"><b>Paparan 3D Material</b> (tab Material &amp; butang "Lihat lapisan dalaman"). Nama, kalis banjir, kelebihan dan bar penilaian di atas pun keluar di sana. Model 3D: ${esc(B.n)}, ${B.L.length} lapisan.</p>
+   ${inp(p+'.teras','Teras / papan (baris "+ ..." di bawah nama)',B.core)}
+   <label class="fld">Lapisan 3D (format "Tajuk: penerangan", satu baris satu lapisan, ikut susunan dari lapisan 1 hingga ${B.L.length})<textarea data-spd="${p}.lap" rows="${Math.min(B.L.length+1,8)}">${esc(cur.map(r=>r.join(': ')).join('\n'))}</textarea></label></div>`}
 function matModal(id){const m=draft.mats[id];const keep=window.MYR.M;window.MYR.M=draft.mats;let pic='';try{const e=S.dapur.s[0].ex[0];pic=art(e,id,'klasik','ME')}finally{window.MYR.M=keep}
  const cats=CATS.filter(c=>draft.avail[c].includes(id)).map(c=>S[c].k);
  return `<div class="medlg" role="dialog" aria-modal="true" aria-labelledby="medt"><div class="mebox">

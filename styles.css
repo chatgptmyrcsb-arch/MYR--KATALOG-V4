@@ -1511,3 +1511,9 @@ html.tv :is(.tabs button,.scats button,#matx .cats button)[aria-pressed=true]:fo
  #matx .tag b{font-size:13px!important;line-height:1.2}
  #matx .tag em{font-size:9.5px}
 }
+/* ===== Settings > Ubah material: bahagian Paparan 3D Material ===== */
+.me3d{display:grid;gap:12px;margin-top:6px;padding-top:14px;border-top:1px solid #ffffff1f}
+.mehint{margin:0;font-size:13px;line-height:1.45;color:#a9adb5}.mehint b{color:#fff;font-weight:700}
+.me3d textarea{font-size:13.5px;line-height:1.5}
+/* TV: kelebihan dari Settings boleh panjang — satu baris setiap satu supaya tak tolak profil/warna ke atas rak */
+@media (max-height:600px) and (min-width:761px){#matx .info .mxplus li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex!important;max-width:100%}#matx .info .mxplus li>*{min-width:0}}
