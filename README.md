@@ -177,4 +177,9 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Kalau peranti tiada WebGL, tab Material tunjuk gambar anatomi dalam `lib/img/mat/` sebagai ganti.
 - Kad bawah ialah dek bertindih: kad pilihan besar di depan, kad lain bertindih di belakang dan berpusing tanpa hujung.
 - Pilih profil atau warna: model 3D rapat jadi satu panel dan warna kemasan bertukar perlahan ke pilihan. Warna dalam `COLS` (lib/material.js) ialah contoh sahaja, bukan senarai stok.
+- Shaker HDF: teras HDF HMR hijau satu keping dengan poket Shaker, lapisan cat putih dan primer (terpotong serong bila pecah supaya nampak teras), dan engsel tersembunyi.
+- Shaker Aluminium: 4 batang bingkai aluminium potong serong, siku L dengan skru di 4 bucu, jalur getah EPDM, panel tengah ACP beralur, dan engsel.
+- Dek kad besar bila sedang pilih (anak panah kiri/kanan, tetikus di atas dek). Tekan OK atau klik kad: dek turun dan mengecil supaya model 3D jadi tumpuan.
+- Fokus semua butang (menu atas, configurator, detail TV, Settings, Material) guna gaya "kanta kaca cecair": butang membesar macam di bawah kanta cembung. Saiz ikut butang: kecil lebih besar, kad besar sikit sahaja. Kodnya di hujung app.js (kelas .lz).
+- Settings di TV ringkas: Paparan TV (masa carousel, saiz kad, lagu on/off, kuat bunyi) dan Sambungan (URL, PIN, jenis peranti). Tambah material, gambar, detail, upload lagu dan nama sales hanya dari telefon, tablet atau web.
 - Kalau tiada sentuhan/butang: 4 saat model pecah semula (explode), kemudian 6 saat (bar merah pada kad) baru gerak ke material seterusnya, dan berulang setiap 6 saat. Masa diubah di `AUTO_WAIT` dan `AUTO_EACH`.

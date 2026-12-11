@@ -19,7 +19,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='11 Dis · Material dek + warna';
+const APPV='11 Dis · Kanta semua + TV ringkas';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -590,13 +590,13 @@ function setRender(){
    <div class="acts"><button class="btn ghost" data-tvr>Guna tetapan asal</button></div></div>
    <div class="ed"><div class="ch"><h2>Lagu latar</h2><span class="mut">Main di TV sahaja, tiada apa keluar di skrin</span></div>
    <label class="ad"><input type="checkbox" data-spb="tv.musicOn" ${v.musicOn?'checked':''}><span>Main lagu di TV showroom</span></label>
-   <div class="acts" style="justify-content:flex-start"><button class="btn dark" data-upmus>Upload lagu MP3</button><span class="mut" style="font-size:13px">${/drive\.google/.test(v.music||'')?'Lagu dari upload sedang dipakai.':(v.music||'')==='lagu.mp3'?'Guna fail lagu.mp3 dalam folder app.':'Guna link di bawah.'}</span></div>
-   <label class="fld">Atau link fail MP3<input data-sp="tv.music" value="${esc(v.music||'')}" placeholder="lagu.mp3 atau https://.../lagu.mp3" inputmode="url" autocomplete="off"></label>
+   ${DEV==='tv'?`<p class="mut" style="margin:0;font-size:13px">Tukar atau upload lagu dari telefon / web (Settings → Paparan TV).</p>`:`<div class="acts" style="justify-content:flex-start"><button class="btn dark" data-upmus>Upload lagu MP3</button><span class="mut" style="font-size:13px">${/drive\.google/.test(v.music||'')?'Lagu dari upload sedang dipakai.':(v.music||'')==='lagu.mp3'?'Guna fail lagu.mp3 dalam folder app.':'Guna link di bawah.'}</span></div>
+   <label class="fld">Atau link fail MP3<input data-sp="tv.music" value="${esc(v.music||'')}" placeholder="lagu.mp3 atau https://.../lagu.mp3" inputmode="url" autocomplete="off"></label>`}
    ${sl('vol','Kuat bunyi',0,100,5,'%','Telefon dan web tak main lagu.')}
-   <p class="mut" style="margin:0;font-size:13px">Lagu terus main bila app (APK) dibuka di TV, dan ulang tanpa henti. Link YouTube tak boleh main senyap, jadi guna fail MP3 (maksimum 35MB). Tekan Simpan selepas upload.</p></div>`;
+   <p class="mut" style="margin:0;font-size:13px">Lagu terus main bila app (APK) dibuka di TV, dan ulang tanpa henti. ${DEV==='tv'?'':'Link YouTube tak boleh main senyap, jadi guna fail MP3 (maksimum 35MB). Tekan Simpan selepas upload.'}</p></div>`;
  }
  if(stab==='co')h+=`<div class="g2">${inp('company.nama','Nama syarikat')}${inp('company.tel','No telefon syarikat')}${inp('company.alamat','Alamat showroom')}${inp('company.kilang','Alamat kilang')}</div><p class="mut">Keluar dalam brochure.</p>`;
- if(stab==='con')h+=`<p class="mut">Bahagian ni disimpan dalam telefon ni sahaja.</p><div class="g2">${inp('local.sales.n','Nama sales (dalam brochure)')}${inp('local.sales.p','No telefon sales','01x-xxx xxxx')}</div>
+ if(stab==='con')h+=`<p class="mut">Bahagian ni disimpan dalam ${DEV==='tv'?'TV':'telefon'} ni sahaja.${DEV==='tv'?' Tambah material, gambar dan detail dibuat dari telefon, tablet atau web.':''}</p>${DEV==='tv'?'':`<div class="g2">${inp('local.sales.n','Nama sales (dalam brochure)')}${inp('local.sales.p','No telefon sales','01x-xxx xxxx')}</div>`}
   <div class="g2">${inp('local.api','URL sambungan Google (Web App)','https://script.google.com/macros/s/.../exec')}${inp('local.pin','PIN pasukan','','password')}</div>
   <p class="devnow">Peranti ni dikesan sebagai <b>${DEV==='tv'?'TV':DEV==='phone'?'Telefon':'Web / tablet'}</b> · Versi app <b>${APPV}</b></p>
   <label class="fld">Jenis peranti ni<select data-sp="local.tvMode">${opt([['auto','Kesan sendiri'],['on','TV showroom (main sahaja, sorok butang ubah)'],['off','Telefon / PC (boleh ubah)']],draft.local.tvMode||'auto')}</select></label>
@@ -893,4 +893,28 @@ if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').ca
 
 /* pill gaya elak kotak QR: simpan kedudukan kiri QR dalam --sqrl */
 {const sq=()=>{const q=document.getElementById('sqr');if(!q)return;const r=q.getBoundingClientRect();document.documentElement.style.setProperty('--sqrl',(r.width&&getComputedStyle(q).display!=='none'?r.left:innerWidth)+'px')};addEventListener('resize',sq);addEventListener('load',sq);setTimeout(sq,600);setInterval(sq,3000)}
+
+/* fokus "kanta kaca cecair" di semua tempat: butang yang difokus (remote/keyboard) membesar macam di bawah kanta cembung.
+   Saiz kanta ikut saiz butang: butang kecil lebih besar, kad besar sikit sahaja. */
+{const SEL='button,a[href],summary,label,[role=button],[role=tab],[role=option],[role=radio],[role=checkbox],[role=menuitem],[role=link],[tabindex]';
+ const NO='input,textarea,select,section,main,header,nav,dialog,[role=dialog],[role=group],[role=list],.mxc,#matx,.ring,.ring *,.show,.scene,.tvd,.view,.frame,body,html';
+ const tv=()=>document.documentElement.classList.contains('tv');
+ let cur=null;
+ const off=el=>{if(!el)return;el.classList.remove('lz','lzbg');el.classList.add('lzt');setTimeout(()=>{if(el!==cur)el.classList.remove('lzt','lzrel');el.style.removeProperty('--lz')},600)};
+ document.addEventListener('focusin',e=>{let el=e.target;if(!(el instanceof Element))return;
+  if(el.matches('input[type=checkbox],input[type=radio]'))el=el.closest('label')||el;
+  off(cur);cur=null;
+  if(!el.matches(SEL)||el.matches(NO))return;
+  let vis=true;try{vis=e.target.matches(':focus-visible')||tv()}catch(er){vis=tv()}if(!vis)return;
+  const r=el.getBoundingClientRect();if(!r.width||!r.height||r.width*r.height>innerWidth*innerHeight*.2)return;
+  const cs=getComputedStyle(el);if(cs.display==='contents')return;
+  let s=1+Math.max(.04,Math.min(.3,12/r.height,40/r.width));
+  for(let p=el.parentElement,i=0;p&&i<6;p=p.parentElement,i++){const o=getComputedStyle(p);if(/(auto|hidden|scroll)/.test(o.overflowX+o.overflowY)){s=Math.min(s,1.14);break}}
+  el.style.setProperty('--lz',s.toFixed(3));
+  if(cs.backgroundImage==='none')el.classList.add('lzbg');
+  if(cs.position==='static')el.classList.add('lzrel');
+  el.classList.add('lzt','lz');cur=el},true);
+ document.addEventListener('focusout',e=>{if(e.target===cur||(cur&&cur.contains(e.target))){off(cur);cur=null}},true);
+ document.addEventListener('pointerdown',()=>{if(cur&&!tv()){off(cur);cur=null}},true);
+}
 })();
