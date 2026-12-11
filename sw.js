@@ -6,7 +6,7 @@ const FONT='myr-font';
 const SHELL=['./','index.html','styles.css','data.js','draw.js','app.js','lib/material.js','lib/qrcode.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{
  /* cache:'reload' supaya tak ambil salinan lama dari cache browser */
- e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>{if(r.ok)return c.put(u,r)}).catch(()=>{})))).then(()=>self.skipWaiting()));
+ e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>fetch(new Request(bust(u),{cache:'reload'})).then(r=>{if(r.ok)return c.put(u,r)}).catch(()=>{})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
  /* buang simpanan versi lama; gambar dari simpanan lama dipindah ke 'myr-img' supaya tak perlu muat turun semula */
@@ -14,6 +14,8 @@ self.addEventListener('activate',e=>{
   if(x.endsWith('-img')){try{const o=await caches.open(x),n=await caches.open('myr-img');for(const q of await o.keys()){const h=await o.match(q);if(h)await n.put(q,h)}}catch(er){}}
   return caches.delete(x)}))).then(()=>self.clients.claim()));
 });
+/* alamat unik setiap versi: CDN GitHub terpaksa beri fail terbaru, jadi semua fail sepadan */
+const bust=u=>u+(u.includes('?')?'&':'?')+'v='+encodeURIComponent(V);
 const put=(name,r,res)=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clone();caches.open(name).then(c=>c.put(r,cp)).catch(()=>{})}return res};
 self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET')return;
@@ -30,5 +32,5 @@ self.addEventListener('fetch',e=>{
  if(r.mode==='navigate'){
   e.respondWith(caches.open(V).then(c=>c.match('index.html').then(h=>h||fetch(r).then(res=>{if(res.ok&&!u.search)c.put('index.html',res.clone());return res}))).catch(()=>caches.match('index.html')));return}
  /* fail app: simpanan dulu (versi ni), kalau tiada ambil dari internet dan simpan */
- e.respondWith(caches.open(V).then(c=>c.match(r,{ignoreSearch:true}).then(h=>h||fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}))));
+ e.respondWith(caches.open(V).then(c=>c.match(r,{ignoreSearch:true}).then(h=>h||fetch(bust(u.pathname+u.search),{cache:'reload'}).catch(()=>fetch(r)).then(res=>{if(res.ok)c.put(r,res.clone());return res}))));
 });

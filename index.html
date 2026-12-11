@@ -14,6 +14,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>/* pulih sendiri: kalau skrip gagal semasa buka (fail versi lama/baru bercampur), buang simpanan app dan muat semula sekali */
+(function(){var t=Date.now();addEventListener('error',function(e){if(!(e instanceof ErrorEvent)||Date.now()-t>15000||!('caches' in window))return;try{if(sessionStorage.getItem('myr-heal'))return;sessionStorage.setItem('myr-heal','1')}catch(x){return}
+caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!=='myr-img'&&n!=='myr-font'}).map(function(n){return caches.delete(n)}))}).then(function(){location.reload()})})})();</script>
 <link rel="stylesheet" href="styles.css">
 <!-- Fon dimuat tanpa menyekat paparan pertama (app terus keluar, fon tukar bila sampai) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">

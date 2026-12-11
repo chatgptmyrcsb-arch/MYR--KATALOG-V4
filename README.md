@@ -183,7 +183,7 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Fokus semua butang (menu atas, configurator, detail TV, Settings, Material) guna gaya "kanta kaca cecair": butang membesar macam di bawah kanta cembung. Saiz ikut butang: kecil lebih besar, kad besar sikit sahaja. Kodnya di hujung app.js (kelas .lz).
 - Settings di TV ringkas: Paparan TV (masa carousel, saiz kad, lagu on/off, kuat bunyi) dan Sambungan (URL, PIN, jenis peranti). Tambah material, gambar, detail, upload lagu dan nama sales hanya dari telefon, tablet atau web.
 - Kalau tiada sentuhan/butang: 4 saat model pecah semula (explode), kemudian 6 saat (bar merah pada kad) baru gerak ke material seterusnya, dan berulang setiap 6 saat. Masa diubah di `AUTO_WAIT` dan `AUTO_EACH`.
-- Dek material kini kipas melengkung: kad potret bergambar penuh, kad tengah ada kanta kaca.
+- Dek material kini kipas melengkung: kad potret bergambar penuh, kad tengah ada kanta kaca. Kad berjarak (tidak bertindih), lengkung landai; jarak dan lengkung dalam `place()` lib/material.js (R, TH, push), saiz kad `--cw` dalam styles.css.
 
 ### Carousel utama
 - Kad tengah jadi kaca cembung (rim terang, pantulan, gambar sedikit membesar) bila dipilih dengan anak panah atau remote, termasuk bila fokus turun ke panel material atau pil gaya. Hilang bila guna tetikus/sentuh.
@@ -199,4 +199,11 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Bila katalog diterbitkan, GitHub tukar nama simpanan dalam `sw.js`. Versi baru dimuat turun di belakang tabir dan app muat semula sendiri bila selamat: dalam 8 saat pertama selepas buka, atau bila skrin utama sedang rehat.
 - Fon Inter dimuat tanpa menyekat paparan pertama. Gambar Google Drive dan fon disimpan berasingan dan tidak dibuang bila versi bertukar.
 - Tanpa internet app tetap boleh dibuka (termasuk pautan QR yang pernah dibuka).
-- Pil gaya (bawah): 4 sahaja pada satu masa, dengan anak panah ‹ › untuk 4 seterusnya. Remote: → pada pil terakhir terus ke halaman seterusnya. Pil aktif kaca cembung merah, yang lain kaca gelap. Bilangan per halaman: `SSN` dalam app.js.
+- Pil gaya (bawah): 4 sahaja, gelung tanpa hujung (selepas gaya terakhir terus ke yang pertama). Remote: → pada pil terakhir gelongsor satu gaya; anak panah ‹ › untuk tetikus/sentuh. Pil aktif kaca cembung merah, yang lain kaca gelap. Bilangan per halaman: `SSN` dalam app.js.
+- Fokus remote/kekunci: cincin putih tebal + cahaya di luar kaca (kelas .lz, kad tengah karusel, kad dek material, profil/warna). Kaca biasa kekal halus, jadi fokus jelas. Pil merah = gaya aktif; cincin putih = tempat fokus sekarang. Bila fokus turun ke panel/pil, kad tengah malap sedikit.
+- Panel material (kiri) dan QR (kanan) duduk sama aras: dasar, jarak tepi dan tinggi disamakan (`panEq` dalam app.js), di atas baris pil.
+- Bar kategori dalam halaman Material dipin tepat di tempat bar skrin utama (`pinCats` dalam lib/material.js), jadi tidak bergerak bila Material dibuka.
+- Bar kategori: tab aktif = kaca cembung lut sinar (tulisan putih); tab yang difokus = kaca cembung putih (tulisan hitam) dengan cincin putih.
+- Material 3D: pilih warna atau profil → model rapat, kamera dekat (lebih besar), label dan anak panah pudar, dek turun. 4 saat tanpa tekan apa-apa → kembali ke paparan pecah asal dengan label. Kadar zum: `1.35` dalam `frame()` lib/material.js.
+- Kawasan kosong dek kad tidak lagi menghalang klik pada butang warna/profil.
+- Pulih sendiri: `sw.js` muat turun fail versi baru dengan alamat unik (`?v=`) supaya semua fail sepadan. Kalau skrip gagal semasa buka, `index.html` buang simpanan app dan muat semula sekali.

@@ -1314,7 +1314,7 @@ html.tv :is(.tabs button,.scats button,#matx .cats button)[aria-pressed=true]:fo
 #matx .prof button.kf img,#matx .prof button.kf i.slab{outline:0;box-shadow:inset 0 1.5px 0 #ffffffd9,inset 0 0 0 1px #ffffff80,0 12px 24px -8px #000c,0 0 0 2px #ffffffb3,0 0 20px -2px #ffffff66}
 #matx .cols button.kf i{transform:none;box-shadow:inset 0 2px 1px #ffffffb3,inset 0 -3px 6px -2px #ffffff59,0 10px 20px -6px #000c,0 0 0 2px #ffffffd9,0 0 18px -2px #ffffff66}
 /* ===== Dek Material: kipas melengkung, kad tegak penuh gambar, kad tengah di bawah kanta kaca ===== */
-#matx .rail.fan{--cw:clamp(128px,10.5vw,184px);height:calc(var(--cw)*1.32*1.2 + var(--cw)*.55);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+#matx .rail.fan{--cw:clamp(108px,8.8vw,156px);height:calc(var(--cw)*1.32*1.16 + var(--cw)*.7);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 #matx .rail.fan .mxc{width:var(--cw);height:calc(var(--cw)*1.32);margin-left:calc(var(--cw)/-2);top:calc(var(--cw)*.3);padding:0;border-radius:calc(var(--cw)*.11);overflow:hidden;background:#141416;outline:0;
  transform-origin:50% 60%;box-shadow:0 18px 34px -14px #000e,0 0 0 1px #ffffff1c;transition:transform .8s cubic-bezier(.22,.9,.24,1),filter .8s,opacity .5s,box-shadow .5s}
 #matx .rail.fan .mxc .mxsw{position:absolute;inset:0;height:auto;aspect-ratio:auto;border-radius:0;box-shadow:none}
@@ -1336,9 +1336,9 @@ html.tv :is(.tabs button,.scats button,#matx .cats button)[aria-pressed=true]:fo
 #matx .rail.fan:not(.low) .mxc[aria-pressed=true] .mxsw{transform:scale(1.08);transition:transform .8s cubic-bezier(.22,.9,.24,1)}
 #matx .rail.fan .mxsw{transition:transform .8s cubic-bezier(.22,.9,.24,1)}
 #matx .rail.fan.low{transform:translateY(6%) scale(.8)}
-@media (max-height:820px) and (min-width:761px){#matx .rail.fan{--cw:112px}}
-@media (max-height:600px) and (min-width:761px){#matx .rail.fan{--cw:92px}}
-@media (max-width:760px){#matx .rail.fan{--cw:100px}}
+@media (max-height:820px) and (min-width:761px){#matx .rail.fan{--cw:98px}}
+@media (max-height:600px) and (min-width:761px){#matx .rail.fan{--cw:80px}}
+@media (max-width:760px){#matx .rail.fan{--cw:86px}}
 @media (prefers-reduced-motion:reduce){#matx .rail.fan .mxc,#matx .rail.fan .mxsw{transition:opacity .3s}}
 #matx .rail.fan{--cw:clamp(116px,8.2vw,150px);height:calc(var(--cw)*2.3)}
 @media (max-height:820px) and (min-width:761px){#matx .rail.fan{--cw:108px}}
@@ -1422,3 +1422,54 @@ html.tv :is(.tabs button,.scats button,#matx .cats button)[aria-pressed=true]:fo
 .sstyles .ssar svg{width:18px;height:18px;display:block}
 .sstyles .ssar.dim{opacity:.3;pointer-events:none}
 .sstyles .ssar:hover{transform:scale(1.08)}
+/* telefon: dek material melekat di bawah; latar gelap supaya teks di belakang tidak tembus */
+@media (max-width:760px){#matx footer{background:linear-gradient(#0000,#000000f0 14%,#000 30%);padding-top:34px}}
+/* ===== Fokus lebih jelas: cincin putih + cahaya di luar kaca (kaca biasa kekal halus) ===== */
+.lz{box-shadow:inset 0 1.5px 0 #ffffffd9,inset 0 -1.5px 1px #ffffff66,inset 0 0 0 1px #ffffff59,inset 0 -9px 16px -8px #ffffff47,0 14px 30px -8px #000b,0 0 0 3px #fff,0 0 0 7px #ffffff38,0 0 34px 6px #ffffff6b!important}
+/* pil aktif (merah) yang sedang difokus: kekal merah, ditambah cincin putih */
+.sstyles [data-ss][aria-pressed=true].lz{box-shadow:inset 0 2px 0 #ffffffd9,inset 0 0 0 1.5px #ffffff73,inset 0 0 16px 2px #6a000a66,0 0 0 3px #fff,0 0 0 7px #ffffff38,0 0 34px 6px #ff4d5a99!important}
+/* kad tengah karusel: cincin putih bila fokus pada kad itu sendiri */
+.show.navk:focus .cc.on,html.tv .show:focus .cc.on{box-shadow:0 40px 90px #000,0 0 0 4px #fff,0 0 0 10px #ffffff33,0 0 70px 10px #ffffff66!important}
+/* bila fokus beralih ke panel/pil, kad tengah sedikit malap supaya jelas fokus sudah pindah */
+.show.navk:not(:focus) .cc.on::before,html.tv .show:not(:focus) .cc.on::before{opacity:.45}
+.show.navk:not(:focus) .cc.on .ci,html.tv .show:not(:focus) .cc.on .ci{transform:none}
+/* Material: kad tengah dek bila sedang memilih */
+#matx .rail.fan:not(.low) .mxc[aria-pressed=true]{box-shadow:0 34px 60px -20px #000,0 0 0 3px #fff,0 0 0 8px #ffffff33,0 0 40px 6px #ffffff59}
+#matx .prof button.kf img,#matx .prof button.kf i.slab{box-shadow:inset 0 1.5px 0 #ffffffd9,0 12px 24px -8px #000c,0 0 0 3px #fff,0 0 0 7px #ffffff38,0 0 26px 4px #ffffff73}
+#matx .cols button.kf i{box-shadow:inset 0 2px 1px #ffffffb3,0 10px 20px -6px #000c,0 0 0 3px #fff,0 0 0 7px #ffffff38,0 0 24px 4px #ffffff73}
+
+/* pil gaya gelung: pil baru masuk menggelongsor lembut */
+.sstyles [data-ss].ssin{animation:ssin .35s cubic-bezier(.22,.9,.24,1)}
+@keyframes ssin{from{opacity:0;transform:translateX(14px) scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sstyles [data-ss].ssin{animation:none}}
+/* ===== Panel material (kiri) dan QR (kanan) sama aras: dasar sama, jarak tepi sama, di atas baris pil ===== */
+@media (min-width:701px){
+ .show{--pnb:calc(clamp(80px,9.5vh,112px) + env(safe-area-inset-bottom,0px));--pnx:clamp(14px,2.2vw,40px)}
+ .smat{left:var(--pnx)!important;bottom:var(--pnb)!important}
+ .sqr{right:var(--pnx)!important;bottom:var(--pnb)!important}
+ .sstyles,html.dev-tv .sstyles{left:0!important;right:0!important;justify-content:center!important}
+}
+@media (min-width:701px){.sqr,.smat{box-sizing:border-box}.smat{align-content:center}}
+
+/* bar kategori Material: sama rupa dan saiz dengan bar skrin utama (.scats), dipin di tempat yang sama */
+@media (min-width:761px){
+ #matx .cats.pin{position:absolute;margin:0;z-index:6;gap:4px;padding:4px;background:#ffffff12;box-shadow:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ #matx .cats.pin button{gap:.27em;height:clamp(38px,3vw,48px);padding:0 clamp(12px,1.2vw,22px);font-size:clamp(13px,1vw,16px);color:#b5b8bf}
+ #matx .cats.pin button[aria-pressed=true]{color:#000}
+ #matx .cats.pin .new{display:none}
+}
+@media (min-width:761px){#matx header:has(.cats.pin){align-items:flex-start}}
+/* ===== Bar kategori (utama, Material, configurator): tab aktif = kaca cembung lut sinar; tab difokus = kaca cembung putih ===== */
+:is(.scats,#matx .cats,.tabs) button[aria-pressed=true]{color:#fff!important;text-shadow:0 1px 2px #0008;
+ background:radial-gradient(90% 70% at 30% 0%,#ffffff5c 0%,#ffffff14 45%,#fff0 70%),radial-gradient(120% 70% at 50% 120%,#ffffff2e 0%,#fff0 60%),linear-gradient(180deg,#ffffff2b,#ffffff0d)!important;
+ box-shadow:inset 0 1.5px 0 #ffffffcc,inset 0 0 0 1px #ffffff52,inset 0 -2px 3px #ffffff33,inset 0 0 14px 2px #0000004d,0 6px 16px -8px #000c!important}
+:is(.scats,#matx .cats,.tabs) button:is(:focus-visible,.lz),html.tv :is(.scats,#matx .cats,.tabs) button:focus{color:#0b0b0d!important;text-shadow:none!important;
+ background:radial-gradient(90% 75% at 30% 0%,#ffffff 0%,#fffffff2 35%,#fff0 75%),radial-gradient(120% 70% at 50% 125%,#ffffffd9 0%,#fff0 60%),linear-gradient(180deg,#fffffff5,#dfe2e8eb)!important;
+ box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1px #ffffffb3,inset 0 -4px 6px -2px #9aa0aa80,inset 0 6px 10px -6px #fff,0 0 0 3px #fff,0 0 0 7px #ffffff38,0 0 34px 6px #ffffff6b!important}
+
+/* Material 3D: bila warna/profil dipilih, label dan anak panah pudar sementara model rapat & membesar */
+#matx #mx-lines,#matx #mx-tags{transition:opacity .45s ease}
+#matx .mxasm #mx-lines,#matx .mxasm #mx-tags{opacity:0;pointer-events:none}
+/* kawasan kosong dek kipas tidak menghalang klik pada butang warna/profil di atasnya; kad sahaja boleh diklik */
+#matx footer,#matx .rail.fan{pointer-events:none}
+#matx .rail.fan .mxc{pointer-events:auto}
