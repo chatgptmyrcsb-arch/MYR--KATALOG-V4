@@ -199,3 +199,4 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Bila katalog diterbitkan, GitHub tukar nama simpanan dalam `sw.js`. Versi baru dimuat turun di belakang tabir dan app muat semula sendiri bila selamat: dalam 8 saat pertama selepas buka, atau bila skrin utama sedang rehat.
 - Fon Inter dimuat tanpa menyekat paparan pertama. Gambar Google Drive dan fon disimpan berasingan dan tidak dibuang bila versi bertukar.
 - Tanpa internet app tetap boleh dibuka (termasuk pautan QR yang pernah dibuka).
+- Pil gaya (bawah): 4 sahaja pada satu masa, dengan anak panah ‹ › untuk 4 seterusnya. Remote: → pada pil terakhir terus ke halaman seterusnya. Pil aktif kaca cembung merah, yang lain kaca gelap. Bilangan per halaman: `SSN` dalam app.js.
