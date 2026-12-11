@@ -1551,3 +1551,22 @@ html.tv :is(.tabs button,.scats button,#matx .cats button)[aria-pressed=true]:fo
 .wchip{display:flex;align-items:center;gap:7px;padding:6px 11px 6px 6px;border-radius:99px;border:1.5px solid #ffffff26;background:#ffffff0a;color:#a9adb5;font-size:13px;font-weight:600;text-decoration:line-through;text-decoration-color:#ffffff66}
 .wchip i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff40;opacity:.35;background-position:center}
 .wchip[aria-pressed=true]{color:var(--ink);border-color:#fff;background:#ffffff14;text-decoration:none}.wchip[aria-pressed=true] i{opacity:1}
+/* ===== Tab Settings di bar kategori + dialog PIN ===== */
+.scats .settab{display:inline-flex;align-items:center;gap:7px}
+.scats .settab svg{width:1.15em;height:1.15em;flex:none}
+@media(max-width:700px){.scats .settab{flex:0 0 auto}.scats .settab span{display:none}}
+.pindlg{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:#000b;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pindlg[hidden]{display:none}
+.pincard{width:min(380px,100%);display:grid;gap:12px;padding:26px 24px 22px;border-radius:24px;background:#16171a;border:1px solid #ffffff1f;box-shadow:0 30px 80px -20px #000;color:#fff}
+.pinic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#ffffff12;color:#fff}.pinic svg{width:24px;height:24px}
+.pincard h2{margin:2px 0 0;font-size:22px;letter-spacing:-.01em}
+.pinsub{margin:0;font-size:14px;line-height:1.45;color:#a9adb5}
+.pincard .fld{display:grid;gap:6px;font-size:13px;color:#a9adb5}
+.pincard input{font-size:18px;letter-spacing:.2em;padding:12px 14px;border-radius:12px;border:1.5px solid #ffffff26;background:#0e0f11;color:#fff;outline:0}
+.pincard input:focus{border-color:#fff}
+.pinerr{margin:0;min-height:1.2em;font-size:13.5px;color:#ff8a8a}
+.pinact{display:flex;justify-content:flex-end;gap:10px}
+.pinact .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tabs .settab{display:inline-flex;align-items:center;justify-content:center;gap:7px}.tabs .settab svg{width:1.15em;height:1.15em;flex:none}
+@media(max-width:700px){.tabs .settab{flex:0 0 auto!important;padding-left:12px;padding-right:12px}.tabs .settab span{display:none}}
+.pinact .btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;line-height:1;margin:0}

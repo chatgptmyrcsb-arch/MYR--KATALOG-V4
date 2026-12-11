@@ -15,11 +15,16 @@ const PLUS='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentC
 for(const c of CATS)for(const y of S[c].s){y.t0=y.t;for(const e of y.ex){e.key=slug(e.n);e.n0=e.n;e.t0=e.t}y.exBase=[...y.ex]}
 
 /* ---------- simpanan tempatan + settings bersama ---------- */
+/* kekunci dalam dialog PIN: didaftar awal supaya pengendali kekunci karusel/global tak tangkap Enter, Escape, anak panah */
+addEventListener('keydown',ev=>{const d=$('pindlg');if(!d||d.hidden)return;ev.stopImmediatePropagation();
+ if(ev.key==='Escape'||ev.key==='BrowserBack'||ev.key==='GoBack'){ev.preventDefault();pinClose();return}
+ if(ev.key==='Enter'&&ev.target.id==='pinin'){ev.preventDefault();d.querySelector('form').requestSubmit();return}
+ if(ev.key==='Tab'){const f=[...d.querySelectorAll('input,button:not([disabled])')];const i=f.indexOf(document.activeElement);ev.preventDefault();f[(i+(ev.shiftKey?-1:1)+f.length)%f.length].focus()}},true);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(er){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(er){}}};
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='11 Dis · Warna ikut material + UI Warna baru';
+const APPV='11 Dis · Tab Settings + PIN';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -518,7 +523,35 @@ function matModal(id){const m=draft.mats[id];const keep=window.MYR.M;window.MYR.
   <div class="mscroll mes"><div class="megrid"><figure class="mprev">${pic}<figcaption>Contoh lukisan: ${esc(m.n||'')}. ${cats.length?`Ada untuk ${esc(cats.join(', '))}.`:'Belum ditick untuk mana-mana kategori.'}</figcaption></figure>${matEd(id)}</div></div>
   <footer class="mft">${DEF.M[id]?'':`<button class="btn ghost" data-delmat="${id}">Padam material</button>`}<span class="msel">Tekan Simpan dalam Settings untuk kongsi dengan semua staff.</span><button class="btn dark" data-omc>Siap</button></footer>
  </div></div>`}
-function openSet(){
+/* ===== Pintu PIN ke Settings: peranti yang dah pernah masuk PIN betul terus masuk; yang belum, isi PIN dulu (disemak dengan Google) ===== */
+function openSet(){if(DEV!=='tv'&&API()&&!LOCAL.pin){pinGate();return}openSet0()}
+let pinBack=null;
+
+function pinGate(){let d=$('pindlg');pinBack=document.activeElement;
+ if(!d){d=document.createElement('div');d.id='pindlg';d.className='pindlg';d.hidden=true;d.innerHTML=`<form class="pincard" role="dialog" aria-modal="true" aria-labelledby="pint" novalidate>
+  <span class="pinic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></span>
+  <h2 id="pint">Masuk Settings</h2><p class="pinsub">Masukkan PIN pasukan. Peranti ni akan ingat PIN, jadi lepas ni terus masuk tanpa PIN.</p>
+  <label class="fld">PIN pasukan<input id="pinin" type="password" autocomplete="current-password" required></label>
+  <p class="pinerr" id="pinerr" role="alert"></p>
+  <div class="pinact"><button type="button" class="btn ghost" data-pinx>Batal</button><button type="submit" class="btn dark" id="pingo">Masuk</button></div></form>`;
+  document.body.appendChild(d);
+  d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('[data-pinx]'))pinClose()});
+  d.querySelector('form').addEventListener('submit',async ev=>{ev.preventDefault();const inp=$('pinin'),er=$('pinerr'),go=$('pingo'),v=inp.value.trim();
+   if(!v){er.textContent='Isi PIN dulu.';inp.focus();return}
+   go.disabled=true;go.textContent='Menyemak…';er.textContent='';
+   try{const r=await fetch(API(),{method:'POST',body:JSON.stringify({action:'check',pin:v,by:LOCAL.sales.n||'-'})});const j=await r.json();
+    if(j.ok){LOCAL={...LOCAL,pin:v};ls.set('myr-local',LOCAL);try{syncBadge();setTimeout(pull,50)}catch(e){}pinClose(true);openSet0();toast('PIN betul. Peranti ni dah diingat.')}
+    else{er.textContent=j.error==='pin'?'PIN salah. Cuba lagi.':'Tak dapat semak PIN: '+(j.error||'ralat');inp.select()}}
+   catch(e){er.textContent='Tak dapat semak PIN. Semak internet dan cuba lagi.'}
+   go.disabled=false;go.textContent='Masuk'})}
+ $('pinerr').textContent='';$('pinin').value='';d.hidden=false;requestAnimationFrame(()=>$('pinin').focus())}
+function pinClose(ok){const d=$('pindlg');if(d)d.hidden=true;if(!ok&&pinBack&&pinBack.focus)pinBack.focus()}
+/* tab "Settings" di bar kategori muka hadapan (web/telefon), selepas Material */
+function addSetTab(nav){if(!nav||DEV==='tv')return;let b=nav.querySelector('[data-settab]');
+ if(!b){b=document.createElement('button');b.type='button';b.dataset.settab='';b.className='settab';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Settings');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3L5.5 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Settings</span>'}
+ if(nav.lastElementChild!==b)nav.appendChild(b)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-settab]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();openSet()},true);
+function openSet0(){
  DIRTY=false;
  draft={mats:clone(M),avail:Object.fromEntries(CATS.map(c=>[c,AVAIL[c]?[...AVAIL[c]]:Object.keys(M)])),warna:clone(WARNA),handles:clone(HANDLE),addons:clone(ADDON),company:clone(COMPANY),styleText:clone(SET.styleText||{}),exText:clone(SET.exText||{}),customEx:clone(SET.customEx||{}),hideTv:clone(SET.hideTv||{}),cover:clone(SET.cover||{}),exCfg:clone(SET.exCfg||{}),tv:{...TV},local:clone(LOCAL)};
  $('setdlg').hidden=false;document.body.style.overflow='hidden';setRender();
@@ -992,4 +1025,5 @@ addEventListener('pointerdown',()=>$('show').classList.remove('navk'),true);
 function panEq(){const a=$('smat'),b=$('sqr');if(!a||!b)return;a.style.minHeight=b.style.minHeight='';
  if(a.hidden||innerWidth<701||getComputedStyle(b).display==='none')return;const h=Math.max(a.offsetHeight,b.offsetHeight);a.style.minHeight=b.style.minHeight=h+'px'}
 addEventListener('resize',()=>requestAnimationFrame(panEq));addEventListener('load',()=>setTimeout(panEq,50));
+['scats','cats'].forEach(id=>{const nav=$(id);if(nav){addSetTab(nav);new MutationObserver(()=>addSetTab(nav)).observe(nav,{childList:true})}});
 })();
