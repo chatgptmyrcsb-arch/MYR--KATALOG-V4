@@ -166,3 +166,8 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `material.js` (`MATS
 | `.github/workflows/pages.yml` | Terbit web setiap kali ada push |
 | `.github/workflows/build-apk.yml` | Bina APK dan letak dalam Releases |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Bahagian PWA (install dan offline) |
+
+### Gambar Material
+- `img/mat/` gambar anatomi (pecahan lapisan) setiap material. Tukar fail dengan nama sama untuk kemas kini.
+- `img/prof/` gambar profil pintu (`nama.webp` besar, `nama-s.webp` kecil).
+- Kedudukan titik merah pada gambar diset dalam `material.js` (dua nombor terakhir setiap lapisan, 0–1).
