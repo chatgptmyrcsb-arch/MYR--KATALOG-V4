@@ -150,7 +150,7 @@ Remote TV:
 | OK | Rapat / pecah lapisan |
 | Back | Buang pilihan lapisan, tekan lagi untuk keluar |
 
-Kandungan material (lapisan, kelebihan, markah) ada di atas `material.js` (`MATS`, `MOIST`, `EXTRA`). Gambar sebenar untuk lapisan boleh ditambah dalam `PH` (contoh `'hpl-2':'https://...'`). Lapisan tanpa gambar tak tunjuk kotak gambar.
+Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`MATS`, `MOIST`, `EXTRA`). Gambar sebenar untuk lapisan boleh ditambah dalam `PH` (contoh `'hpl-2':'https://...'`). Lapisan tanpa gambar tak tunjuk kotak gambar.
 
 ## Fail dalam repo
 
@@ -159,7 +159,7 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `material.js` (`MATS
 | `index.html`, `styles.css`, `app.js` | Rupa dan fungsi app |
 | `data.js` | Nilai asal: gaya, design, material, warna, handle, item. Juga `CONFIG.api` (URL Google). |
 | `lib/qrcode.js` | Library QR (MIT) |
-| `material.js` | Tab Material: data material dan paparan lapisan |
+| `lib/material.js` | Tab Material: data material dan paparan lapisan |
 | `draw.js` | Lukisan kabinet yang berubah ikut material, warna dan handle |
 | `android/` | Projek app Android (APK) yang buka web app |
 | `google/Code.gs` | Kod untuk Google Apps Script (Settings bersama + gambar Drive) |
@@ -168,10 +168,13 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `material.js` (`MATS
 | `manifest.webmanifest`, `sw.js`, `icons/` | Bahagian PWA (install dan offline) |
 
 ### Gambar Material
-- `img/mat/` gambar anatomi (pecahan lapisan) setiap material. Tukar fail dengan nama sama untuk kemas kini.
-- `img/prof/` gambar profil pintu (`nama.webp` besar, `nama-s.webp` kecil).
-- Kedudukan titik merah pada gambar diset dalam `material.js` (dua nombor terakhir setiap lapisan, 0–1).
+- `lib/img/mat/` gambar anatomi (pecahan lapisan) setiap material. Tukar fail dengan nama sama untuk kemas kini.
+- `lib/img/prof/` gambar profil pintu (`nama.webp` besar, `nama-s.webp` kecil).
+- Kedudukan titik merah pada gambar diset dalam `lib/material.js` (dua nombor terakhir setiap lapisan, 0–1).
 
 ### Model 3D Material
-- `mat3d.js` bina model 3D setiap material ikut gambar anatomi (pelan asal). Guna `lib/three.min.js` (three.js r149, lesen MIT dalam `lib/three-LICENSE.txt`), dimuat hanya bila tab Material dibuka.
-- Kalau peranti tiada WebGL, tab Material tunjuk gambar anatomi dalam `img/mat/` sebagai ganti.
+- `lib/mat3d.js` bina model 3D setiap material ikut gambar anatomi (pelan asal). Guna `lib/three.min.js` (three.js r149, lesen MIT dalam `lib/three-LICENSE.txt`), dimuat hanya bila tab Material dibuka.
+- Kalau peranti tiada WebGL, tab Material tunjuk gambar anatomi dalam `lib/img/mat/` sebagai ganti.
+- Kad bawah ialah dek bertindih: kad pilihan besar di depan, kad lain bertindih di belakang dan berpusing tanpa hujung.
+- Pilih profil atau warna: model 3D rapat jadi satu panel dan warna kemasan bertukar perlahan ke pilihan. Warna dalam `COLS` (lib/material.js) ialah contoh sahaja, bukan senarai stok.
+- Kalau tiada sentuhan/butang: 4 saat model pecah semula (explode), kemudian 6 saat (bar merah pada kad) baru gerak ke material seterusnya, dan berulang setiap 6 saat. Masa diubah di `AUTO_WAIT` dan `AUTO_EACH`.
