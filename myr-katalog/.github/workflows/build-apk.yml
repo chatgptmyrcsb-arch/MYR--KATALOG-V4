@@ -1,0 +1,78 @@
+name: Bina APK
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      GRADLE_VER: '8.9'
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Semak fail android ada
+        run: |
+          for f in android/settings.gradle android/build.gradle android/app/build.gradle android/app/src/main/AndroidManifest.xml android/app/src/main/java/com/myr/katalog/MainActivity.java; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Fail $f tiada dalam repo. Upload semula SELURUH folder android."
+              MISS=1
+            fi
+          done
+          [ -z "$MISS" ] || exit 1
+
+      - name: Sedia Java 17 dan Android SDK
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "sdk.dir=$SDK" > android/local.properties
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Muat turun Gradle
+        run: |
+          curl -sSL -o /tmp/gradle.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VER}-bin.zip"
+          unzip -q /tmp/gradle.zip -d /tmp
+          echo "/tmp/gradle-${GRADLE_VER}/bin" >> "$GITHUB_PATH"
+
+      - name: Tentukan URL web app
+        id: url
+        run: |
+          if [ -n "${{ vars.APP_URL }}" ]; then
+            echo "url=${{ vars.APP_URL }}" >> "$GITHUB_OUTPUT"
+          else
+            OWNER=$(echo "${{ github.repository_owner }}" | tr 'A-Z' 'a-z')
+            echo "url=https://${OWNER}.github.io/${{ github.event.repository.name }}/" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Kunci tandatangan
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > android/app/myr.keystore; fi
+          if [ ! -s android/app/myr.keystore ]; then
+            echo "::warning::myr.keystore tiada, bina kunci baru."
+            keytool -genkeypair -keystore android/app/myr.keystore -alias myr -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass myrkatalog -keypass myrkatalog -dname "CN=MYR Furniture, O=MYR, C=MY"
+          fi
+
+      - name: Bina APK
+        run: gradle --no-daemon -p android assembleRelease -PappUrl="${{ steps.url.outputs.url }}" -Pvc=${{ github.run_number }}
+
+      - name: Terbit APK di Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk MYR-Katalog.apk
+          NOTE="APK untuk telefon Android dan Android TV. App ni buka ${{ steps.url.outputs.url }}, jadi update web terus sampai ke app. Versi bina: ${{ github.run_number }}"
+          if gh release view apk > /dev/null 2>&1; then
+            gh release upload apk MYR-Katalog.apk --clobber
+            gh release edit apk --notes "$NOTE" --latest
+          else
+            gh release create apk MYR-Katalog.apk --title "Katalog MYR (APK Android)" --notes "$NOTE" --latest
+          fi
