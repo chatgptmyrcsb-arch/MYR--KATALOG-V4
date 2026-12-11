@@ -21,6 +21,9 @@ self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET')return;
  const u=new URL(r.url);
  if(u.pathname.endsWith('/version.txt')||u.pathname.endsWith('/sw.js'))return;
+ /* lagu / video besar (cth lagu.mp3 70 MB): jangan lalu simpanan app. Browser main terus sambil muat turun
+    (boleh main dalam beberapa saat), dan cache biasa browser simpan fail tu supaya tak download semula setiap kali */
+ if(r.headers.has('range')||/\.(mp3|m4a|aac|ogg|wav|mp4|webm)$/i.test(u.pathname))return;
  /* gambar Google Drive: simpan selamanya, guna simpanan dulu */
  if(u.hostname==='drive.google.com'&&u.pathname.startsWith('/thumbnail')){
   e.respondWith(caches.open('myr-img').then(c=>c.match(r).then(h=>h||fetch(r).then(res=>put('myr-img',r,res)))));return}

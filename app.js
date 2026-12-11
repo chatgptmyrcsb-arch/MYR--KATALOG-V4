@@ -24,7 +24,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='11 Dis · Karusel pulih sendiri';
+const APPV='11 Dis · Susun TV baru';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -354,9 +354,29 @@ async function pull(){
  syncBadge();
  await loadGallery(false);
 }
+/* simpan semua gambar kad dalam peranti (TV / web) supaya karusel buka terus dari peranti, bukan internet */
+const PRE={busy:false,done:0,total:0,again:false};
+async function precache(){
+ if(DEV==='phone'||VIEW||!('caches' in window))return;
+ if(PRE.busy){PRE.again=true;return}PRE.busy=true;
+ try{
+  const c=await caches.open('myr-img'),px=cardPx(),want=new Set(),ids=new Set();
+  for(const k in G)for(const x of (G[k]||[])){if(!x||!x.id)continue;ids.add(String(x.id));want.add(img(x.id,px))}
+  PRE.total=want.size;PRE.done=0;
+  for(const u of want){
+   while(SH.mode!=='show'&&SH.mode!=='cfg')await new Promise(r=>setTimeout(r,1500));
+   if(await c.match(u)){PRE.done++;continue}
+   try{const res=await fetch(u,{mode:'no-cors',cache:'no-store'});if(res&&(res.ok||res.type==='opaque'))await c.put(u,res)}catch(er){}
+   PRE.done++;await new Promise(r=>setTimeout(r,250));
+  }
+  /* buang gambar yang dah tiada dalam galeri (jimat storan) */
+  if(Object.keys(G).length)for(const q of await c.keys()){const m=/[?&]id=([^&]+)/.exec(q.url);if(m&&!ids.has(decodeURIComponent(m[1])))await c.delete(q)}
+ }catch(er){}
+ PRE.busy=false;if(PRE.again){PRE.again=false;precache()}
+}
 async function loadGallery(fresh){
  if(!API())return;
- try{const r=await fetch(API()+'?action=gallery'+(fresh?'&fresh=1':''),{cache:'no-store'});const j=await r.json();if(j.ok){const gs=JSON.stringify(j.gallery||{});if(gs!==SYNC.gsig||fresh){SYNC.gsig=gs;G=j.gallery||{};ls.set('myr-gal',G);if(st.pvAuto&&st.pv==='l'){const y=S[st.cat].find(x=>x.id===st.s),e=y&&y.ex[st.e];if(e&&phEx(st.cat,y,e).length)st.pv='g'}if($('setdlg').hidden)render();if(!VIEW&&SH.mode==='show'){buildRing(true);styleChips()}if(!$('setdlg').hidden)setRender()}}}catch(er){}
+ try{const r=await fetch(API()+'?action=gallery'+(fresh?'&fresh=1':''),{cache:'no-store'});const j=await r.json();if(j.ok){const gs=JSON.stringify(j.gallery||{});if(gs!==SYNC.gsig||fresh){SYNC.gsig=gs;G=j.gallery||{};ls.set('myr-gal',G);if(st.pvAuto&&st.pv==='l'){const y=S[st.cat].find(x=>x.id===st.s),e=y&&y.ex[st.e];if(e&&phEx(st.cat,y,e).length)st.pv='g'}if($('setdlg').hidden)render();if(!VIEW&&SH.mode==='show'){buildRing(true);styleChips()}if(!$('setdlg').hidden)setRender()}if(!PRE.total||gs!==SYNC.psig){SYNC.psig=gs;precache()}}}catch(er){}
 }
 /* semak perubahan dari staff lain: setiap 45 saat, dan bila app dibuka semula */
 setInterval(()=>{if(!document.hidden&&$('setdlg').hidden)pull();else syncBadge()},45000);
@@ -683,7 +703,7 @@ function setRender(){
  if(stab==='co')h+=`<div class="g2">${inp('company.nama','Nama syarikat')}${inp('company.tel','No telefon syarikat')}${inp('company.alamat','Alamat showroom')}${inp('company.kilang','Alamat kilang')}</div><p class="mut">Keluar dalam brochure.</p>`;
  if(stab==='con')h+=`<p class="mut">Bahagian ni disimpan dalam ${DEV==='tv'?'TV':'peranti'} ni sahaja.${DEV==='tv'?' Tambah material, gambar dan detail dibuat dari telefon, tablet atau web.':''}</p>${DEV==='tv'?'':`<div class="g2">${inp('local.sales.n','Nama sales (dalam brochure)')}${inp('local.sales.p','No telefon sales','01x-xxx xxxx')}</div>`}
   <div class="g2">${inp('local.api','URL sambungan Google (Web App)','https://script.google.com/macros/s/.../exec')}${inp('local.pin','PIN pasukan','','password')}</div>
-  <p class="devnow">Peranti ni dikesan sebagai <b>${DEV==='tv'?'TV':DEV==='phone'?'Telefon':'Web / tablet'}</b> · Versi app <b>${APPV}</b></p>
+  <p class="devnow">Peranti ni dikesan sebagai <b>${DEV==='tv'?'TV':DEV==='phone'?'Telefon':'Web / tablet'}</b> · Versi app <b>${APPV}</b>${PRE.total?` · Gambar dalam peranti <b>${PRE.done}/${PRE.total}</b>`:''}</p>
   <label class="fld">Jenis peranti ni<select data-sp="local.tvMode">${opt([['auto','Kesan sendiri'],['on','TV showroom (main sahaja, sorok butang ubah)'],['off','Telefon / PC (boleh ubah)']],draft.local.tvMode||'auto')}</select></label>
   <div class="acts"><button class="btn ghost" data-test>Uji sambungan</button><button class="btn ghost" data-regal>Muat semula gambar</button></div><p class="mut" id="conmsg" role="status"></p>
   ${(draft.local.api||D.CONFIG.api)?`<div class="ed share"><div><h2 style="margin:0 0 4px;font-size:16px">Sambung peranti lain</h2><p class="mut" style="margin:0">Scan QR ni dengan telefon atau tablet lain, dan dia terus tersambung. Untuk APK dan TV, tampal URL dalam ruang URL di atas. Cara paling mudah untuk semua peranti: masukkan URL dalam <code>data.js</code>.</p></div><div class="shq">${qrSvg(location.origin+location.pathname+'?sambung='+encodeURIComponent(draft.local.api||D.CONFIG.api))}</div></div>`:''}`;
@@ -817,8 +837,12 @@ function sizeRing(){
   const hd=document.querySelector('.shd'),ss=$('sstyles');
   const ssH=ss?Math.max(ss.scrollHeight,40):40;sc0.style.setProperty('--sb',(ssH+20)+'px');
   const snH=sn?sn.getBoundingClientRect().height:50;
-  const top=Math.max(tt?tt.getBoundingClientRect().bottom:0,hd?hd.getBoundingClientRect().bottom:0)+16;
-  const bot=H-(ssH+20)-10-snH-12;
+  let top=Math.max(tt?tt.getBoundingClientRect().bottom:0,hd?hd.getBoundingClientRect().bottom:0)+16;
+  let bot=H-(ssH+20)-10-snH-12;
+  /* TV (susun A): kad di atas, jalur info (material | tajuk | QR) di bawah, tiada yang bertindih */
+  if(DEV==='tv'){const sth=Math.round(Math.min(160,Math.max(84,H*.165))),pnb=ssH+20+6;
+   sc0.style.setProperty('--sth',sth+'px');sc0.style.setProperty('--pnb',pnb+'px');
+   top=(hd?hd.getBoundingClientRect().bottom:66)+Math.round(H*.055);bot=H-pnb-sth-Math.round(H*.02)}
   let h=Math.max(180,bot-top);let w=h/.6;
   if(w>W*TV.big/100){w=W*TV.big/100;h=w*.6}
   SH.w=Math.round(w);SH.h=Math.round(h);
@@ -855,10 +879,11 @@ function buildRing(keep){
  SH.center=-1;paint();
 }
 const norm=a=>((a%360)+540)%360-180;
+const SIDE=()=>{const v=(+TV.side||76)/100;return DEV==='tv'?Math.min(v,.6):v};
 function paint(){
  $('ring').style.transform=`translateZ(${-SH.R}px) rotateY(${-SH.ang}deg)`;
  let best=0,bd=999;
- SH.cards.forEach((c,i)=>{const r=Math.abs(norm(i*SH.step-SH.ang));if(r<bd){bd=r;best=i}const f=Math.max(0,1-r/SH.step);c.el.style.transform=`${c.base} translateZ(${(f*SH.w*.06).toFixed(1)}px) scale(${(TV.side/100+(1-TV.side/100)*f).toFixed(4)})`;const o=r>100?0:Math.max(0,Math.min(1,1.2-r/70));c.el.style.opacity=o.toFixed(3);c.el.style.visibility=o<.02?'hidden':'visible'});
+ SH.cards.forEach((c,i)=>{const r=Math.abs(norm(i*SH.step-SH.ang));if(r<bd){bd=r;best=i}const f=Math.max(0,1-r/SH.step);c.el.style.transform=`${c.base} translateZ(${(f*SH.w*.06).toFixed(1)}px) scale(${(SIDE()+(1-SIDE())*f).toFixed(4)})`;const o=r>100?0:Math.max(0,Math.min(1,1.2-r/70));c.el.style.opacity=o.toFixed(3);c.el.style.visibility=o<.02?'hidden':'visible'});
  if(best!==SH.center){setTimeout(vidSync,0);if(SH.cards[SH.center])SH.cards[SH.center].el.classList.remove('on');SH.center=best;const c=SH.cards[best];if(c){c.el.classList.add('on');$('snm').textContent=c.e.n;$('sns').textContent=[c.y.n,c.e.t,...c.e.tags].filter(Boolean).join(' · ');smatSet(c);qrLater(viewUrl(SH.cat,c.y,c.e));
   for(const b of $('sstyles').querySelectorAll('[data-ss]'))b.setAttribute('aria-pressed',+b.dataset.ss===c.si);{const n=S[SH.cat].s.length,k=((c.si-SH.ws)%n+n)%n;if(n>SSN&&k>=SSN)ssPage(k===n-1?c.si:c.si-SSN+1)}}}
 }
@@ -884,17 +909,19 @@ function tick(t){
   if(SH.anim){const a=SH.anim,k=Math.min(1,(t-a.t0)/a.d),ease=a.io?(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2):1-Math.pow(1-k,4);SH.ang=a.from+(a.to-a.from)*ease;if(k>=1){SH.anim=null;if(a.done)a.done()}}
   else if(!SH.drag){if(!SH.auto||SH.anim){const bar=$('sbar');if(bar&&bar.style.transform!=='scaleX(0)')bar.style.transform='scaleX(0)'}
    if(Math.abs(SH.vel)>.5){SH.ang+=SH.vel*dt;SH.vel*=Math.pow(.04,dt);if(Math.abs(SH.vel)<=.5){SH.vel=0;snap()}}
-   else if(SH.auto&&!reduce){
-    if(!SH.holdT)SH.holdT=t;{const bar=$('sbar');if(bar)bar.style.transform=`scaleX(${Math.min(1,(t-SH.holdT)/(TV.hold*1000)).toFixed(3)})`}
-    if(t-SH.holdT>TV.hold*1000){SH.holdT=0;const to=Math.round(SH.ang/SH.step)*SH.step+SH.step;SH.anim={from:SH.ang,to,t0:t,d:TV.glide*1000,io:true,done:()=>{SH.holdT=performance.now()}}}
+   else if(SH.auto){
+    if(!SH.holdT)SH.holdT=t;{const bar=$('sbar');if(bar)bar.style.transform=`scaleX(${Math.min(1,(t-SH.holdT)/HOLD()).toFixed(3)})`}
+    if(t-SH.holdT>HOLD()){SH.holdT=0;const to=Math.round(SH.ang/SH.step)*SH.step+SH.step;SH.anim={from:SH.ang,to,t0:t,d:(+TV.glide>0?Math.min(10,+TV.glide):3)*1000,io:true,done:()=>{SH.holdT=performance.now()}}}
    }
   }
   paint();
+  if(!SH.idle&&!SH.auto&&!SH.anim&&!SH.vel&&Date.now()-SH.idleT>8000&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.scats,.sstyles,#smat'))){SH.auto=true;SH.holdT=0}
   if(!SH.idle&&Date.now()-SH.idleT>15000)sleepShow();
  }else if(SH.mode==='cfg'&&DEV!=='phone'&&Date.now()-SH.cfgT>180000&&$('setdlg').hidden&&$('brodlg').hidden&&$('matdlg').hidden)backToShow();
  else if(SH.mode==='tvd'&&Date.now()-SH.cfgT>90000&&$('setdlg').hidden)backToShow();
  requestAnimationFrame(tick);
 }
+function HOLD(){const h=+TV.hold;return (h>0&&h<=60?h:3.5)*1000}
 function flipHeal(){const f=$('flip');if(f){f.hidden=true;f.classList.remove('open')}SH.flipT=0;
  if(!$('tvd').hidden&&$('tvd').innerHTML){SH.mode='tvd';SH.cfgT=Date.now();document.body.className='mode-tvd';return}
  SH.mode='show';document.body.className='mode-show';SH.cards.forEach(c=>{c.el.style.visibility='visible'});sizeRing();SH.anim=null;SH.vel=0;SH.idleT=Date.now()-9000;SH.idle=false;SH.auto=false;$('show').classList.remove('idle');paint();vidSync()}

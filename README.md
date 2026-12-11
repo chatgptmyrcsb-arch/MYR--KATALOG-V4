@@ -224,3 +224,9 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Material asal kini ada **Kaca 3G**, **Kaca 4G** dan **Kaca 5G** berasingan dalam Settings → Material (dulu satu "Kaca 3G / 4G / 5G"). Kalau staff dah buat material sendiri dengan nama sama (cth. Kaca 4G), yang asal tak ditambah supaya tiada dua.
 - 3D: gambar swatch dimuat dari lh3.googleusercontent.com dulu, kemudian drive.google.com/thumbnail; kalau kedua-dua gagal, warna asas dipakai. Upload gambar warna kini tandakan Settings belum disimpan.
 - Karusel pulih sendiri: kalau animasi kembali dari kad tersekat lebih 2.5 saat, app tutup paparan besar dan kembali ke karusel. Saiz kad dikira semula selepas kembali, dan auto-pusing sambung semula ~6 saat selepas kembali.
+- Karusel auto: pusing sendiri walaupun peranti setkan 'kurangkan animasi' (Windows Animation effects OFF / Android Remove animations). Lepas disentuh, auto sambung semula ~8 saat kemudian. Nilai 'Masa berhenti' yang pelik diganti 3.5 saat.
+- Gambar simpan dalam peranti: TV/web download semua gambar kad di belakang tabir (satu demi satu) dan buka dari peranti selepas itu, walaupun tanpa internet. Gambar yang dibuang dari galeri dipadam dari peranti. Status di Settings: 'Gambar dalam peranti x/y'.
+- TV susun A: kad diturunkan dan dikecilkan (kad tepi ~58% kad tengah), jalur info di bawah kad: Material | nama design (2 baris) | QR. Tiada lagi bertindih.
+- Pil gaya kekal nampak semasa karusel jalan sendiri; gaya gambar di tengah menyala merah.
+- Lagu (lagu.mp3) dan video tidak lagi melalui simpanan app (sw.js): main terus sambil muat turun, sesuai untuk fail besar.
+- TV: jalur info direndahkan (label kecil Material dan baris 'Tekan OK' dibuang) supaya kad tengah lebih besar.

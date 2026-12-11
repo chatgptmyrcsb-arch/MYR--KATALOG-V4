@@ -1591,3 +1591,46 @@ img[data-fit]{object-fit:contain!important;transform:none!important;background:#
 .poszm{display:flex;align-items:center;gap:10px;font-size:13px;color:#a9adb5;flex:1;min-width:220px}
 .poszm input{flex:1;accent-color:#fff}.poszm output{min-width:44px;text-align:right;color:#fff;font-variant-numeric:tabular-nums}
 .poszm input:disabled{opacity:.35}
+
+/* ===== TV susun A: kad di atas, satu jalur info di bawah (material | tajuk | QR), tiada bertindih ===== */
+@media (min-width:701px){
+ html.dev-tv .show{--pw:clamp(250px,27vw,440px);--pnx:clamp(16px,2.2vw,40px)}
+ html.dev-tv .smat,html.dev-tv .sqr{bottom:var(--pnb)!important;height:var(--sth,104px);width:var(--pw)!important;max-width:none!important;box-sizing:border-box;overflow:hidden}
+ html.dev-tv .smat{left:var(--pnx)!important}
+ html.dev-tv .sqr{right:var(--pnx)!important;padding:10px 14px 10px 10px}
+ html.dev-tv .sqrc{width:auto!important;height:calc(var(--sth,104px) - 20px);flex:none}
+ html.dev-tv .sqrt b{font-size:clamp(13px,1.15vw,22px)}
+ html.dev-tv .sqrt ol{font-size:clamp(11px,.95vw,17px);margin-top:4px;line-height:1.4}
+ html.dev-tv .sqrt small{display:none}
+ html.dev-tv .snow{left:calc(var(--pnx) + var(--pw) + 14px);right:calc(var(--pnx) + var(--pw) + 14px);bottom:var(--pnb)!important;height:var(--sth,104px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:6px 10px;box-sizing:border-box;border-radius:18px;background:#ffffff0a;box-shadow:inset 0 0 0 1px #ffffff14}
+ html.dev-tv .snow b{font-size:clamp(17px,1.9vw,34px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance;max-width:100%}
+ html.dev-tv .snow b::after{display:none}
+ html.dev-tv .snow span{font-size:clamp(11px,1vw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ html.dev-tv .snow .sbar{margin-top:6px;width:min(140px,40%)}
+ html.dev-tv .snow::after{content:"Tekan OK untuk lihat detail";font-size:clamp(10px,.85vw,15px);color:#8b8e96;order:3}
+ html.dev-tv .snow .sbar{order:4}
+}
+@media (min-width:701px){
+ html.dev-tv .show{--pw:clamp(262px,28.5vw,470px)}
+ html.dev-tv .sqr{gap:10px}
+ html.dev-tv .sqrc{height:calc(var(--sth,104px) - 22px)}
+ html.dev-tv .sqrt{min-width:0}
+ html.dev-tv .sqrt b,html.dev-tv .sqrt li{white-space:nowrap}
+ html.dev-tv .sqrt b{font-size:clamp(12.5px,1.1vw,21px)}
+ html.dev-tv .sqrt ol{font-size:clamp(10.5px,.92vw,17px);padding-left:1.15em}
+}
+
+/* pil gaya kekal nampak semasa karusel jalan sendiri: gaya gambar di tengah menyala */
+@media (min-width:701px){
+ .show.idle .sstyles{opacity:.92;transform:none;pointer-events:none}
+ .show.idle .sstyles .ssar{visibility:hidden}
+}
+@media (min-width:701px){.show.idle .shint{display:none}}
+/* TV: jalur info lebih rendah supaya gambar kad lebih besar */
+@media (min-width:701px){
+ html.dev-tv .smat .smtx small{display:none}
+ html.dev-tv .smat{padding-top:8px;padding-bottom:8px;row-gap:3px}
+ html.dev-tv .snow::after{display:none}
+ html.dev-tv .snow{gap:2px;padding:4px 10px}
+ html.dev-tv .snow .sbar{margin-top:5px}
+}
