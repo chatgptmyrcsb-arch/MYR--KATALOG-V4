@@ -1473,3 +1473,18 @@ html.tv :is(.tabs button,.scats button,#matx .cats button)[aria-pressed=true]:fo
 /* kawasan kosong dek kipas tidak menghalang klik pada butang warna/profil di atasnya; kad sahaja boleh diklik */
 #matx footer,#matx .rail.fan{pointer-events:none}
 #matx .rail.fan .mxc{pointer-events:auto}
+
+/* ===== Rak sampel: ganti kipas — satu baris lurus, tenang, satu tumpuan ===== */
+#matx .rail.fan.strip{--cw:clamp(70px,5.6vw,104px);height:calc(var(--cw)*1.18*1.56);-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+#matx .rail.fan.strip .mxc{width:var(--cw);height:calc(var(--cw)*1.18);top:calc(var(--cw)*.34);border-radius:calc(var(--cw)*.16);box-shadow:0 10px 22px -12px #000,0 0 0 1px #ffffff14}
+#matx .rail.fan.strip .mxnm,#matx .rail.fan.strip .mxfb{display:none}
+#matx .rail.fan.strip .mxprog{left:14%;right:14%;bottom:calc(var(--cw)*.06)}
+#matx .rail.fan.strip.low{transform:translateY(4%) scale(.86)}
+@media (max-height:820px) and (min-width:761px){#matx .rail.fan.strip{--cw:76px}}
+@media (max-height:600px) and (min-width:761px){#matx .rail.fan.strip{--cw:62px}}
+@media (max-width:760px){#matx .rail.fan.strip{--cw:72px}}
+#matx .mxcap{margin:2px 0 6px;text-align:center;display:flex;justify-content:center;align-items:baseline;gap:10px;flex-wrap:wrap;min-height:1.4em}
+#matx .mxcap b{font-weight:800;font-size:clamp(15px,1.15vw,20px);color:#fff;letter-spacing:-.01em}
+#matx .mxcap span{color:#ffffffa6;font-size:clamp(12px,.9vw,15px)}
+#matx .mxcap em{font-style:normal;font-size:clamp(10.5px,.75vw,13px);font-weight:700;color:#9fe6b9;background:#0d2a19d9;border-radius:999px;padding:1px 8px;align-self:center}
+@media (max-height:600px) and (min-width:761px){#matx .mxcap{margin:0 0 2px}}

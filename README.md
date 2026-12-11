@@ -207,3 +207,8 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Material 3D: pilih warna atau profil → model rapat, kamera dekat (lebih besar), label dan anak panah pudar, dek turun. 4 saat tanpa tekan apa-apa → kembali ke paparan pecah asal dengan label. Kadar zum: `1.35` dalam `frame()` lib/material.js.
 - Kawasan kosong dek kad tidak lagi menghalang klik pada butang warna/profil.
 - Pulih sendiri: `sw.js` muat turun fail versi baru dengan alamat unik (`?v=`) supaya semua fail sepadan. Kalau skrip gagal semasa buka, `index.html` buang simpanan app dan muat semula sekali.
+- Material: dek kad kini "rak sampel" — satu baris lurus, jubin tepi gambar material sahaja, jubin tengah besar dengan nama di bawah (`#mx-cap`). Kipas lama masih ada: buang kelas `strip` dalam lib/material.js untuk guna semula.
+- D-pad Material ikut susun atur skrin: dek (◀ ▶ tukar material) · ▲ ke warna & profil (kanan) · ◀ dari item pertama ke lapisan (kiri) · ▶ dari lapisan balik ke warna · ▼ balik ke dek · ▲ dari atas ke menu · Back balik ke dek, kemudian keluar.
+- 3D HPL ikut anatomi HPL Blockboard: HPL atas, gam, teras 7 jalur kayu solid (cincin kayu di hujung, garis gam di antara), HPL pengimbang, tepi ABS. Lapisan MDF/crossband dibuang.
+- 3D warna lebih tepat: tanpa tone mapping ACES (warna tak pudar/berubah), lapisan pelindung melamine hampir jernih, tepi ABS ikut warna pilihan, kaca ikut warna sebenar.
+- 3D profil lebih jelas: cahaya utama serong dari kiri atas + bayang lembut, jadi alur Shaker, Bead, Reeded, X-panel dan Raised nampak timbul.
