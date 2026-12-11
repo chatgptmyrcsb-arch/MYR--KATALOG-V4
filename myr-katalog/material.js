@@ -13,8 +13,8 @@ const MATS=[
  L:[['t-paint','Cat atau kemasan kayu','Ikut warna atau urat kayu'],['t-ply','Plywood Nyatoh','Muka kayu sebenar, profil Shaker',6],['t-block','Blockboard','Teras kukuh, tak mudah melengkung',14]]},
 {n:'Nyatoh Solid',core:'Kayu solid',sa:'t-nya',sb:'t-nya',r:[3,5,3,1],fb:0,plus:['Kayu solid sebenar, urat kayu asli','Paling kukuh dan berat, rasa premium','Boleh diampelas semula bila calar'],
  L:[['t-lac','Stain, lacquer atau cat','Lindungi kayu, tonjolkan urat',3],['t-nya','Kayu solid Nyatoh','Kayu sebenar sepenuhnya',20]]},
-{n:'Kaca 3G',core:'Frame aluminium',sa:'t-glass3g',sb:'t-alu',r:[4,4,3,3],fb:0,plus:['Rupa moden dan mewah','Handle profile terus pada frame, tak perlu tombol','Frame aluminium tak reput dan tak meleding'],
- L:[['mxbar','Profile handle 808','Pemegang terus pada bingkai atas, tak perlu tombol',0],['t-glass3g','Kaca 3G','Kaca berwarna atau frosted, senang lap',4],['ring','Frame aluminium 909','Bingkai aluminium pegang kaca dengan kemas','#c3c8ce',22],['mxcorner','Penyambung sudut','Kunci bucu bingkai supaya tegak dan kuat',0]]},
+{n:'Kaca 3G',core:'Frame aluminium',sa:'t-glass3g',sb:'t-alu',r:[4,4,3,3],fb:0,plus:['Rupa moden dan mewah','Handle J kemas, tiada tombol menonjol','Frame aluminium tak reput dan tak meleding'],
+ L:[['t-glass3g','Kaca 3G','Kaca berwarna atau frosted, senang lap',4],['ring','Frame aluminium','Kaca dipegang dalam alur bingkai, kemas di setiap tepi','#c3c8ce',22],['mxcorner','Penyambung sudut','Kunci bucu bingkai supaya tegak dan kuat',0]]},
 {n:'Honeycomb Aluminium',core:'Teras honeycomb',sa:'t-alu2',sb:'t-honey',r:[5,5,3,2],fb:1,plus:['Kalis air, sesuai kawasan banjir dan dapur basah','Ringan tapi keras, pintu tak meleding','Tak reput dan tak dimakan anai-anai'],
  L:[['t-alu2','Kemasan','Matte atau woodgrain',3],['t-alu','Kulit aluminium','Kalis air, tak reput',4],['t-honey','Teras honeycomb aluminium','Ringan tapi keras, tak meleding',16],['t-alu','Kulit aluminium belakang','Tutup teras dari belakang',4]]},
 {n:'Shaker Aluminium',core:'Frame aluminium',sa:'t-alu2',sb:'t-alu',r:[5,5,3,1],fb:1,plus:['Rupa Shaker klasik tapi kalis air','Sesuai kawasan banjir','Tak reput dan tak dimakan anai-anai'],
@@ -116,5 +116,6 @@ addEventListener('keydown',e=>{if(root.hidden)return;e.stopImmediatePropagation(
 function addBtn(nav){if(!nav||nav.querySelector('[data-matx]'))return;const b=document.createElement('button');b.type='button';b.dataset.matx='';b.setAttribute('aria-pressed','false');b.innerHTML='Material';nav.appendChild(b)}
 ['scats','cats'].forEach(id=>{const nav=document.getElementById(id);if(!nav)return;addBtn(nav);new MutationObserver(()=>addBtn(nav)).observe(nav,{childList:true})});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-matx]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();openMx()},true);
-window.MYRMaterial={open:openMx,close:closeMx};
+function back(){if(root.hidden)return false;if(hi>=0){hi=-1;draw();return true}hide();pushed=false;return true}
+window.MYRMaterial={open:openMx,close:closeMx,back};
 })();
