@@ -13,8 +13,8 @@ const MATS=[
  L:[['t-paint','Cat atau kemasan kayu','Ikut warna atau urat kayu'],['t-ply','Plywood Nyatoh','Muka kayu sebenar, profil Shaker',6],['t-block','Blockboard','Teras kukuh, tak mudah melengkung',14]]},
 {n:'Nyatoh Solid',core:'Kayu solid',sa:'t-nya',sb:'t-nya',r:[3,5,3,1],fb:0,plus:['Kayu solid sebenar, urat kayu asli','Paling kukuh dan berat, rasa premium','Boleh diampelas semula bila calar'],
  L:[['t-lac','Stain, lacquer atau cat','Lindungi kayu, tonjolkan urat',3],['t-nya','Kayu solid Nyatoh','Kayu sebenar sepenuhnya',20]]},
-{n:'Kaca 3G / 4G / 5G',core:'Frame aluminium',sa:'t-glass',sb:'t-alu',r:[4,4,3,3],fb:0,plus:['Rupa moden dan mewah','Frame aluminium tak reput','Kaca senang lap, tak serap kotoran'],
- L:[['t-glass','Kaca 3G / 4G / 5G','Senang lap, tak serap kotoran',4],['ring','Frame aluminium','Tak reput, pegang kaca kemas','#b9bfc6']]},
+{n:'Kaca 3G',core:'Frame aluminium',sa:'t-glass3g',sb:'t-alu',r:[4,4,3,3],fb:0,plus:['Rupa moden dan mewah','Handle profile terus pada frame, tak perlu tombol','Frame aluminium tak reput dan tak meleding'],
+ L:[['mxbar','Profile handle 808','Pemegang terus pada bingkai atas, tak perlu tombol',0],['t-glass3g','Kaca 3G','Kaca berwarna atau frosted, senang lap',4],['ring','Frame aluminium 909','Bingkai aluminium pegang kaca dengan kemas','#c3c8ce',22],['mxcorner','Penyambung sudut','Kunci bucu bingkai supaya tegak dan kuat',0]]},
 {n:'Honeycomb Aluminium',core:'Teras honeycomb',sa:'t-alu2',sb:'t-honey',r:[5,5,3,2],fb:1,plus:['Kalis air, sesuai kawasan banjir dan dapur basah','Ringan tapi keras, pintu tak meleding','Tak reput dan tak dimakan anai-anai'],
  L:[['t-alu2','Kemasan','Matte atau woodgrain',3],['t-alu','Kulit aluminium','Kalis air, tak reput',4],['t-honey','Teras honeycomb aluminium','Ringan tapi keras, tak meleding',16],['t-alu','Kulit aluminium belakang','Tutup teras dari belakang',4]]},
 {n:'Shaker Aluminium',core:'Frame aluminium',sa:'t-alu2',sb:'t-alu',r:[5,5,3,1],fb:1,plus:['Rupa Shaker klasik tapi kalis air','Sesuai kawasan banjir','Tak reput dan tak dimakan anai-anai'],
@@ -31,7 +31,7 @@ const badges=m=>`<div class="badges">${m.fb?'<em class="mxok">Kalis air dan banj
 /* kelebihan tambahan (tiada ulang dengan m.plus) */
 const EXTRA={mel:['Standard E1, rendah formaldehid','Dua muka melamine, pintu tak meleding','Siap lebih cepat'],hpl:['Tahan percikan air','Tahan lama untuk kegunaan harian'],
  hdf:['Kemasan cat licin dan rata','Papan padat, tak mudah retak','Harga berpatutan untuk rupa mewah'],ply:['Pegang skru kuat','Boleh cat atau kekal warna kayu'],
- nya:['Tahan bertahun','Stain ikut warna pilihan'],gls:['Dapur nampak lebih terang','Banyak pilihan warna kaca'],hca:['Ringan, senang dibuka tutup','Pilihan matte atau woodgrain'],sal:['Pelbagai kemasan dan warna','Keras dan tak meleding']};
+ nya:['Tahan bertahun','Stain ikut warna pilihan'],gls:['Kaca senang lap, tak serap kotoran','Banyak pilihan warna kaca','Dapur nampak lebih terang'],hca:['Ringan, senang dibuka tutup','Pilihan matte atau woodgrain'],sal:['Pelbagai kemasan dan warna','Keras dan tak meleding']};
 const pts=m=>[...m.plus,...(EXTRA[m.k]||[])].slice(0,6);
 
 const $=id=>document.getElementById('mx-'+id),root=document.getElementById('matx');
@@ -57,7 +57,7 @@ function build(){built=true;
  root.addEventListener('click',e=>e.stopPropagation());
 }
 function draw(){const m=MATS[cur],n=m.L.length;
- $('stack').innerHTML=m.L.map((l,i)=>`<div class="ly ${l[0]==='ring'?'mxring':l[0]}${i===hi?' mxhi':''}" data-i="${i}" style="--t:${Math.min(typeof l[3]==='number'?l[3]:5,12)}px;${l[0]==='ring'?`--rc:${l[3]}`:''}"><span class="pin"></span></div>`).join('');
+ $('stack').innerHTML=m.L.map((l,i)=>`<div class="ly ${l[0]==='ring'?'mxring':l[0]}${i===hi?' mxhi':''}" data-i="${i}" style="--t:${Math.min(typeof l[3]==='number'?l[3]:5,12)}px;${l[0]==='ring'?`--rc:${l[3]};--rw:${l[4]||9}px`:''}">${l[0]==='mxcorner'?'<i></i><i></i><i></i><i></i>':''}<span class="pin"></span></div>`).join('');
  $('tags').innerHTML=m.L.map((l,i)=>`<button class="tag${i===hi?' mxhi':''}" data-l="${i}" role="listitem" tabindex="-1"><em>Lapisan ${i+1}</em><b>${l[1]}</b><small>${l[2]}</small>${i===hi?photo(m,i,l):''}</button>`).join('');
  $('stage').classList.toggle('dim',hi>=0);
  $('info').innerHTML=`<p class="mxeye">${n} lapisan</p><h1>${m.n}<span>+ ${m.core}</span></h1>

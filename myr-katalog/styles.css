@@ -945,7 +945,7 @@ html.mx-on,html.mx-on body{overflow:hidden}
 #matx .mxstage{position:relative;min-width:0;height:100%;min-height:360px;perspective:1700px}
 #matx .stack{position:absolute;left:58%;top:50%;width:min(26vw,380px);aspect-ratio:3/4;margin:calc(min(26vw,380px)*-.66) 0 0 calc(min(26vw,380px)*-.5);transform-style:preserve-3d}
 #matx .ly{position:absolute;inset:0;border-radius:6px;transform-style:preserve-3d;border-bottom:var(--t,6px) solid rgba(0,0,0,.38);border-right:var(--t,6px) solid rgba(0,0,0,.24);box-shadow:0 30px 40px -24px #0009;transition:filter .3s,opacity .3s}
-#matx .ly.mxring{background:none!important;border:9px solid var(--rc);box-shadow:0 0 0 1px #0004 inset,0 6px 0 -1px color-mix(in srgb,var(--rc) 70%,#000);}
+#matx .ly.mxring{background:none!important;border:var(--rw,9px) solid var(--rc);box-shadow:0 0 0 1px #0004 inset,0 6px 0 -1px color-mix(in srgb,var(--rc) 70%,#000);}
 #matx .ly .pin{position:absolute;left:3%;top:88%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff40;transform:translateZ(2px)}
 #matx .ly.mxring .pin{left:-6px;top:88%}
 #matx .mxstage.dim .ly{filter:brightness(.4) saturate(.4);opacity:.55}
@@ -1075,3 +1075,16 @@ html.mx-on,html.mx-on body{overflow:hidden}
 #matx .info .bars{display:none}
 #matx .info .mxplus li:nth-child(n+4){display:none}
 }
+
+/* Kaca 3G: kaca berwarna, profile handle, penyambung sudut */
+#matx .t-glass3g{background:linear-gradient(135deg,#ffffff66 0 14%,#ffffff00 32% 62%,#ffffff2e 74%,#ffffff00 86%),linear-gradient(160deg,#b9d8cf,#8fb5ab)}
+#matx .ly.mxbar,#matx .ly.mxcorner{background:none!important;border:0;box-shadow:none}
+#matx .ly.mxbar::before{content:"";position:absolute;left:-1%;right:-1%;top:-2%;height:13%;border-radius:4px;background:linear-gradient(180deg,#f1f3f5,#b4bac1 40%,#dfe3e7 58%,#99a0a8);box-shadow:inset 0 -4px 0 #737a83,0 14px 20px -10px #000a}
+#matx .ly.mxbar::after{content:"";position:absolute;left:1%;right:1%;top:3.5%;height:3%;border-radius:3px;background:linear-gradient(#4c5258,#7d848c)}
+#matx .ly.mxbar .pin{left:6%;top:4%}
+#matx .ly.mxcorner i{position:absolute;width:15%;aspect-ratio:1;border:solid #2a2c30;border-width:14px 0 0 14px;border-radius:4px 0 0 0;filter:drop-shadow(0 0 1px #ffffffa0) drop-shadow(0 8px 10px #000c)}
+#matx .ly.mxcorner i:nth-child(1){left:0;top:0}
+#matx .ly.mxcorner i:nth-child(2){right:0;top:0;transform:rotate(90deg)}
+#matx .ly.mxcorner i:nth-child(3){right:0;bottom:0;transform:rotate(180deg)}
+#matx .ly.mxcorner i:nth-child(4){left:0;bottom:0;transform:rotate(270deg)}
+#matx .ly.mxcorner .pin{left:4%;top:95%}
