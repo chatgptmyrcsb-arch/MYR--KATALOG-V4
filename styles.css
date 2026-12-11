@@ -1517,3 +1517,37 @@ html.tv :is(.tabs button,.scats button,#matx .cats button)[aria-pressed=true]:fo
 .me3d textarea{font-size:13.5px;line-height:1.5}
 /* TV: kelebihan dari Settings boleh panjang — satu baris setiap satu supaya tak tolak profil/warna ke atas rak */
 @media (max-height:600px) and (min-width:761px){#matx .info .mxplus li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex!important;max-width:100%}#matx .info .mxplus li>*{min-width:0}}
+/* TV: palet dari Settings boleh sampai 8 warna — kekal satu baris */
+@media (max-height:600px) and (min-width:761px){#matx .cols>div{flex-wrap:nowrap!important;gap:5px!important}#matx .cols button{width:30px!important;flex:0 0 30px}#matx .cols button i{width:24px;height:24px}}
+/* ===== Settings > Warna: palet sebagai tab + grid swatch besar + panel ubah satu warna ===== */
+.wpals{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.wpals button{display:flex;align-items:center;gap:9px;padding:9px 14px 9px 10px;border-radius:14px;border:1.5px solid #ffffff1f;background:#ffffff0a;color:var(--ink);font-weight:600;font-size:14px}
+.wpals button em{font-style:normal;font-size:12px;color:#a9adb5;font-weight:600}
+.wpals button[aria-selected=true]{background:#fff;color:#111;border-color:#fff}.wpals button[aria-selected=true] em{color:#555}
+.wdots{display:flex}.wdots i{width:16px;height:16px;border-radius:50%;margin-left:-5px;box-shadow:0 0 0 2px #1b1c1f;background-position:center}.wdots i:first-child{margin-left:0}
+.wpals button[aria-selected=true] .wdots i{box-shadow:0 0 0 2px #fff}
+.wpanel{padding:16px}
+.wuse{margin:0 0 12px;font-size:13px;color:#a9adb5}.wuse b{color:var(--ink)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.wcard{display:grid;gap:5px;justify-items:center;padding:8px 6px 9px;border-radius:16px;border:1.5px solid transparent;background:transparent;color:var(--ink);text-align:center}
+.wcard b{font-size:13px;font-weight:600;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wcard small{font-size:11px;color:#a9adb5;margin-top:-3px}
+.wtile{position:relative;width:100%;aspect-ratio:1;border-radius:12px;box-shadow:inset 0 0 0 1px #ffffff2e,0 6px 14px -8px #000;background-position:center;display:grid;place-items:center;font-size:28px;color:#a9adb5}
+.wtile em{position:absolute;left:5px;bottom:5px;font-style:normal;font-size:10px;font-weight:700;padding:2px 6px;border-radius:99px;background:#000a;color:#fff}
+.wcard:hover{background:#ffffff0d}
+.wcard.on{border-color:#fff;background:#ffffff14}.wcard.on .wtile{box-shadow:inset 0 0 0 1px #ffffff2e,0 0 0 3px #111,0 0 0 5px #fff}
+.wcard.wadd .wtile{border:1.5px dashed #ffffff40;box-shadow:none;background:transparent}
+.wedit{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid #ffffff1f}
+.wbig{width:120px;height:120px;border-radius:18px;box-shadow:inset 0 0 0 1px #ffffff2e;background-position:center}
+.wform{display:grid;gap:12px;align-content:start}
+.wrow3{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wcol{display:flex;align-items:center;gap:10px;font-size:13px;color:#a9adb5}
+.wcol input[type=color]{width:52px;height:40px;border:0;border-radius:10px;padding:0;background:none;cursor:pointer}
+.wdel{color:#ff8a8a}
+.mut.sm,.mut .sm{font-size:12px}
+@media(max-width:600px){.wgrid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}.wedit{grid-template-columns:72px minmax(0,1fr)}.wbig{width:72px;height:72px}.wpals button{padding:7px 11px 7px 8px;font-size:13px}}
+/* Material > Ubah: cip warna yang ada untuk material ni */
+.wpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wchip{display:flex;align-items:center;gap:7px;padding:6px 11px 6px 6px;border-radius:99px;border:1.5px solid #ffffff26;background:#ffffff0a;color:#a9adb5;font-size:13px;font-weight:600;text-decoration:line-through;text-decoration-color:#ffffff66}
+.wchip i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff40;opacity:.35;background-position:center}
+.wchip[aria-pressed=true]{color:var(--ink);border-color:#fff;background:#ffffff14;text-decoration:none}.wchip[aria-pressed=true] i{opacity:1}

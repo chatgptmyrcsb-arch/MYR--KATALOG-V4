@@ -35,8 +35,8 @@ const M={
   det:[['Pintu','Panel aluminium teras honeycomb'],['Kemasan','Matte, woodgrain'],['Penjagaan','Lap atau bilas, cepat kering']],
   fit:'Rumah kawasan banjir, dapur basah, atau nak pintu rata moden yang paling tahan air.',warn:''},
  sal:{n:'Shaker Aluminium',sub:'Pintu aluminium profil Shaker',rupa:'alushk',col:'alu',banjir:1,body:'Aluminium',r:[5,5,3,1],
-  plus:['Rupa Shaker klasik tapi kalis air','Sesuai kawasan banjir','Tak reput dan tak dimakan anai-anai','Kemasan matte atau woodgrain'],
-  det:[['Pintu','Aluminium profil Shaker'],['Kemasan','Matte, woodgrain'],['Penjagaan','Lap atau bilas, cepat kering']],
+  plus:['Rupa Shaker klasik tapi kalis air','Sesuai kawasan banjir','Tak reput dan tak dimakan anai-anai','Kemasan matte warna solid'],
+  det:[['Pintu','Aluminium profil Shaker'],['Kemasan','Matte warna solid'],['Penjagaan','Lap atau bilas, cepat kering']],
   fit:'Nak gaya Shaker atau farmhouse di kawasan banjir.',warn:''}
 };
 
