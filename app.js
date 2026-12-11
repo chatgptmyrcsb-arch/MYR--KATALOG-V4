@@ -24,7 +24,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='11 Dis · Pil separuh';
+const APPV='11 Dis · Tag atas tajuk';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -285,12 +285,16 @@ function musicSync(){
  if(DEV!=='tv')return;
  let want=TV.musicOn&&TV.music?String(TV.music).trim():'';
  if(want&&ytId(want))want='lagu.mp3';
- {const m=/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=)([\w-]{20,})/.exec(want)||/docs\.google\.com\/[^#]*[?&]id=([\w-]{20,})/.exec(want);if(m)want=vurl(m[1])} /* link kongsi Google Drive → link terus fail */ /* link YouTube tak boleh main tanpa player di skrin: guna fail MP3 */
+ {const m=/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=)([\w-]{20,})/.exec(want)||/docs\.google\.com\/[^#]*[?&]id=([\w-]{20,})/.exec(want);if(m)want=`https://drive.usercontent.google.com/download?id=${encodeURIComponent(m[1])}&export=download&confirm=t`} /* link kongsi Google Drive → link terus fail */ /* link YouTube tak boleh main tanpa player di skrin: guna fail MP3 */
  const box=$('music');box.hidden=true;
  if(want===MUS.src){musicVol();return}
  MUS.src=want;box.innerHTML='';if(!want)return;
  box.innerHTML=`<audio src="${esc(want)}" autoplay loop preload="auto"></audio>`;musicVol();
  const a=box.querySelector('audio');const p=a.play();if(p&&p.catch)p.catch(()=>{});
+ /* fail besar di Drive (>25MB) kadang dapat halaman amaran, bukan lagu: cuba link kedua, kemudian beritahu */
+ const alt=want.includes('drive.usercontent.google.com')?want.replace('https://drive.usercontent.google.com/download','https://drive.google.com/uc'):'';
+ a.addEventListener('error',()=>{if(alt&&a.src!==alt){a.src=alt;const q=a.play();if(q&&q.catch)q.catch(()=>{});return}
+  toast('Lagu tak dapat dimainkan. Di Google Drive, kongsi fail lagu sebagai "Sesiapa yang ada pautan", atau guna fail MP3 lebih kecil.',9000)});
 }
 /* browser boleh sekat bunyi sebelum ada sentuhan: sentuhan / butang remote pertama mulakan lagu */
 function musicKick(){if(DEV!=='tv'||!MUS.src)return;const a=$('music').querySelector('audio');if(a&&a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}}
@@ -884,7 +888,7 @@ function buildRing(keep){
  C.s.forEach((y,si)=>y.ex.forEach((e,ei)=>{if(!hide[pathEx(SH.cat,y,e)])SH.cards.push({y,e,si,ei})}));
  if(!SH.cards.length)C.s.forEach((y,si)=>y.ex.forEach((e,ei)=>SH.cards.push({y,e,si,ei})));
  SH.n=SH.cards.length;
- $('ring').innerHTML=SH.cards.map((c,i)=>`<div class="cc" data-ci="${i}" role="button" aria-label="${esc(c.e.n)}, ${esc(c.y.n)}"><div class="ci">${cardFace(c,'K'+i)}</div>${c.e.tags.length?`<div class="ctags">${c.e.tags.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<div class="cband"><b>${esc(c.e.n)}</b><p>${esc([c.y.n,c.e.t,...c.e.tags].filter(Boolean).join(' · '))}</p><div class="cmat"></div></div><div class="clab"><i>${esc(c.y.n[0])}</i><span><b>${esc(c.e.n)}</b><small>${esc(c.y.n)}</small></span></div></div>`).join('');
+ $('ring').innerHTML=SH.cards.map((c,i)=>`<div class="cc" data-ci="${i}" role="button" aria-label="${esc(c.e.n)}, ${esc(c.y.n)}"><div class="ci">${cardFace(c,'K'+i)}</div>${c.e.tags.length?`<div class="ctags">${c.e.tags.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<div class="cband">${c.e.tags.length?`<div class="ctg">${c.e.tags.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<b>${esc(c.e.n)}</b><p>${esc([c.y.n,c.e.t].filter(Boolean).join(' · '))}</p><div class="cmat"></div></div><div class="clab"><i>${esc(c.y.n[0])}</i><span><b>${esc(c.e.n)}</b><small>${esc(c.y.n)}</small></span></div></div>`).join('');
  SH.cards.forEach((c,i)=>{c.el=$('ring').children[i]});
  if(!keep)SH.ang=0;sizeRing();
  $('scats').innerHTML=CATS.map(k=>`<button aria-pressed="${k===SH.cat}" data-scat="${k}">${S[k].n}</button>`).join('');

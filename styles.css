@@ -1648,3 +1648,35 @@ img[data-fit]{object-fit:contain!important;transform:none!important;background:#
 
 /* tablet menegak: pil gaya ikut tepi bawah kad (tengah pil = tepi kad) */
 @media (min-width:701px){.show.port .sstyles{bottom:var(--sspb,26px)!important}}
+/* tulisan dalam gambar lebih kecil supaya gambar lebih nampak */
+@media (min-width:701px){
+ .cband{padding:clamp(28px,8%,90px) clamp(12px,2.6%,30px) calc(var(--sb,60px) / 2 + 10px)!important;background:linear-gradient(180deg,#0000,#00000080 50%,#000000c4)!important}
+ .cband b{font-size:max(15px,calc(var(--w) * .03))!important}
+ .cband p{font-size:max(10.5px,calc(var(--w) * .0155))!important;margin-top:.25em!important}
+ .cmat{font-size:max(9.5px,calc(var(--w) * .0135))!important;margin-top:.5em!important;gap:.3em 1.1em!important}
+ .ctags{padding:calc(var(--w) * .022) calc(var(--w) * .026) calc(var(--w) * .05)!important;background:linear-gradient(180deg,#00000052,#0000)!important}
+ .ctags span{font-size:max(10.5px,calc(var(--w) * .016))!important}
+}
+@media (min-width:701px){.cband .cmat>b{font-size:1.12em!important;line-height:1.2!important}}
+/* lebih kecil lagi */
+@media (min-width:701px){
+ .cband{padding-top:clamp(22px,6%,70px)!important;background:linear-gradient(180deg,#0000,#00000070 50%,#000000b0)!important}
+ .cband b{font-size:max(13px,calc(var(--w) * .024))!important}
+ .cband p{font-size:max(9.5px,calc(var(--w) * .0125))!important}
+ .cmat{font-size:max(8.5px,calc(var(--w) * .011))!important}
+ .cband .cmat>b{font-size:1.1em!important}
+ .ctags span{font-size:max(9.5px,calc(var(--w) * .013))!important}
+}
+/* kecil lagi (3) */
+@media (min-width:701px){
+ .cband b{font-size:max(12px,calc(var(--w) * .021))!important}
+ .cband p{font-size:max(9px,calc(var(--w) * .0112))!important}
+ .cmat{font-size:max(8px,calc(var(--w) * .0102))!important}
+ .ctags span{font-size:max(9px,calc(var(--w) * .0115))!important}
+}
+/* tag (tarikh · tempat · material) di atas tajuk, tag atas-kiri dibuang */
+@media (min-width:701px){
+ .show .ctags{display:none!important}
+ .cband .ctg{display:flex;flex-wrap:wrap;margin-bottom:.35em;font-size:max(8.5px,calc(var(--w) * .0105));font-weight:600;color:#fffd;letter-spacing:.01em;text-shadow:0 1px 10px #000c}
+ .cband .ctg span+span::before{content:"·";margin:0 .4em;opacity:.65}
+}
