@@ -11,7 +11,7 @@ const MATS=[
  L:[['t-paint mxshk','Cat ikut kod warna','Warna ikut pilihan customer'],['t-primer','Primer','Asas supaya cat melekat rata',3],['t-hdf','HDF dimesin ikut profil','Papan gentian padat, dimesin ikut profil pintu pilihan',14]]},
 {n:'Shaker Ply',core:'Plywood Nyatoh + Blockboard',sa:'t-ply',sb:'t-block',r:[3,5,3,2],fb:0,pf:['shaker','micro','bead','reeded','xpanel','raised','arched'],plus:['Struktur kukuh untuk pintu Shaker','Plywood Nyatoh, rasa kayu sebenar','7 pilihan profil pintu'],
  L:[['t-paint','Cat atau kemasan kayu','Ikut warna atau urat kayu'],['t-ply','Plywood Nyatoh','Muka kayu sebenar, ikut profil pintu',6],['t-block','Blockboard','Teras kukuh, tak mudah melengkung',14]]},
-{n:'Nyatoh Solid',core:'Kayu solid',sa:'t-nya',sb:'t-nya',r:[3,5,3,1],fb:0,img:'img/mat/nya.webp',pf:['raised','arched'],plus:['Kayu Nyatoh solid, pintu 5 keping','Kukuh dan tahan lama','Rekaan klasik: Raised Panel atau Arched'],
+{n:'Nyatoh Solid',core:'Kayu solid',sa:'t-nya',sb:'t-nya',r:[3,5,3,1],fb:0,img:'img/mat/nya.webp',pf:['arched','raised'],plus:['Kayu Nyatoh solid, pintu 5 keping','Kukuh dan tahan lama','Rekaan klasik: Raised Panel atau Arched'],
  L:[['t-lac','Rail atas (lurus atau arch)','Hujung dibentuk cope, masuk ke tiang',3,.469,.24],['mxpanel','Panel tengah timbul','Tepi tirus nipis masuk ke alur bingkai',0,.427,.65],['t-nya','Tiang kiri dan kanan','Profil bunga di tepi dalam',0,.241,.493],['t-nya','Rail bawah','Sambungan cope ke tiang',0,.493,.826],['t-nya','Alur panel','Beri ruang kayu kembang dan susut',0,.589,.756],['t-nya','Sambungan cope & stick','Sambungan bingkai kemas dan kukuh',0,.259,.689],['t-nya','Profil ogee dan bevel','Bunga klasik pada bingkai dan panel',0,.86,.598]]},
 {n:'Kaca 3G',core:'Frame aluminium',sa:'t-glass3g',sb:'t-alu',r:[4,4,3,3],fb:0,img:'img/mat/3g.webp',plus:['Kaca tempered, lebih kuat dari kaca biasa','Handle J bersepadu, tiada tombol menonjol','Frame aluminium tak reput dan tak meleding'],
  L:[['mxbar','Handle J atas','Pemegang aluminium bersepadu di rail atas',0,.313,.318],['t-glass3g','Kaca tempered cat belakang','Warna di belakang kaca, depan licin senang lap',4,.272,.758],['ring','Pita pelekat dan gam silikon','Lekat kaca rapat pada frame','#55585e',8,.427,.78],['ring','Frame aluminium luar','Bingkai nampak di tepi, sudut potong serong 45°','#c3c8ce',22,.561,.295],['mxcorner','Penyambung sudut L','Kunci bucu frame supaya tegak dan kuat',0,.687,.717],['t-backsheet','Panel sokongan belakang','Kepingan aluminium / PVC komposit',3,.658,.249],['t-alu','Engsel soft-close tersembunyi','Pintu tutup perlahan, engsel tak nampak',0,.86,.59]]},
@@ -49,7 +49,7 @@ const pts=m=>[...m.plus,...(EXTRA[m.k]||[])].slice(0,6);
 const $=id=>document.getElementById('mx-'+id),root=document.getElementById('matx');
 if(!root)return;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cur=0,hi=-1,pf=-1,open=1,openT=1,pos=0,drag=null,downCard=null,raf=0,t0=0,built=false,pushed=false,skipPop=0,lastFocus=null;
+let cur=0,hi=-1,pf=-1,MX3=0,shown='',open=1,openT=1,pos=0,drag=null,downCard=null,raf=0,t0=0,built=false,pushed=false,skipPop=0,lastFocus=null;
 const CATN=()=>{const S=(window.MYR||{}).S||{};return Object.keys(S).map(k=>[k,S[k].n])};
 /* gambar utama: profil dipilih > gambar anatomi > gambar profil pertama. Tiada gambar = lukisan lapisan (lama) */
 const pinOf=l=>l[0]==='ring'?[l[5],l[6]]:[l[4],l[5]];
@@ -57,7 +57,7 @@ function picOf(m){const k=pf>=0&&m.pf?m.pf[pf]:null;if(k&&k!=='slab')return [`im
 function build(){built=true;
  root.innerHTML=`<header><div class="mxlogo"><b>MYR</b><span>Furniture</span></div>
  <nav class="cats" id="mx-cats" aria-label="Kategori">${CATN().map(([k,n])=>`<button data-mxcat="${k}" aria-pressed="false">${n.replace(/^Kabinet /,'<span class="lg">Kabinet </span>')}</button>`).join('')}<button aria-pressed="true" data-mxself>Material</button></nav></header>
- <main><div class="mxstage" id="mx-stage"><div class="stack" id="mx-stack"></div><svg class="lines" id="mx-lines" aria-hidden="true"></svg><div class="mxtags" id="mx-tags" role="list" aria-label="Lapisan dalaman"></div></div>
+ <main><div class="mxstage" id="mx-stage"><div class="mx3d" id="mx-3d"></div><div class="stack" id="mx-stack"></div><svg class="lines" id="mx-lines" aria-hidden="true"></svg><div class="mxtags" id="mx-tags" role="list" aria-label="Lapisan dalaman"></div></div>
  <section class="info" id="mx-info" aria-live="polite"></section></main>
  <footer><div class="rail" id="mx-rail" role="group" aria-label="Pilih material"></div><p class="hint"><kbd>◀ ▶</kbd>Tukar material<kbd>▲ ▼</kbd>Tengok setiap lapisan<kbd>OK</kbd>Rapat / pecah<kbd>Back</kbd>Keluar</p></footer>`;
  $('rail').innerHTML=MATS.map((m,i)=>`<button class="mxc" data-i="${i}" aria-pressed="${i===cur}" style="--k:${i}"><div class="mxsw"><div class="a ${m.sa}"></div><div class="b ${m.sb}"></div><div class="cut"></div><span class="la">Luar</span><span class="lb">Dalam</span></div><b>${m.n}</b><small>+ ${m.core}</small>${m.fb?'<span class="mxfb">Kalis banjir</span>':''}</button>`).join('');
@@ -72,14 +72,21 @@ function build(){built=true;
  /* klik dalam skrin Material tak sampai ke pengendali app */
  root.addEventListener('click',e=>e.stopPropagation());
 }
-function draw(){const m=MATS[cur],n=m.L.length,pic=picOf(m),anat=!!(pic&&pic[1]);
+/* 3D: muat three.js bila tab dibuka kali pertama. MX3: 0 belum, 1 sedia, -1 gagal (guna gambar) */
+function load3d(){if(MX3||load3d.on)return;load3d.on=1;const add=(src,cb)=>{const s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=()=>{MX3=-1;draw()};document.head.appendChild(s)};
+ const go=()=>add('mat3d.js',()=>{MX3=window.MYR3D&&MYR3D.mount($('3d'))?1:-1;shown='';draw()});window.THREE?go():add('lib/three.min.js',go)}
+function size3d(){if(MX3!==1)return;const r=$('3d').getBoundingClientRect();MYR3D.size(r.width,r.height,innerWidth<=760?.22:.16)}
+function draw(){const m=MATS[cur],n=m.L.length,use3=MX3===1,pic=MX3===-1?picOf(m):null,anat=!!(pic&&pic[1]);
+ $('stage').classList.toggle('mx3on',use3);$('stage').classList.toggle('mxwait',MX3===0);
  $('stage').classList.toggle('mximg',!!pic);$('stage').classList.toggle('mxanat',anat);
- if(pic){const z=anat&&hi>=0?pinOf(m.L[hi]):null;
+ if(use3){const key=m.k+'|'+(pf>=0&&m.pf?m.pf[pf]:'');if(key!==shown){shown=key;size3d();MYR3D.show(m.k,pf>=0&&m.pf?m.pf[pf]:(m.pf&&m.pf[0]!=='slab'?m.pf[0]:''));MYR3D.reset()}$('stack').innerHTML=''}
+ else if(MX3===0){$('stack').innerHTML='<p class="mxload">Memuatkan 3D…</p>'}
+ else if(pic){const z=anat&&hi>=0?pinOf(m.L[hi]):null;
   $('stack').innerHTML=`<div class="mxpic"><div class="mxz${z?' zoom':''}" style="${z?`--ox:${z[0]*100}%;--oy:${z[1]*100}%`:''}"><img src="${pic[0]}" alt="${anat?'Pecahan lapisan '+m.n:'Pintu '+pic[2]}" decoding="async">${anat?m.L.map((l,i)=>{const q=pinOf(l);return `<span class="pin${i===hi?' mxhi':''}" style="left:${q[0]*100}%;top:${q[1]*100}%"></span>`}).join(''):''}</div>${anat?'':`<span class="cap">${pic[2]}</span>`}</div>`;$('stack').style.transform=''}
  else $('stack').innerHTML=m.L.map((l,i)=>`<div class="ly ${l[0]==='ring'?'mxring':l[0]}${i===hi?' mxhi':''}" data-i="${i}" style="--t:${Math.min(typeof l[3]==='number'?l[3]:5,12)}px;${l[0]==='ring'?`--rc:${l[3]};--rw:${l[4]||9}px`:''}">${l[0]==='mxcorner'?'<i></i><i></i><i></i><i></i>':''}<span class="pin"></span></div>`).join('');
  $('tags').innerHTML=m.L.map((l,i)=>`<button class="tag${i===hi?' mxhi':''}" data-l="${i}" role="listitem" tabindex="-1"><em>Lapisan ${i+1}</em><b>${l[1]}</b><small>${l[2]}</small>${i===hi?photo(m,i,l):''}</button>`).join('');
  $('stage').classList.toggle('dim',hi>=0);
- $('stage').classList.toggle('many',n>=5);$('info').classList.toggle('hasprof',!!m.pf);
+ $('stage').classList.toggle('many',n>=5);$('stage').classList.toggle('lots',n>=7);$('info').classList.toggle('hasprof',!!m.pf);
  $('info').innerHTML=`<p class="mxeye">${n} ${m.img?'bahagian':'lapisan'}</p><h1>${m.n}<span>+ ${m.core}</span></h1>
  ${badges(m)}
  <ul class="mxplus">${pts(m).map(p=>`<li>${p}</li>`).join('')}</ul>
@@ -89,7 +96,9 @@ function draw(){const m=MATS[cur],n=m.L.length,pic=picOf(m),anat=!!(pic&&pic[1])
 /* gerakan perlahan + garis ke label */
 function frame(now){if(root.hidden){raf=0;return}
  const t=(now-t0)/1000;
+ if(MX3===1){open+=(openT-open)*.06;MYR3D.tick(t,open,hi,reduce);lines3d();raf=requestAnimationFrame(frame);return}
  if($('stage').classList.contains('mximg')){picLines();raf=requestAnimationFrame(frame);return}
+ if(MX3===0){raf=requestAnimationFrame(frame);return}
  open+=(openT-open)*.08;
  const m=MATS[cur],n=m.L.length,gk=innerHeight<600?.45:innerHeight<820?.6:1,gap=(reduce?52:46+Math.sin(t*1.1)*10)*open*gk;
  const rz=-38+(reduce?0:Math.sin(t*.45)*7),rx=58+(reduce?0:Math.sin(t*.6)*3),lift=hi>=0?30:0;
@@ -106,6 +115,11 @@ function frame(now){if(root.hidden){raf=0;return}
  $('lines').innerHTML=d+c;
  raf=requestAnimationFrame(frame);
 }
+function lines3d(){const sr=$('stage').getBoundingClientRect(),cr=$('3d').getBoundingClientRect(),A=MYR3D.anchors();let d='',c='';
+ [...$('tags').children].forEach((tg,i)=>{const a=A[i];if(!a)return;const r=tg.getBoundingClientRect();if(!r.width)return;
+  const px=a[0]+cr.left-sr.left,py=a[1]+cr.top-sr.top,tx=r.right-sr.left+8,ty=r.top+r.height/2-sr.top,mx=tx+36;
+  d+=`<path class="${i===hi?'mxhi':''}" d="M${tx} ${ty}H${mx}L${px} ${py}"/>`;c+=`<circle cx="${tx}" cy="${ty}" r="3"/><circle class="pt${i===hi?' mxhi':''}" cx="${px}" cy="${py}" r="5"/>`});
+ $('lines').innerHTML=d+c}
 function picLines(){const sr=$('stage').getBoundingClientRect(),pins=$('stack').querySelectorAll('.pin');let d='',c='';
  if(pins.length)[...$('tags').children].forEach((tg,i)=>{if(hi>=0&&i!==hi)return;const pe=pins[i];if(!pe)return;const p=pe.getBoundingClientRect(),r=tg.getBoundingClientRect();
   const px=p.left+p.width/2-sr.left,py=p.top+p.height/2-sr.top,tx=r.right-sr.left+8,ty=r.top+r.height/2-sr.top,mx=tx+30;
@@ -116,7 +130,7 @@ function pick(i){cur=(i+MATS.length)%MATS.length;hi=-1;pf=-1;open=0;openT=1;draw
 function place(){root.querySelectorAll('.mxc').forEach((b,i)=>{const d=i-pos;b.style.setProperty('--d',d.toFixed(3));b.style.setProperty('--ad',Math.min(Math.abs(d),5).toFixed(3));b.style.visibility=Math.abs(d)>5.5?'hidden':'visible'})}
 function settle(){const i=Math.max(0,Math.min(MATS.length-1,Math.round(pos)));pos=i;place();if(i!==cur)pick(i)}
 function sweep(){const r=$('rail');r.classList.remove('sweep');void r.offsetHeight;r.classList.add('sweep');clearTimeout(sweep.t);sweep.t=setTimeout(()=>r.classList.remove('sweep'),1400)}
-function openMx(){if(!built)build();lastFocus=document.activeElement;root.hidden=false;document.documentElement.classList.add('mx-on');
+function openMx(){if(!built)build();load3d();lastFocus=document.activeElement;root.hidden=false;document.documentElement.classList.add('mx-on');
  pick(cur);sweep();t0=performance.now();if(!raf)raf=requestAnimationFrame(frame);
  try{history.pushState({matx:1},'');pushed=true}catch(er){pushed=false}
  root.focus({preventScroll:true})}
@@ -127,6 +141,7 @@ function hide(){root.hidden=true;document.documentElement.classList.remove('mx-o
 function closeMx(){if(root.hidden)return;hide();if(pushed){pushed=false;skipPop++;try{history.back()}catch(er){skipPop--}}}
 /* pilih kategori dari header Material: tutup, kemudian tekan tab yang sama dalam app */
 function goCat(k){closeMx();lastFocus=null;setTimeout(()=>{const b=document.querySelector(document.body.classList.contains('mode-show')?`#scats [data-scat="${k}"]`:`#cats [data-cat="${k}"]`)||document.querySelector(`[data-cat="${k}"],[data-scat="${k}"]`);if(b){b.click();b.focus&&b.focus()}},60)}
+addEventListener('resize',()=>{if(!root.hidden)size3d()});
 addEventListener('popstate',e=>{if(skipPop>0){skipPop--;e.stopImmediatePropagation();return}if(!root.hidden){pushed=false;hide();e.stopImmediatePropagation()}},true);
 /* kekunci (remote TV / papan kekunci): tangkap dulu supaya app di belakang tak bergerak */
 addEventListener('keydown',e=>{if(root.hidden)return;e.stopImmediatePropagation();

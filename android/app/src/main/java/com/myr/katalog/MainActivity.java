@@ -137,8 +137,14 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        // Tanya web app dulu: tutup detail / material / galeri. Keluar app hanya bila tiada apa terbuka.
+        web.evaluateJavascript(
+                "(function(){try{return window.MYRBack?(MYRBack()?'y':'n'):'x'}catch(e){return 'x'}})()",
+                r -> {
+                    if ("\"y\"".equals(r)) return;
+                    if ("\"x\"".equals(r) && web.canGoBack()) { web.goBack(); return; }
+                    finish();
+                });
     }
 
     @Override

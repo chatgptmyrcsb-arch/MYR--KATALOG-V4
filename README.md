@@ -133,6 +133,25 @@ Settings → Warna. Tekan petak warna untuk upload gambar swatch dari buku sampe
 2. Tick **Ada harga** kalau nak letak harga, kemudian isi jumlah dan nota.
 3. Tekan **Jana brochure**, kemudian pilih **Muat turun HTML** atau **Cetak / simpan PDF**.
 
+## Tab Material
+
+Butang **Material** ada di sebelah Kabinet dapur, Wardrobe dan Kabinet TV, di TV, telefon dan web. Tab ni tunjuk material sahaja, tanpa gambar kabinet:
+
+- Lapisan papan yang dipecahkan (explode view), dengan nama setiap lapisan
+- Badge air (contohnya "Tahan lembap harian" dan "Tak kalis banjir"; Aluminium: "Kalis air dan banjir")
+- Sehingga 6 kelebihan, dan markah Tahan air harian, Tahan lasak, Pilihan corak, Harga jimat
+
+Remote TV:
+
+| Butang | Fungsi |
+|---|---|
+| ◀ ▶ | Tukar material |
+| ▲ ▼ | Tengok setiap lapisan (▲ di atas sekali: pergi ke tab) |
+| OK | Rapat / pecah lapisan |
+| Back | Buang pilihan lapisan, tekan lagi untuk keluar |
+
+Kandungan material (lapisan, kelebihan, markah) ada di atas `material.js` (`MATS`, `MOIST`, `EXTRA`). Gambar sebenar untuk lapisan boleh ditambah dalam `PH` (contoh `'hpl-2':'https://...'`). Lapisan tanpa gambar tak tunjuk kotak gambar.
+
 ## Fail dalam repo
 
 | Fail | Guna untuk |
@@ -140,9 +159,19 @@ Settings → Warna. Tekan petak warna untuk upload gambar swatch dari buku sampe
 | `index.html`, `styles.css`, `app.js` | Rupa dan fungsi app |
 | `data.js` | Nilai asal: gaya, design, material, warna, handle, item. Juga `CONFIG.api` (URL Google). |
 | `lib/qrcode.js` | Library QR (MIT) |
+| `material.js` | Tab Material: data material dan paparan lapisan |
 | `draw.js` | Lukisan kabinet yang berubah ikut material, warna dan handle |
 | `android/` | Projek app Android (APK) yang buka web app |
 | `google/Code.gs` | Kod untuk Google Apps Script (Settings bersama + gambar Drive) |
 | `.github/workflows/pages.yml` | Terbit web setiap kali ada push |
 | `.github/workflows/build-apk.yml` | Bina APK dan letak dalam Releases |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Bahagian PWA (install dan offline) |
+
+### Gambar Material
+- `img/mat/` gambar anatomi (pecahan lapisan) setiap material. Tukar fail dengan nama sama untuk kemas kini.
+- `img/prof/` gambar profil pintu (`nama.webp` besar, `nama-s.webp` kecil).
+- Kedudukan titik merah pada gambar diset dalam `material.js` (dua nombor terakhir setiap lapisan, 0–1).
+
+### Model 3D Material
+- `mat3d.js` bina model 3D setiap material ikut gambar anatomi (pelan asal). Guna `lib/three.min.js` (three.js r149, lesen MIT dalam `lib/three-LICENSE.txt`), dimuat hanya bila tab Material dibuka.
+- Kalau peranti tiada WebGL, tab Material tunjuk gambar anatomi dalam `img/mat/` sebagai ganti.
