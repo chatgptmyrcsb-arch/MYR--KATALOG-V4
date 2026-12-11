@@ -239,3 +239,4 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Tulisan dalam gambar (nama, detail, material, graf, tag) dikecilkan supaya gambar lebih nampak.
 - Tag tarikh · tempat · material kini satu baris kecil di atas tajuk dalam kad tengah; tag di atas-kiri gambar dibuang (web/tablet/TV).
 - Lagu dari link Google Drive: guna link muat turun terus (lepas amaran fail besar), cuba link kedua kalau gagal, dan TV tunjuk mesej kalau lagu tetap tak boleh main.
+- Tulisan dalam gambar dikecilkan lagi (tajuk, detail, tag, material).

@@ -1680,3 +1680,10 @@ img[data-fit]{object-fit:contain!important;transform:none!important;background:#
  .cband .ctg{display:flex;flex-wrap:wrap;margin-bottom:.35em;font-size:max(8.5px,calc(var(--w) * .0105));font-weight:600;color:#fffd;letter-spacing:.01em;text-shadow:0 1px 10px #000c}
  .cband .ctg span+span::before{content:"·";margin:0 .4em;opacity:.65}
 }
+/* kecil lagi (4) */
+@media (min-width:701px){
+ .cband b{font-size:max(11px,calc(var(--w) * .018))!important}
+ .cband p{font-size:max(8.5px,calc(var(--w) * .0098))!important}
+ .cmat{font-size:max(7.5px,calc(var(--w) * .0088))!important}
+ .cband .ctg{font-size:max(8px,calc(var(--w) * .0092))!important}
+}
