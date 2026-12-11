@@ -997,22 +997,22 @@ html.mx-on,html.mx-on body{overflow:hidden}
 #matx .mxc .mxfb{display:inline-block;margin-top:5px;font-size:11px;font-weight:700;color:#9fe6b9;background:#22c55e22;border-radius:999px;padding:0 8px}
 #matx .hint{text-align:center;color:#6f737a;font-size:14px;margin-top:4px}
 #matx .hint kbd{display:inline-grid;place-items:center;min-width:28px;height:24px;padding:0 6px;border-radius:6px;background:var(--soft);color:var(--ink);font:700 12px Inter;margin:0 4px 0 12px}
-#matx .t-mel{background:repeating-linear-gradient(92deg,#d9b994 0 9px,#cfab82 9px 13px,#dcbf9c 13px 26px,#c9a47b 26px 29px)}
-#matx .t-chip{background:radial-gradient(circle at 20% 30%,#8d6b45 1.5px,transparent 2px) 0 0/9px 11px,radial-gradient(circle at 70% 60%,#e2c9a3 1.5px,transparent 2px) 0 0/13px 9px,radial-gradient(circle at 50% 50%,#6e5233 1px,transparent 1.6px) 0 0/7px 7px,#b8956a}
-#matx .t-back{background:#ece9e4}
-#matx .t-hpl{background:linear-gradient(135deg,#ffffff38,transparent 40%),#3a3b3d}
-#matx .t-glue{background:#f1e7c9;opacity:.85}
-#matx .t-block{background:repeating-linear-gradient(90deg,#c79a64 0 30px,#b78955 30px 32px,#d3a874 32px 62px,#a9794a 62px 64px)}
-#matx .t-ply{background:repeating-linear-gradient(0deg,#b8743f 0 5px,#a2622f 5px 7px,#c4834d 7px 14px)}
-#matx .t-hdf{background:radial-gradient(circle,#6b4a2b .6px,transparent 1px) 0 0/4px 4px,#8a6440}
-#matx .t-paint{background:#9fb39a}
-#matx .t-primer{background:#e8e6e1}
-#matx .t-nya{background:repeating-linear-gradient(95deg,#8a4b2a 0 6px,#7a3f22 6px 8px,#94573a 8px 17px,#6d361c 17px 19px)}
-#matx .t-lac{background:linear-gradient(135deg,#ffffff55,#ffffff10);opacity:.7}
-#matx .t-glass{background:linear-gradient(135deg,#ffffff70,#cfe6ec40 40%,#9cc5cf60)}
-#matx .t-alu{background:linear-gradient(120deg,#d9dde1,#a9afb6 40%,#eef1f3 55%,#9aa1a9)}
-#matx .t-alu2{background:linear-gradient(120deg,#7a5a3c,#6b4c30 50%,#82603f)}
-#matx .t-honey{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08zM14 32.33v16.17' fill='none' stroke='%23c9ced4' stroke-width='2.2'/%3E%3C/svg%3E") 0 0/28px 48.5px,#5d636b}
+:is(#matx,.smat) .t-mel{background:repeating-linear-gradient(92deg,#d9b994 0 9px,#cfab82 9px 13px,#dcbf9c 13px 26px,#c9a47b 26px 29px)}
+:is(#matx,.smat) .t-chip{background:radial-gradient(circle at 20% 30%,#8d6b45 1.5px,transparent 2px) 0 0/9px 11px,radial-gradient(circle at 70% 60%,#e2c9a3 1.5px,transparent 2px) 0 0/13px 9px,radial-gradient(circle at 50% 50%,#6e5233 1px,transparent 1.6px) 0 0/7px 7px,#b8956a}
+:is(#matx,.smat) .t-back{background:#ece9e4}
+:is(#matx,.smat) .t-hpl{background:linear-gradient(135deg,#ffffff38,transparent 40%),#3a3b3d}
+:is(#matx,.smat) .t-glue{background:#f1e7c9;opacity:.85}
+:is(#matx,.smat) .t-block{background:repeating-linear-gradient(90deg,#c79a64 0 30px,#b78955 30px 32px,#d3a874 32px 62px,#a9794a 62px 64px)}
+:is(#matx,.smat) .t-ply{background:repeating-linear-gradient(0deg,#b8743f 0 5px,#a2622f 5px 7px,#c4834d 7px 14px)}
+:is(#matx,.smat) .t-hdf{background:radial-gradient(circle,#6b4a2b .6px,transparent 1px) 0 0/4px 4px,#8a6440}
+:is(#matx,.smat) .t-paint{background:#9fb39a}
+:is(#matx,.smat) .t-primer{background:#e8e6e1}
+:is(#matx,.smat) .t-nya{background:repeating-linear-gradient(95deg,#8a4b2a 0 6px,#7a3f22 6px 8px,#94573a 8px 17px,#6d361c 17px 19px)}
+:is(#matx,.smat) .t-lac{background:linear-gradient(135deg,#ffffff55,#ffffff10);opacity:.7}
+:is(#matx,.smat) .t-glass{background:linear-gradient(135deg,#ffffff70,#cfe6ec40 40%,#9cc5cf60)}
+:is(#matx,.smat) .t-alu{background:linear-gradient(120deg,#d9dde1,#a9afb6 40%,#eef1f3 55%,#9aa1a9)}
+:is(#matx,.smat) .t-alu2{background:linear-gradient(120deg,#7a5a3c,#6b4c30 50%,#82603f)}
+:is(#matx,.smat) .t-honey{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08zM14 32.33v16.17' fill='none' stroke='%23c9ced4' stroke-width='2.2'/%3E%3C/svg%3E") 0 0/28px 48.5px,#5d636b}
 @media (prefers-reduced-motion:reduce){#matx .mxsw,#matx .mxsw::after{animation:none}
 }
 @media (max-width:760px){#matx{overflow:auto;display:block}
@@ -1077,7 +1077,7 @@ html.mx-on,html.mx-on body{overflow:hidden}
 }
 
 /* Kaca 3G: kaca berwarna, profile handle, penyambung sudut */
-#matx .t-glass3g{background:linear-gradient(135deg,#ffffff66 0 14%,#ffffff00 32% 62%,#ffffff2e 74%,#ffffff00 86%),linear-gradient(160deg,#f4f4f2,#d6d7d4)}
+:is(#matx,.smat) .t-glass3g{background:linear-gradient(135deg,#ffffff66 0 14%,#ffffff00 32% 62%,#ffffff2e 74%,#ffffff00 86%),linear-gradient(160deg,#f4f4f2,#d6d7d4)}
 #matx .ly.mxbar,#matx .ly.mxcorner{background:none!important;border:0;box-shadow:none}
 #matx .ly.mxbar::before{content:"";position:absolute;left:-1%;right:-1%;top:-2%;height:13%;border-radius:4px;background:linear-gradient(180deg,#f1f3f5,#b4bac1 40%,#dfe3e7 58%,#99a0a8);box-shadow:inset 0 -4px 0 #737a83,0 14px 20px -10px #000a}
 #matx .ly.mxbar::after{content:"";position:absolute;left:1%;right:1%;top:3.5%;height:3%;border-radius:3px;background:linear-gradient(#4c5258,#7d848c)}
@@ -1119,11 +1119,11 @@ html.mx-on,html.mx-on body{overflow:hidden}
  box-shadow:0 0 0 3px #0000005c,0 0 0 6px #ffffff33,0 0 0 8px #00000033}
 #matx .ly.mxpanel .pin{left:22%;top:78%}
 /* tekstur tambahan: pelindung melamine, MDF crossband, panel belakang, kaca 4G/5G */
-#matx .t-overlay{background:linear-gradient(135deg,#ffffff70,#d6e8f43a 40%,#ffffff26 70%,#cfe3f040);opacity:.85}
-#matx .t-mdf{background:radial-gradient(circle,#7a5532 .6px,transparent 1px) 0 0/5px 5px,linear-gradient(#c99f70,#bb9062)}
-#matx .t-backsheet{background:linear-gradient(135deg,#eceef0,#cfd3d7 55%,#e2e5e8)}
-#matx .t-glass4g{background:linear-gradient(135deg,#ffffff66 0 14%,#ffffff00 32% 62%,#ffffff2e 74%,#ffffff00 86%),linear-gradient(160deg,#3a3c40,#18191b)}
-#matx .t-glass5g{background:linear-gradient(135deg,#ffffff55 0 14%,#ffffff00 32% 62%,#ffffff26 74%,#ffffff00 86%),linear-gradient(160deg,#a7a9ab,#7b7e82)}
+:is(#matx,.smat) .t-overlay{background:linear-gradient(135deg,#ffffff70,#d6e8f43a 40%,#ffffff26 70%,#cfe3f040);opacity:.85}
+:is(#matx,.smat) .t-mdf{background:radial-gradient(circle,#7a5532 .6px,transparent 1px) 0 0/5px 5px,linear-gradient(#c99f70,#bb9062)}
+:is(#matx,.smat) .t-backsheet{background:linear-gradient(135deg,#eceef0,#cfd3d7 55%,#e2e5e8)}
+:is(#matx,.smat) .t-glass4g{background:linear-gradient(135deg,#ffffff66 0 14%,#ffffff00 32% 62%,#ffffff2e 74%,#ffffff00 86%),linear-gradient(160deg,#3a3c40,#18191b)}
+:is(#matx,.smat) .t-glass5g{background:linear-gradient(135deg,#ffffff55 0 14%,#ffffff00 32% 62%,#ffffff26 74%,#ffffff00 86%),linear-gradient(160deg,#a7a9ab,#7b7e82)}
 /* cat Shaker: alur bingkai pada lapisan cat */
 #matx .ly.mxshk::after{content:"";position:absolute;inset:17% 18%;border-radius:2px;box-shadow:0 0 0 2px #00000033,0 0 0 4px #ffffff40,inset 0 2px 6px #0000002a}
 /* senarai profil pintu */
@@ -1278,7 +1278,7 @@ html.mx-on,html.mx-on body{overflow:hidden}
 @media (min-width:761px){#matx .rail{height:clamp(170px,26vh,300px)}#matx .mxc{width:clamp(150px,min(15.5vw,25vh),290px);margin-left:calc(clamp(150px,min(15.5vw,25vh),290px)/-2)}}
 @media (max-height:820px) and (min-width:761px){#matx .prof button b{display:none}#matx .prof button.on b{display:block;white-space:nowrap}#matx .info h1{font-size:clamp(34px,3vw,52px)}#matx .info .mxplus{gap:6px;margin-top:10px}#matx .info .mxplus li{font-size:14px}#matx .mxc small{display:none}}
 @media (max-height:820px) and (min-width:761px){#matx .info .bars{grid-template-columns:repeat(4,1fr);gap:6px 10px;margin-top:12px}#matx .info .bars p,#matx .info .bars span{font-size:11.5px}#matx .cols button b{display:none}#matx .cols button.on b{display:block;white-space:nowrap}#matx .cols button{width:34px}#matx .cols>div{gap:6px}#matx .info .badges{margin-top:8px}}
-#matx .t-alug{background:linear-gradient(120deg,#55595f,#3f4247 50%,#5d6167)}
+:is(#matx,.smat) .t-alug{background:linear-gradient(120deg,#55595f,#3f4247 50%,#5d6167)}
 /* dek: besar bila sedang pilih/fokus, turun ke bawah bila kad ditekan */
 #matx .rail{transform-origin:50% 100%;transition:transform .65s cubic-bezier(.22,.9,.24,1),opacity .5s}
 #matx .rail.low{transform:translateY(4%) scale(.72);opacity:.85}
@@ -1313,3 +1313,95 @@ html.tv :is(.tabs button,.scats button,#matx .cats button)[aria-pressed=true]:fo
 #matx .prof button.kf,#matx .cols button.kf{transform:scale(1.25);position:relative;z-index:5}
 #matx .prof button.kf img,#matx .prof button.kf i.slab{outline:0;box-shadow:inset 0 1.5px 0 #ffffffd9,inset 0 0 0 1px #ffffff80,0 12px 24px -8px #000c,0 0 0 2px #ffffffb3,0 0 20px -2px #ffffff66}
 #matx .cols button.kf i{transform:none;box-shadow:inset 0 2px 1px #ffffffb3,inset 0 -3px 6px -2px #ffffff59,0 10px 20px -6px #000c,0 0 0 2px #ffffffd9,0 0 18px -2px #ffffff66}
+/* ===== Dek Material: kipas melengkung, kad tegak penuh gambar, kad tengah di bawah kanta kaca ===== */
+#matx .rail.fan{--cw:clamp(128px,10.5vw,184px);height:calc(var(--cw)*1.32*1.2 + var(--cw)*.55);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+#matx .rail.fan .mxc{width:var(--cw);height:calc(var(--cw)*1.32);margin-left:calc(var(--cw)/-2);top:calc(var(--cw)*.3);padding:0;border-radius:calc(var(--cw)*.11);overflow:hidden;background:#141416;outline:0;
+ transform-origin:50% 60%;box-shadow:0 18px 34px -14px #000e,0 0 0 1px #ffffff1c;transition:transform .8s cubic-bezier(.22,.9,.24,1),filter .8s,opacity .5s,box-shadow .5s}
+#matx .rail.fan .mxc .mxsw{position:absolute;inset:0;height:auto;aspect-ratio:auto;border-radius:0;box-shadow:none}
+#matx .rail.fan .mxc .mxsw .a{clip-path:polygon(0 0,70% 0,30% 100%,0 100%)}
+#matx .rail.fan .mxc .mxsw .b{clip-path:polygon(70% 0,100% 0,100% 100%,30% 100%)}
+#matx .rail.fan .mxc .mxsw .cut{background:linear-gradient(112deg,transparent 49.3%,#ffffffd9 49.7%,#ffffffd9 50.3%,transparent 50.7%)}
+#matx .rail.fan .mxc .la,#matx .rail.fan .mxc .lb{display:none}
+#matx .rail.fan .mxnm{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--cw)*.34) calc(var(--cw)*.08) calc(var(--cw)*.09);background:linear-gradient(180deg,#0000,#000000b8 55%,#000000e6);text-align:left;z-index:2}
+#matx .rail.fan .mxnm b{display:block;margin:0;font-size:calc(var(--cw)*.105);line-height:1.15;color:#fff;font-weight:800;letter-spacing:-.01em}
+#matx .rail.fan .mxnm small{display:block;margin-top:2px;font-size:calc(var(--cw)*.072);line-height:1.2;color:#ffffffb3}
+#matx .rail.fan .mxfb{position:absolute;top:calc(var(--cw)*.06);left:calc(var(--cw)*.06);margin:0;z-index:2;font-size:calc(var(--cw)*.065);padding:1px 7px;background:#0d2a19d9;color:#9fe6b9;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#matx .rail.fan .mxprog{left:10%;right:10%;bottom:calc(var(--cw)*.035);height:3px;z-index:4}
+#matx .rail.fan .mxc[aria-pressed=true]{box-shadow:0 34px 60px -20px #000,0 0 0 1px #ffffff40}
+/* kanta kaca cembung pada kad tengah */
+#matx .mxgl{position:absolute;inset:0;border-radius:inherit;z-index:3;pointer-events:none;opacity:0;transition:opacity .45s;
+ background:radial-gradient(70% 38% at 30% 6%,#ffffffb0 0%,#ffffff2e 45%,#fff0 70%),radial-gradient(120% 60% at 50% 115%,#ffffff40 0%,#fff0 60%),linear-gradient(125deg,#fff0 40%,#ffffff1f 47%,#fff0 56%);
+ box-shadow:inset 0 2px 0 #ffffffe6,inset 0 0 0 1.5px #ffffff8c,inset 0 -2px 2px #ffffff59,inset 0 0 22px 4px #0000004d,inset 0 -16px 30px -16px #ffffff4d}
+#matx .rail.fan:not(.low) .mxc[aria-pressed=true] .mxgl,#matx .rail.fan .mxc:hover .mxgl{opacity:1}
+#matx .rail.fan:not(.low) .mxc[aria-pressed=true] .mxsw{transform:scale(1.08);transition:transform .8s cubic-bezier(.22,.9,.24,1)}
+#matx .rail.fan .mxsw{transition:transform .8s cubic-bezier(.22,.9,.24,1)}
+#matx .rail.fan.low{transform:translateY(6%) scale(.8)}
+@media (max-height:820px) and (min-width:761px){#matx .rail.fan{--cw:112px}}
+@media (max-height:600px) and (min-width:761px){#matx .rail.fan{--cw:92px}}
+@media (max-width:760px){#matx .rail.fan{--cw:100px}}
+@media (prefers-reduced-motion:reduce){#matx .rail.fan .mxc,#matx .rail.fan .mxsw{transition:opacity .3s}}
+#matx .rail.fan{--cw:clamp(116px,8.2vw,150px);height:calc(var(--cw)*2.3)}
+@media (max-height:820px) and (min-width:761px){#matx .rail.fan{--cw:108px}}
+@media (max-height:600px) and (min-width:761px){#matx .rail.fan{--cw:90px}}
+@media (max-width:760px){#matx .rail.fan{--cw:96px}}
+/* ===== Carousel utama: fokus kad = kanta kaca cembung (ganti bingkai merah) ===== */
+.cc::before{content:"";position:absolute;inset:0;border-radius:inherit;border:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .45s ease;
+ background:radial-gradient(60% 34% at 28% 4%,#ffffffa6 0%,#ffffff26 45%,#fff0 72%),radial-gradient(110% 50% at 50% 112%,#ffffff38 0%,#fff0 60%),linear-gradient(118deg,#fff0 38%,#ffffff1c 45%,#fff0 54%);
+ box-shadow:inset 0 3px 0 #ffffffeb,inset 0 0 0 2.5px #ffffffb3,inset 0 -3px 3px #ffffff66,inset 0 0 40px 8px #00000059,inset 0 -30px 50px -30px #ffffff59}
+.cc .ci{transition:transform .7s cubic-bezier(.22,.9,.24,1)}
+.show:focus-visible .cc.on .ci,html.tv .show:focus .cc.on .ci{transform:scale(1.07)}
+.show:focus-visible .cc.on,html.tv .show:focus .cc.on{box-shadow:0 40px 90px #000,0 0 0 1px #ffffff59,0 0 46px -6px #ffffff59}
+@media (prefers-reduced-motion:reduce){.cc .ci{transition:none}.show:focus-visible .cc.on .ci,html.tv .show:focus .cc.on .ci{transform:none}}
+/* ===== Panel material di carousel utama ===== */
+.smat{position:absolute;left:clamp(14px,2.2vw,40px);bottom:calc(clamp(84px,10vh,120px) + env(safe-area-inset-bottom,0px));z-index:4;width:min(288px,30vw);display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;text-align:left;
+ border:0;border-radius:20px;padding:12px 14px 12px 12px;color:#fff;cursor:pointer;background:#ffffff0f;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 1px #ffffff1c,0 18px 40px -18px #000c;font:inherit}
+.smat[hidden]{display:none}
+.smsw{position:relative;width:clamp(44px,3.6vw,60px);aspect-ratio:3/4;border-radius:10px;overflow:hidden;box-shadow:0 6px 14px -6px #000,0 0 0 1px #ffffff26;grid-row:span 2}
+.smsw i{position:absolute;inset:0}
+.smsw .a{clip-path:polygon(0 0,70% 0,30% 100%,0 100%)}.smsw .b{clip-path:polygon(70% 0,100% 0,100% 100%,30% 100%)}
+.smtx{min-width:0;display:grid}
+.smtx small{font-size:clamp(10.5px,.75vw,12.5px);color:#ffffff8c;font-weight:600}
+.smtx b{font-size:clamp(15px,1.25vw,22px);line-height:1.12;font-weight:800;letter-spacing:-.01em}
+.smtx em{font-style:normal;font-size:clamp(11.5px,.85vw,14px);color:#ffffffb3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smbad{justify-self:start;font-size:clamp(10.5px,.75vw,12.5px);font-weight:700;border-radius:999px;padding:2px 9px}
+.smbad.no{background:#e11d2a26;color:#ffb3b8}.smbad.ok{background:#22c55e26;color:#9fe6b9}
+.smbars{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.smb{display:grid;gap:4px}.smb em{font-style:normal;font-size:clamp(10.5px,.72vw,12px);color:#ffffff8c}
+.smb i{display:flex;gap:3px}.smb u{flex:1;height:4px;border-radius:2px;background:#ffffff1f}.smb u.f{background:#fff}
+.smgo{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:clamp(11.5px,.82vw,13.5px);font-weight:700;color:#fff;opacity:.85}
+.smgo kbd{font:inherit;font-size:.85em;background:#ffffff26;border-radius:5px;padding:0 5px}
+.smgo svg{width:14px;height:14px}
+.smat:hover{background:#ffffff17}
+@media (max-height:600px){.smat{width:min(280px,30vw);padding:9px 11px 9px 9px;gap:4px 10px;border-radius:16px}.smbars{display:none}}
+@media (max-width:760px){.smat{display:none}}
+/* ===== Settings lebih senang guna ===== */
+.sheet.set{background:#000c;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.setst{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut);border-radius:999px;padding:5px 6px 5px 12px;background:var(--card);flex-wrap:wrap}
+.setst i{width:8px;height:8px;border-radius:50%;background:#6f737a;flex:none}
+.setst.ok i{background:#22c55e}.setst.warn i{background:#f5a524}.setst.off i{background:var(--red)}
+.setst.ok{padding-right:12px}
+.setst button{border:0;border-radius:999px;background:var(--ink);color:#000;font-weight:700;font-size:12.5px;padding:5px 12px;cursor:pointer}
+.settabs{align-items:center}
+.settabs .stg{flex:none;font-size:11.5px;font-weight:700;color:#7d8189;padding:0 2px 0 4px}
+.settabs .stg.sep{margin-left:10px;padding-left:12px;border-left:1px solid #ffffff1f}
+#setsave.dirty{background:var(--red);color:#fff;box-shadow:0 0 0 4px #e11d2a33}
+@media (max-width:760px){.settabs .stg{display:none}.setst{font-size:12px}}
+.setst{margin-right:auto}
+.settabs .stg.sep{width:1px;height:22px;margin:0 6px;padding:0;background:#ffffff26;border:0}
+.ed.warnbox{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.ed.warnbox .btn{margin-left:auto;display:inline-flex;align-items:center}
+
+/* ===== Kaca cembung untuk panel QR dan panel material di carousel utama ===== */
+.smat{isolation:isolate;overflow:hidden}
+.sqr,.smat:not(.lz){isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#ffffff1f,#ffffff08 55%,#ffffff12)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6) brightness(1.08);backdrop-filter:blur(18px) saturate(1.6) brightness(1.08);
+ box-shadow:inset 0 2px 0 #ffffffd9,inset 0 0 0 1.5px #ffffff73,inset 0 -2px 3px #ffffff40,inset 0 0 26px 4px #0000004d,0 22px 48px -18px #000e,0 0 0 1px #0000004d!important}
+.sqr::before,.smat::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:radial-gradient(70% 42% at 24% 0%,#ffffff59 0%,#ffffff14 48%,#fff0 72%),radial-gradient(120% 60% at 50% 118%,#ffffff2e 0%,#fff0 62%),linear-gradient(116deg,#fff0 40%,#ffffff17 47%,#fff0 55%)}
+.sqrc{transition:opacity .2s}
+.sqrc svg{box-shadow:0 8px 18px -8px #000c,0 0 0 1px #ffffff40}
+
+/* Kad tengah karusel kekal kaca cembung sepanjang navigasi kekunci/remote (kiri, kanan, atas, bawah) */
+.show.navk .cc.on::before,html.tv .show:focus-within .cc.on::before{opacity:1}
+.show.navk .cc.on .ci,html.tv .show:focus-within .cc.on .ci{transform:scale(1.07)}
+.show.navk .cc.on,html.tv .show:focus-within .cc.on{box-shadow:0 40px 90px #000,0 0 0 1px #ffffff59,0 0 46px -6px #ffffff59}
+@media (prefers-reduced-motion:reduce){.show.navk .cc.on .ci,html.tv .show:focus-within .cc.on .ci{transform:none}}

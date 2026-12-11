@@ -13,8 +13,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<!-- Fon dimuat tanpa menyekat paparan pertama (app terus keluar, fon tukar bila sampai) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 </head>
 <body class="mode-show">
 <section class="show" id="show" aria-label="Koleksi MYR" tabindex="-1">
@@ -27,6 +29,7 @@
  <div class="stt"><h1 id="sh1">Koleksi kabinet dapur</h1><p id="sh2">Rekaan MYR Furniture, Kota Bharu</p></div>
  <div class="scene" id="scene"><div class="ring" id="ring"></div></div>
  <div class="snow"><b id="snm"></b><span id="sns"></span><i class="sbar" aria-hidden="true"><i id="sbar"></i></i></div>
+ <button class="smat" id="smat" type="button" hidden></button>
  <div class="sstyles sui" id="sstyles"></div>
  <p class="shint" id="shint">Sentuh skrin untuk mula</p>
  <div class="sqr" id="sqr" aria-label="Kod QR design di tengah"><div class="sqrc" id="sqrc"></div><div class="sqrt"><b>Tengok di telefon anda</b><ol><li>Buka kamera telefon</li><li>Halakan ke kod QR ini</li><li>Tekan pautan yang keluar</li></ol><small>Gambar, video dan material design ni terus terbuka di telefon.</small></div></div>
@@ -60,7 +63,7 @@
 
 <div class="sheet set" id="setdlg" role="dialog" aria-modal="true" aria-labelledby="sett" hidden>
  <div class="setwrap">
-  <div class="sethd"><h2 id="sett">Settings</h2><span class="mut" id="setst"></span><button class="btn ghost" data-close>Tutup</button><button class="btn dark" id="setsave">Simpan</button></div>
+  <div class="sethd"><h2 id="sett">Settings</h2><span class="setst" id="setst" role="status"></span><button class="btn ghost" data-close>Tutup</button><button class="btn dark" id="setsave">Simpan</button></div>
   <nav class="settabs" id="settabs"></nav>
   <div class="setbody" id="setbody"></div>
  </div>

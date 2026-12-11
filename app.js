@@ -19,7 +19,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='11 Dis · Kanta semua + TV ringkas';
+const APPV='11 Dis · Buka laju + kaca QR';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -65,7 +65,7 @@ const phHandle=h=>(G[`handle/${h.id}`]||[])[0]||(h.img?{id:h.img}:null);
 const VIEWQ=new URLSearchParams(location.search);const VIEW=VIEWQ.get('lihat');
 const viewUrl=(c,y,e)=>{const u=new URL(location.href);u.hash='';u.search='';u.searchParams.set('lihat',`${c}/${y.id}/${e.key}`);if(LOCAL.sales&&LOCAL.sales.n)u.searchParams.set('s',LOCAL.sales.n);if(LOCAL.sales&&LOCAL.sales.p)u.searchParams.set('p',LOCAL.sales.p);if(!D.CONFIG.api&&LOCAL.api)u.searchParams.set('a',LOCAL.api);return u.toString()};
 function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;return `<svg viewBox="-3 -3 ${n+6} ${n+6}" shape-rendering="crispEdges" role="img" aria-label="Kod QR"><rect x="-3" y="-3" width="${n+6}" height="${n+6}" rx="2" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}catch(er){return ''}}
-const slidesHtml=(list,w,cover)=>{const ims=list.filter(m=>!m.v).slice(0,6);if(!ims.length)return '';const s=cover?0:Math.floor(Math.random()*ims.length);return `<div class="slides">${ims.map((m,i)=>`<img class="${i===s?'on':''}" src="${esc(img(m.id,w))}" alt="" draggable="false" ${i===s?'':'loading="lazy"'}>`).join('')}</div>`};
+const slidesHtml=(list,w,cover)=>{const ims=list.filter(m=>!m.v).slice(0,6);if(!ims.length)return '';const s=cover?0:Math.floor(Math.random()*ims.length);return `<div class="slides">${ims.map((m,i)=>`<img class="${i===s?'on':''}" src="${esc(img(m.id,w))}" alt="" draggable="false" decoding="async" ${i===s?'':'loading="lazy"'}>`).join('')}</div>`};
 function stepSlides(root){const ims=root&&root.querySelectorAll('.slides img');if(!ims||ims.length<2)return;let i=[...ims].findIndex(x=>x.classList.contains('on'));ims[i<0?0:i].classList.remove('on');ims[(i+1)%ims.length].classList.add('on')}
 const tagsHtml=(t,cls)=>t&&t.length?`<span class="${cls||'tags'}">${t.map(x=>`<i>${esc(x)}</i>`).join('')}</span>`:'';
 
@@ -482,9 +482,11 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'||ev.key==='Browser
 const RUPA=[['flat','Rata (laminate)'],['gloss','Rata berkilat'],['shkpaint','Shaker bercat'],['shk','Shaker kayu'],['glass','Kaca frame aluminium'],['alu','Aluminium rata'],['alushk','Aluminium Shaker']];
 const PAL=[['lam','Laminate'],['paint','Cat'],['wood','Kayu'],['alu','Aluminium'],['glass','Kaca']];
 const HK=[['hl','Handleless / J-profile'],['bar','Batang (bar)'],['knob','Tombol (knob)'],['edge','Edge pull']];
-const TABS=[['mat','Material'],['des','Design'],['tv','Paparan TV'],['han','Handle'],['war','Warna'],['add','Item tambahan'],['co','Syarikat'],['con','Sambungan']];
+/* susun ikut kekerapan guna: katalog (selalu) → kedai → peranti (sekali sahaja) */
+const TABS=[['des','Design'],['mat','Material'],['war','Warna'],['han','Handle'],['add','Item tambahan'],['co','Syarikat'],['tv','Paparan TV'],['con','Sambungan']];
+const TGRP={co:1,con:1};
 const tabsFor=()=>DEV==='tv'?TABS.filter(t=>t[0]==='tv'||t[0]==='con'):TABS;
-let draft=null,stab=DEV==='tv'?'tv':'mat',dcat='dapur',dsty=0,openMat='';
+let draft=null,stab=DEV==='tv'?'tv':'des',dcat='dapur',dsty=0,openMat='';
 let DIRTY=false;
 
 function matEd(id){const m=draft.mats[id],p=`mats.${id}`;
@@ -534,8 +536,8 @@ function cfgHtml(c,y,d,path){
 function setRender(){
  if(!tabsFor().some(t=>t[0]===stab))stab=tabsFor()[0][0];
  const keepSc=(()=>{const m=$('setbody').querySelector('.mes');const a=document.activeElement;return{top:m?m.scrollTop:0,sp:a&&a.dataset&&a.dataset.sp&&$('setbody').contains(a)?a.dataset.sp:''}})();
- $('settabs').innerHTML=tabsFor().map(([k,n])=>`<button aria-pressed="${k===stab}" data-stab="${k}">${n}</button>`).join('');
- $('setst').textContent=API()?(LOCAL.pin?'Disambung · simpan untuk semua staff':'Disambung · masukkan PIN untuk simpan'):'Belum disambung · simpan dalam telefon ni sahaja';
+ $('settabs').innerHTML=tabsFor().map(([k,n],i)=>`${DEV!=='tv'&&TGRP[k]?'<span class="stg sep" aria-hidden="true"></span>':''}<button aria-pressed="${k===stab}" data-stab="${k}">${n}</button>`).join('');
+ {const st=$('setst'),ok=API()&&LOCAL.pin,c=ok?'ok':API()?'warn':'off';st.className='setst '+c;st.innerHTML=ok?'<i></i>Disambung · Simpan dikongsi dengan semua staff':API()?'<i></i>PIN belum diisi · Simpan hanya dalam peranti ni <button type="button" data-gopin>Isi PIN</button>':'<i></i>Belum disambung · Simpan hanya dalam peranti ni <button type="button" data-gopin>Sambung</button>'}
  let h='';
  if(stab==='mat'){
   const ids=Object.keys(draft.mats);
@@ -596,7 +598,7 @@ function setRender(){
    <p class="mut" style="margin:0;font-size:13px">Lagu terus main bila app (APK) dibuka di TV, dan ulang tanpa henti. ${DEV==='tv'?'':'Link YouTube tak boleh main senyap, jadi guna fail MP3 (maksimum 35MB). Tekan Simpan selepas upload.'}</p></div>`;
  }
  if(stab==='co')h+=`<div class="g2">${inp('company.nama','Nama syarikat')}${inp('company.tel','No telefon syarikat')}${inp('company.alamat','Alamat showroom')}${inp('company.kilang','Alamat kilang')}</div><p class="mut">Keluar dalam brochure.</p>`;
- if(stab==='con')h+=`<p class="mut">Bahagian ni disimpan dalam ${DEV==='tv'?'TV':'telefon'} ni sahaja.${DEV==='tv'?' Tambah material, gambar dan detail dibuat dari telefon, tablet atau web.':''}</p>${DEV==='tv'?'':`<div class="g2">${inp('local.sales.n','Nama sales (dalam brochure)')}${inp('local.sales.p','No telefon sales','01x-xxx xxxx')}</div>`}
+ if(stab==='con')h+=`<p class="mut">Bahagian ni disimpan dalam ${DEV==='tv'?'TV':'peranti'} ni sahaja.${DEV==='tv'?' Tambah material, gambar dan detail dibuat dari telefon, tablet atau web.':''}</p>${DEV==='tv'?'':`<div class="g2">${inp('local.sales.n','Nama sales (dalam brochure)')}${inp('local.sales.p','No telefon sales','01x-xxx xxxx')}</div>`}
   <div class="g2">${inp('local.api','URL sambungan Google (Web App)','https://script.google.com/macros/s/.../exec')}${inp('local.pin','PIN pasukan','','password')}</div>
   <p class="devnow">Peranti ni dikesan sebagai <b>${DEV==='tv'?'TV':DEV==='phone'?'Telefon':'Web / tablet'}</b> · Versi app <b>${APPV}</b></p>
   <label class="fld">Jenis peranti ni<select data-sp="local.tvMode">${opt([['auto','Kesan sendiri'],['on','TV showroom (main sahaja, sorok butang ubah)'],['off','Telefon / PC (boleh ubah)']],draft.local.tvMode||'auto')}</select></label>
@@ -672,6 +674,9 @@ $('setbody').addEventListener('click',async ev=>{const b=ev.target.closest('butt
 $('setbody').addEventListener('dragover',ev=>{const z=ev.target.closest('[data-drop]');if(!z)return;ev.preventDefault();z.classList.add('over')});
 $('setbody').addEventListener('dragleave',ev=>{const z=ev.target.closest('[data-drop]');if(z&&!z.contains(ev.relatedTarget))z.classList.remove('over')});
 $('setbody').addEventListener('drop',ev=>{const z=ev.target.closest('[data-drop]');if(!z)return;ev.preventDefault();z.classList.remove('over');if(!canUpload())return;uploadFiles([...(ev.dataTransfer.files||[])],{path:z.dataset.drop,label:z.dataset.lbl})});
+$('setst').addEventListener('click',ev=>{if(!ev.target.closest('[data-gopin]'))return;stab='con';setRender();setTimeout(()=>{const f=$('setbody').querySelector(API()?'[data-sp="local.pin"]':'[data-sp="local.api"]');if(f){f.focus();f.scrollIntoView({block:'center'})}},50)});
+/* Tab dalam Settings tak lari keluar dialog */
+$('setdlg').addEventListener('keydown',ev=>{if(ev.key!=='Tab')return;const f=[...$('setdlg').querySelectorAll('button,input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(e=>e.offsetParent&&!e.disabled);if(!f.length)return;const a=f[0],z=f[f.length-1];if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}});
 $('settabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-stab]');if(b){stab=b.dataset.stab;setRender()}});
 $('setsave').addEventListener('click',saveSet);
 
@@ -711,6 +716,10 @@ $('qrdlg').addEventListener('click',ev=>{if(ev.target.id==='qrdlg')closeSheets()
 /* ---------- Mod paparan showroom: karusel 3D + flip ---------- */
 const SH={cat:'dapur',cards:[],n:0,step:0,R:0,w:0,h:0,ang:0,vel:0,auto:true,anim:null,idle:true,center:-1,drag:null,mode:'show',pushed:false,idleT:0,cfgT:0,lock:null};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* QR carousel: dikira selepas karusel berhenti seketika, dan disimpan, supaya buka app dan pusing kad lebih ringan */
+const QRC=new Map();let qrT=0;
+function qrLater(u){clearTimeout(qrT);const el=$('sqrc');if(QRC.has(u)){el.innerHTML=QRC.get(u);return}
+ el.style.opacity=.35;qrT=setTimeout(()=>{const run=()=>{const v=qrSvg(u);if(QRC.size>60)QRC.clear();QRC.set(u,v);el.innerHTML=v;el.style.opacity=''};window.requestIdleCallback?requestIdleCallback(run,{timeout:400}):run()},180)}
 function sizeRing(){
  const W=innerWidth,H=innerHeight;
  const sc0=$('show'),tt=document.querySelector('.stt'),sn=document.querySelector('.snow');
@@ -732,6 +741,16 @@ function sizeRing(){
  SH.cards.forEach((c,i)=>{c.base=`rotateY(${i*SH.step}deg) translateZ(${SH.R}px)`;c.el.style.transform=c.base});
 }
 function cardFace(c,u){const ph=phEx(SH.cat,c.y,c.e);if(ph.length&&ph[0].v)return `<video muted loop playsinline preload="none" poster="${esc(img(ph[0].id,1000))}" data-src="${esc(vurl(ph[0].id))}"></video>`;return ph.length?slidesHtml(ph,1000,!!(SET.cover||{})[pathEx(SH.cat,c.y,c.e)]):art(c.e,matsFor(SH.cat,c.y,c.e)[0],c.e.prof||c.y.prof,u).replace('xMidYMid meet','xMidYMid slice')}
+/* panel detail material di carousel utama: material pintu design yang di tengah */
+function smatSet(c){const b=$('smat');if(!b)return;let k='';try{k=matsFor(SH.cat,c.y,c.e)[0]}catch(er){}
+ const I=window.MYRMaterial&&MYRMaterial.info&&k?MYRMaterial.info(k):null;if(!I){b.hidden=true;return}
+ const bar=(n,v)=>`<span class="smb"><em>${n}</em><i>${[1,2,3,4,5].map(x=>`<u class="${x<=v?'f':''}"></u>`).join('')}</i></span>`;
+ b.dataset.k=k;b.setAttribute('aria-label','Material pintu '+I.n+'. Tekan untuk lihat lapisan dalaman');
+ b.innerHTML=`<span class="smsw" aria-hidden="true"><i class="a ${I.sa}"></i><i class="b ${I.sb}"></i></span><span class="smtx"><small>Material pintu design ni</small><b>${esc(I.n)}</b><em>+ ${esc(I.core)}</em></span>
+ <span class="smbad ${I.fb?'ok':'no'}">${I.fb?'Kalis air dan banjir':'Bukan untuk kawasan banjir'}</span>
+ <span class="smbars">${bar(I.RL[0],I.r[0])}${bar(I.RL[1],I.r[1])}</span>
+ <span class="smgo">${DEV==='tv'?'<kbd>OK</kbd> Lihat lapisan dalaman':'Lihat lapisan dalaman'} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+ b.hidden=false}
 function buildRing(keep){
  const C=S[SH.cat];SH.cards=[];
  const hide=SET.hideTv||{};
@@ -751,7 +770,7 @@ function paint(){
  $('ring').style.transform=`translateZ(${-SH.R}px) rotateY(${-SH.ang}deg)`;
  let best=0,bd=999;
  SH.cards.forEach((c,i)=>{const r=Math.abs(norm(i*SH.step-SH.ang));if(r<bd){bd=r;best=i}const f=Math.max(0,1-r/SH.step);c.el.style.transform=`${c.base} translateZ(${(f*SH.w*.06).toFixed(1)}px) scale(${(TV.side/100+(1-TV.side/100)*f).toFixed(4)})`;const o=r>100?0:Math.max(0,Math.min(1,1.2-r/70));c.el.style.opacity=o.toFixed(3);c.el.style.visibility=o<.02?'hidden':'visible'});
- if(best!==SH.center){setTimeout(vidSync,0);if(SH.cards[SH.center])SH.cards[SH.center].el.classList.remove('on');SH.center=best;const c=SH.cards[best];if(c){c.el.classList.add('on');$('snm').textContent=c.e.n;$('sns').textContent=[c.y.n,c.e.t,...c.e.tags].filter(Boolean).join(' · ');$('sqrc').innerHTML=qrSvg(viewUrl(SH.cat,c.y,c.e));
+ if(best!==SH.center){setTimeout(vidSync,0);if(SH.cards[SH.center])SH.cards[SH.center].el.classList.remove('on');SH.center=best;const c=SH.cards[best];if(c){c.el.classList.add('on');$('snm').textContent=c.e.n;$('sns').textContent=[c.y.n,c.e.t,...c.e.tags].filter(Boolean).join(' · ');smatSet(c);qrLater(viewUrl(SH.cat,c.y,c.e));
   for(const b of $('sstyles').children)b.setAttribute('aria-pressed',+b.dataset.ss===c.si)}}
 }
 function vidSync(){SH.cards.forEach((c,i)=>{const v=c.el&&c.el.querySelector('video');if(!v)return;const d=Math.min(Math.abs(i-SH.center),SH.n-Math.abs(i-SH.center));if(SH.mode==='show'&&d<=1){if(!v.getAttribute('src'))v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{try{v.pause()}catch(er){}}})}
@@ -840,17 +859,20 @@ addEventListener('keydown',ev=>{
  if(SH.mode!=='show')return;
  const k=ev.key;
  const row=ev.target.closest&&ev.target.closest('.sstyles,.scats');
+ if(ev.target.id==='smat'){SH.idleT=Date.now();if(k==='ArrowUp'){ev.preventDefault();$('show').focus();return}if(k==='ArrowDown'){ev.preventDefault();const r=$('sstyles'),b=r&&(r.querySelector('[aria-pressed=true]')||r.querySelector('button'));if(b)b.focus();return}if(k==='ArrowLeft'||k==='ArrowRight'){ev.preventDefault();return}return}
  if(row){SH.idleT=Date.now();
   if(k==='Enter'||k===' ')return;
   const bs=[...row.querySelectorAll('button')].filter(b=>b.offsetParent),i=bs.indexOf(ev.target);
   if(k==='ArrowLeft'||k==='ArrowRight'){ev.preventDefault();const n=bs[Math.max(0,Math.min(bs.length-1,i+(k==='ArrowRight'?1:-1)))];if(n)n.focus();return}
+  if(k==='ArrowUp'&&row.classList.contains('sstyles')&&!$('smat').hidden){ev.preventDefault();$('smat').focus();return}
   if((k==='ArrowDown'&&row.classList.contains('scats'))||(k==='ArrowUp'&&row.classList.contains('sstyles'))){ev.preventDefault();$('show').focus();return}
   if(k==='ArrowUp'||k==='ArrowDown'){ev.preventDefault();return}
  }
  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(k)){ev.preventDefault();SH.kb=true;SH.idleT=Date.now();if(wake()&&k!=='ArrowLeft'&&k!=='ArrowRight')return;
   if(k==='ArrowLeft')spinTo(SH.center-1<0?SH.n-1:SH.center-1,false);
   if(k==='ArrowRight')spinTo((SH.center+1)%SH.n,false);
-  if(k==='ArrowUp'||k==='ArrowDown'){const r=$(k==='ArrowUp'?'scats':'sstyles'),b=r&&(r.querySelector('[aria-pressed=true]')||r.querySelector('button'));if(b){SH.auto=false;b.focus()}}
+  if(k==='ArrowDown'&&!$('smat').hidden){SH.auto=false;$('smat').focus()}
+  else if(k==='ArrowUp'||k==='ArrowDown'){const r=$(k==='ArrowUp'?'scats':'sstyles'),b=r&&(r.querySelector('[aria-pressed=true]')||r.querySelector('button'));if(b){SH.auto=false;b.focus()}}
   if((k==='Enter'||k===' ')&&!SH.anim)openCard(SH.center);
  }
 });
@@ -875,7 +897,8 @@ showInst();
 let VER=null;
 const getVer=()=>fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>t&&t.trim()).catch(()=>null);
 getVer().then(v=>{VER=v});
-setInterval(async()=>{if(!VER||SH.mode!=='show'||!SH.idle)return;const v=await getVer();if(v&&v!==VER)location.reload()},3*60*1000);
+setInterval(async()=>{if(NEWVER&&safeReload())return location.reload();if(!VER||SH.mode!=='show'||!SH.idle)return;const v=await getVer();
+ if(v&&v!==VER){if(SWREG&&navigator.serviceWorker.controller){VER=v;SWREG.update().catch(()=>{})}else location.reload()}},3*60*1000);
 
 document.addEventListener('error',ev=>{const t=ev.target;if(t&&t.tagName==='IMG')t.style.visibility='hidden'},true);
 if(window.MYRAndroid){const f=$('sfs');if(f)f.hidden=true}
@@ -883,13 +906,22 @@ if(VIEW){SH.mode='view';document.body.className='mode-view';$('view').hidden=fal
 else if(DEV==='phone'){load();SH.mode='cfg';document.body.className='mode-cfg';SH.cat=st.cat;render();requestAnimationFrame(tick)}
 else{load();render();musicSync();
 SH.cat=st.cat;buildRing(false);styleChips();$('show').classList.add('idle');$('show').focus();keepAwake();requestAnimationFrame(tick);
+addEventListener('load',()=>{try{const c=SH.cards&&SH.cards[SH.center];if(c)smatSet(c)}catch(er){}});
+$('smat').addEventListener('click',e=>{e.stopPropagation();const k=$('smat').dataset.k;if(k&&window.MYRMaterial)MYRMaterial.open(k)});
 $('shint').textContent=DEV==='tv'?'Tekan OK pada remote atau sentuh skrin untuk mula':'Klik atau sentuh untuk mula';}
 if(JUSTLINKED)setTimeout(()=>toast('Peranti ni dah disambung. Isi PIN dalam Settings → Sambungan untuk upload.',5000),800);
 tvClass();syncBadge();pull();
 {let ht=0;const start=ev=>{if(!ev.target.closest('.logo,.shd .brand,.shd>a,.shd>b,.shd>div:first-child'))return;clearTimeout(ht);ht=setTimeout(()=>{stab='tv';openSet();toast('Settings dibuka. Tekan Tutup bila siap.',3500)},3000)};
  const stop=()=>clearTimeout(ht);addEventListener('pointerdown',start,true);addEventListener('pointerup',stop,true);addEventListener('pointercancel',stop,true);
  let mk=0,mt=0;addEventListener('keydown',ev=>{if(ev.key==='ContextMenu'||ev.key==='m'){const n=Date.now();mk=n-mt<1500?mk+1:1;mt=n;if(mk>=3){mk=0;stab='tv';openSet()}}})}
-if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(er){}
+/* Laju buka: service worker hidang app dari simpanan. Bila versi baru diterbitkan, ia dimuat turun
+   di belakang tabir; app muat semula sendiri hanya bila selamat (baru buka, atau skrin utama sedang rehat). */
+const T0=Date.now();let SWREG=null,NEWVER=false;
+const safeReload=()=>Date.now()-T0<8000||(SH.mode==='show'&&SH.idle&&$('setdlg').hidden);
+if('serviceWorker' in navigator)try{const had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('sw.js').then(r=>{SWREG=r}).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;NEWVER=true;if(safeReload())location.reload()});
+}catch(er){}
 
 /* pill gaya elak kotak QR: simpan kedudukan kiri QR dalam --sqrl */
 {const sq=()=>{const q=document.getElementById('sqr');if(!q)return;const r=q.getBoundingClientRect();document.documentElement.style.setProperty('--sqrl',(r.width&&getComputedStyle(q).display!=='none'?r.left:innerWidth)+'px')};addEventListener('resize',sq);addEventListener('load',sq);setTimeout(sq,600);setInterval(sq,3000)}
@@ -917,4 +949,7 @@ if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').ca
  document.addEventListener('focusout',e=>{if(e.target===cur||(cur&&cur.contains(e.target))){off(cur);cur=null}},true);
  document.addEventListener('pointerdown',()=>{if(cur&&!tv()){off(cur);cur=null}},true);
 }
+/* tanda navigasi kekunci: kad tengah jadi kaca cembung; hilang bila guna tetikus/sentuh */
+addEventListener('keydown',e=>{if(/^Arrow/.test(e.key)&&SH.mode==='show')$('show').classList.add('navk')},true);
+addEventListener('pointerdown',()=>$('show').classList.remove('navk'),true);
 })();

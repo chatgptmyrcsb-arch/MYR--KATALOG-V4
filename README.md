@@ -183,3 +183,19 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Fokus semua butang (menu atas, configurator, detail TV, Settings, Material) guna gaya "kanta kaca cecair": butang membesar macam di bawah kanta cembung. Saiz ikut butang: kecil lebih besar, kad besar sikit sahaja. Kodnya di hujung app.js (kelas .lz).
 - Settings di TV ringkas: Paparan TV (masa carousel, saiz kad, lagu on/off, kuat bunyi) dan Sambungan (URL, PIN, jenis peranti). Tambah material, gambar, detail, upload lagu dan nama sales hanya dari telefon, tablet atau web.
 - Kalau tiada sentuhan/butang: 4 saat model pecah semula (explode), kemudian 6 saat (bar merah pada kad) baru gerak ke material seterusnya, dan berulang setiap 6 saat. Masa diubah di `AUTO_WAIT` dan `AUTO_EACH`.
+- Dek material kini kipas melengkung: kad potret bergambar penuh, kad tengah ada kanta kaca.
+
+### Carousel utama
+- Kad tengah jadi kaca cembung (rim terang, pantulan, gambar sedikit membesar) bila dipilih dengan anak panah atau remote, termasuk bila fokus turun ke panel material atau pil gaya. Hilang bila guna tetikus/sentuh.
+- Panel material (kiri bawah): material pintu design di tengah. ▼ dari kad untuk fokus, OK buka lapisan dalaman di tab Material.
+- Panel QR (kanan bawah) dan panel material guna gaya kaca cembung. QR dikira sejurus selepas kad berhenti, dan disimpan, supaya pusingan lebih ringan.
+
+### Settings
+- Tab disusun: Design, Material, Warna, Handle, Item tambahan | Syarikat, Paparan TV | Sambungan.
+- Pil status di atas menunjukkan keadaan sambungan; butang "Isi PIN"/"Sambung" terus ke ruangan yang perlu diisi. Tab tidak keluar dari tetingkap Settings.
+
+### Laju buka (semua platform)
+- `sw.js` hidang app terus dari simpanan peranti (tidak tunggu internet). Buka kali kedua dan seterusnya: lebih kurang 0.1 saat.
+- Bila katalog diterbitkan, GitHub tukar nama simpanan dalam `sw.js`. Versi baru dimuat turun di belakang tabir dan app muat semula sendiri bila selamat: dalam 8 saat pertama selepas buka, atau bila skrin utama sedang rehat.
+- Fon Inter dimuat tanpa menyekat paparan pertama. Gambar Google Drive dan fon disimpan berasingan dan tidak dibuang bila versi bertukar.
+- Tanpa internet app tetap boleh dibuka (termasuk pautan QR yang pernah dibuka).
