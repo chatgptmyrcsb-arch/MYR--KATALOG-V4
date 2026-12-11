@@ -212,3 +212,4 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - 3D HPL ikut anatomi HPL Blockboard: HPL atas, gam, teras 7 jalur kayu solid (cincin kayu di hujung, garis gam di antara), HPL pengimbang, tepi ABS. Lapisan MDF/crossband dibuang.
 - 3D warna lebih tepat: tanpa tone mapping ACES (warna tak pudar/berubah), lapisan pelindung melamine hampir jernih, tepi ABS ikut warna pilihan, kaca ikut warna sebenar.
 - 3D profil lebih jelas: cahaya utama serong dari kiri atas + bayang lembut, jadi alur Shaker, Bead, Reeded, X-panel dan Raised nampak timbul.
+- TV (skrin rendah ≤600px): halaman Material kini papar detail penuh di sebelah 3D — kelebihan ✓ (3 teratas), bar penilaian (Tahan air, Tahan lasak, Pilihan corak, Harga jimat), penerangan setiap lapisan (1 baris), profil dan contoh warna; semua muat di atas Rak sampel.

@@ -1488,3 +1488,26 @@ html.tv :is(.tabs button,.scats button,#matx .cats button)[aria-pressed=true]:fo
 #matx .mxcap span{color:#ffffffa6;font-size:clamp(12px,.9vw,15px)}
 #matx .mxcap em{font-style:normal;font-size:clamp(10.5px,.75vw,13px);font-weight:700;color:#9fe6b9;background:#0d2a19d9;border-radius:999px;padding:1px 8px;align-self:center}
 @media (max-height:600px) and (min-width:761px){#matx .mxcap{margin:0 0 2px}}
+/* ===== TV (skrin rendah): detail penuh material kembali — kelebihan ✓, bar penilaian, penerangan lapisan — di samping 3D ===== */
+@media (max-height:600px) and (min-width:761px){
+ #matx .rail.fan.strip{--cw:50px!important}
+ #matx .mxcap{margin:0 0 2px}#matx .mxcap b{font-size:14px}#matx .mxcap span{font-size:11px}
+ #matx footer .hint{font-size:10.5px;margin:0;gap:4px}#matx footer .hint kbd{font-size:10px;padding:1px 5px}
+ #matx main{align-items:start!important;padding-top:4px}
+ #matx .info{align-self:center}
+ #matx .info .mxeye{font-size:11px;margin:0}
+ #matx .info h1{font-size:24px!important;margin:0 0 1px;line-height:1.05}#matx .info h1 span{font-size:13.5px;margin-top:1px}
+ #matx .info .badges,#matx .info .mxbad{margin-top:4px}
+ #matx .info .mxplus{display:grid!important;gap:2px!important;margin:5px 0 0!important}
+ #matx .info .mxplus li{font-size:11.5px!important;line-height:1.25;gap:7px}
+ #matx .info .mxplus li::before{width:13px;height:13px;margin-top:0;background-size:10px}
+ #matx .info .mxplus li:nth-child(n+4){display:none!important}
+ #matx .info .bars{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 10px;margin-top:6px}
+ #matx .info .bars div{font-size:10px;line-height:1.2}
+ #matx .info .bars span{margin-top:3px;gap:2px}#matx .info .bars span i{height:4px}
+ #matx .prof,#matx .cols{margin-top:4px!important}
+ #matx main{padding-bottom:0!important}#matx .tags{row-gap:0}
+ #matx .tag small,#matx .mxstage.many .tag small,#matx .mxstage.mx3on.lots .tag small,#matx .mxstage.mximg .tag small{display:block!important;font-size:10.5px;line-height:1.25;color:#ffffff99;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30ch}
+ #matx .tag b{font-size:13px!important;line-height:1.2}
+ #matx .tag em{font-size:9.5px}
+}
