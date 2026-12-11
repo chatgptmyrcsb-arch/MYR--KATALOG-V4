@@ -230,3 +230,9 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Pil gaya kekal nampak semasa karusel jalan sendiri; gaya gambar di tengah menyala merah.
 - Lagu (lagu.mp3) dan video tidak lagi melalui simpanan app (sw.js): main terus sambil muat turun, sesuai untuk fail besar.
 - TV: jalur info direndahkan (label kecil Material dan baris 'Tekan OK' dibuang) supaya kad tengah lebih besar.
+- Lagu: link kongsi Google Drive (file/d/.../view) ditukar sendiri jadi link terus fail.
+- Lagu upload disimpan di Google Drive: MYR Katalog Gambar → lagu. Bila lagu ditukar dan Simpan ditekan, lagu lama dalam folder tu dipadam sendiri (masuk Sampah Drive).
+- Susun C2 (web, tablet, TV): nama design, detail, material + graf rating dalam gambar kad tengah; tag lokasi/tarikh jadi tulisan bersih di kiri atas; bar kemajuan di atas kanan kad; QR "Imbas" di kiri bawah.
+- Pil gaya separuh atas tepi bawah gambar, sentiasa di depan; pil gaya semasa bercahaya merah lembut.
+- Tablet menegak: kad lebar 90% dengan pil di tepi bawahnya, QR di bawah.
+- Settings → TV: Masa berhenti (2–30 s), Tukar gambar dalam satu kad (2–15 s), Tunggu semua gambar dalam kad habis. Setting ni untuk semua peranti (disync).

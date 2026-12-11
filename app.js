@@ -24,7 +24,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='11 Dis · Susun TV baru';
+const APPV='11 Dis · Pil separuh';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -42,7 +42,7 @@ document.documentElement.classList.add('dev-'+DEV);
 let SET=ls.get('myr-set',{});
 const API=()=>(LOCAL.api||D.CONFIG.api||new URLSearchParams(location.search).get('a')||'').trim();
 let M,WARNA,HANDLE,ADDON,COMPANY,AVAIL,POS={};
-const TVDEF={hold:3.5,glide:3,side:76,big:64,musicOn:1,music:'lagu.mp3',vol:60};
+const TVDEF={hold:6,glide:3,side:58,big:64,slide:4,allPics:1,musicOn:1,music:'lagu.mp3',vol:60};
 let TV={...TVDEF};
 function apply(){
  TV={...TVDEF,...(SET.tv||{})};
@@ -284,7 +284,8 @@ function musicVol(){const v=Math.max(0,Math.min(100,+TV.vol||0)),a=$('music').qu
 function musicSync(){
  if(DEV!=='tv')return;
  let want=TV.musicOn&&TV.music?String(TV.music).trim():'';
- if(want&&ytId(want))want='lagu.mp3'; /* link YouTube tak boleh main tanpa player di skrin: guna fail MP3 */
+ if(want&&ytId(want))want='lagu.mp3';
+ {const m=/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=)([\w-]{20,})/.exec(want)||/docs\.google\.com\/[^#]*[?&]id=([\w-]{20,})/.exec(want);if(m)want=vurl(m[1])} /* link kongsi Google Drive → link terus fail */ /* link YouTube tak boleh main tanpa player di skrin: guna fail MP3 */
  const box=$('music');box.hidden=true;
  if(want===MUS.src){musicVol();return}
  MUS.src=want;box.innerHTML='';if(!want)return;
@@ -688,14 +689,16 @@ function setRender(){
  if(stab==='tv'){const v=draft.tv;
   const sl=(k,label,min,max,step,unit,hint)=>`<label class="fld rng">${label}<span class="rv"><input type="range" data-tvs="${k}" min="${min}" max="${max}" step="${step}" value="${v[k]}"><b id="tvv-${k}">${v[k]}${unit}</b></span><small class="mut">${hint}</small></label>`;
   h+=`<div class="ed"><div class="ch"><h2>Carousel di TV showroom</h2></div>
-   ${sl('hold','Masa berhenti setiap design',1,10,.5,' saat','Berapa lama satu design duduk di tengah sebelum gerak.')}
+   ${sl('hold','Masa berhenti setiap design',2,30,.5,' saat','Berapa lama satu design duduk di tengah sebelum gerak.')}
+   ${sl('slide','Tukar gambar dalam satu kad',2,15,.5,' saat','Kalau satu design ada beberapa gambar, setiap gambar ditunjuk selama ni.')}
+   <label class="ad"><input type="checkbox" data-spb="tv.allPics" ${v.allPics!==0?'checked':''}><span>Tunggu semua gambar dalam kad habis ditunjuk sebelum pusing</span></label>
    ${sl('glide','Masa bergerak ke design sebelah',1,6,.5,' saat','Lebih besar = gerak lebih perlahan.')}
    ${sl('big','Saiz kad tengah',40,80,2,'% lebar skrin','Kad tengah tak akan lebih besar dari ruang antara tajuk dan nama.')}
-   ${sl('side','Saiz kad kiri dan kanan',55,100,1,'%','Lebih kecil = kad tengah lebih menonjol.')}
+   ${sl('side','Saiz kad kiri dan kanan',40,60,1,'%','Lebih kecil = kad tengah lebih menonjol.')}
    <div class="acts"><button class="btn ghost" data-tvr>Guna tetapan asal</button></div></div>
    <div class="ed"><div class="ch"><h2>Lagu latar</h2><span class="mut">Main di TV sahaja, tiada apa keluar di skrin</span></div>
    <label class="ad"><input type="checkbox" data-spb="tv.musicOn" ${v.musicOn?'checked':''}><span>Main lagu di TV showroom</span></label>
-   ${DEV==='tv'?`<p class="mut" style="margin:0;font-size:13px">Tukar atau upload lagu dari telefon / web (Settings → Paparan TV).</p>`:`<div class="acts" style="justify-content:flex-start"><button class="btn dark" data-upmus>Upload lagu MP3</button><span class="mut" style="font-size:13px">${/drive\.google/.test(v.music||'')?'Lagu dari upload sedang dipakai.':(v.music||'')==='lagu.mp3'?'Guna fail lagu.mp3 dalam folder app.':'Guna link di bawah.'}</span></div>
+   ${DEV==='tv'?`<p class="mut" style="margin:0;font-size:13px">Tukar atau upload lagu dari telefon / web (Settings → Paparan TV).</p>`:`<div class="acts" style="justify-content:flex-start"><button class="btn dark" data-upmus>Upload lagu MP3</button><span class="mut" style="font-size:13px">${/drive\.google/.test(v.music||'')?'Lagu sekarang: fail di Google Drive, folder <b>MYR Katalog Gambar → lagu</b>. Upload lagu baru = lagu lama dipadam sendiri lepas tekan Simpan.':(v.music||'')==='lagu.mp3'?'Guna fail lagu.mp3 dalam folder app.':'Guna link di bawah.'}</span></div>
    <label class="fld">Atau link fail MP3<input data-sp="tv.music" value="${esc(v.music||'')}" placeholder="lagu.mp3 atau https://.../lagu.mp3" inputmode="url" autocomplete="off"></label>`}
    ${sl('vol','Kuat bunyi',0,100,5,'%','Telefon dan web tak main lagu.')}
    <p class="mut" style="margin:0;font-size:13px">Lagu terus main bila app (APK) dibuka di TV, dan ulang tanpa henti. ${DEV==='tv'?'':'Link YouTube tak boleh main senyap, jadi guna fail MP3 (maksimum 35MB). Tekan Simpan selepas upload.'}</p></div>`;
@@ -710,19 +713,22 @@ function setRender(){
  $('setbody').innerHTML=h;markDirty();
  const me=$('setbody').querySelector('.mes');if(me){me.scrollTop=keepSc.top;const f=keepSc.sp&&me.querySelector(`[data-sp="${keepSc.sp}"]`);if(f)f.focus();else if(!keepSc.sp&&!me.contains(document.activeElement)){const x=$('setbody').querySelector('.medlg .mcl');if(x)x.focus()}}
 }
+const musId=u=>{const m=/[?&]id=([\w-]{20,})|\/file\/d\/([\w-]{20,})/.exec(String(u||''));return m?(m[1]||m[2]):''};
 async function saveSet(){
  const apiChanged=(LOCAL.api||'')!==(draft.local.api||''),devChanged=(LOCAL.tvMode||'auto')!==(draft.local.tvMode||'auto');setTimeout(tvClass,0);
  LOCAL=draft.local;ls.set('myr-local',LOCAL);if(apiChanged){SYNC.sig='';SYNC.at=0;setTimeout(pull,50)}
- const shared={v:1,mats:draft.mats,avail:draft.avail,warna:draft.warna,handles:draft.handles,addons:draft.addons,company:draft.company,styleText:draft.styleText,exText:draft.exText,customEx:draft.customEx,hideTv:draft.hideTv,cover:draft.cover,exCfg:draft.exCfg,pos:draft.pos,tv:draft.tv};
+ const PREVTV=(SET&&SET.tv)||{};const shared={v:1,mats:draft.mats,avail:draft.avail,warna:draft.warna,handles:draft.handles,addons:draft.addons,company:draft.company,styleText:draft.styleText,exText:draft.exText,customEx:draft.customEx,hideTv:draft.hideTv,cover:draft.cover,exCfg:draft.exCfg,pos:draft.pos,tv:draft.tv};
  for(const c of CATS)if(!shared.avail[c].length){toast(`Sekurang-kurangnya satu material untuk ${S[c].n}.`,3500);return}
  SET=shared;ls.set('myr-set',SET);apply();render();musicSync();try{if(!VIEW&&SH.mode==='show'){buildRing(true);styleChips()}}catch(er){}
- if(API()&&LOCAL.pin){$('setsave').disabled=true;try{await post('saveSettings',{settings:shared});SYNC.sig=JSON.stringify(shared);SYNC.state='ok';SYNC.at=Date.now();syncBadge();toast('Disimpan untuk semua staff.')}catch(er){toast('Disimpan dalam telefon ni. '+er.message,4500)}$('setsave').disabled=false}
+ if(API()&&LOCAL.pin){$('setsave').disabled=true;const oldMus=musId((PREVTV||{}).music),newMus=musId(shared.tv&&shared.tv.music);try{await post('saveSettings',{settings:shared});
+  /* lagu lama yang diganti: padam dari folder lagu dalam Drive (server hanya padam fail dalam folder katalog) */
+  if(oldMus&&oldMus!==newMus)post('delete',{id:oldMus}).then(()=>toast('Lagu lama dipadam dari Google Drive.',3500)).catch(()=>{});SYNC.sig=JSON.stringify(shared);SYNC.state='ok';SYNC.at=Date.now();syncBadge();toast('Disimpan untuk semua staff.')}catch(er){toast('Disimpan dalam telefon ni. '+er.message,4500)}$('setsave').disabled=false}
  else toast(API()?'Disimpan dalam peranti ni SAHAJA. Masukkan PIN dalam Sambungan untuk kongsi dengan staff.':'Disimpan dalam peranti ni SAHAJA. Sambung Google dulu untuk kongsi.',5000);
  DIRTY=false;closeSheets();
  if(devChanged){toast('Jenis peranti ditukar. Memuat semula…');setTimeout(()=>location.reload(),900)}
 }
 $('setbody').addEventListener('input',ev=>{const t=ev.target,d=t.dataset;DIRTY=true;markDirty();
- if(d.tvs){draft.tv[d.tvs]=+t.value;const o=$('tvv-'+d.tvs);if(o)o.textContent=t.value+(d.tvs==='hold'||d.tvs==='glide'?' saat':d.tvs==='big'?'% lebar skrin':'%');TV={...draft.tv};musicVol();return}
+ if(d.tvs){draft.tv[d.tvs]=+t.value;const o=$('tvv-'+d.tvs);if(o)o.textContent=t.value+(d.tvs==='hold'||d.tvs==='glide'||d.tvs==='slide'?' saat':d.tvs==='big'?'% lebar skrin':'%');TV={...draft.tv};musicVol();return}
  if(d.sp)setPath(draft,d.sp,t.value);
  if(d.sp&&/^warna\./.test(d.sp)&&stab==='war'){const c=(draft.warna[wpal]||[])[wcur];if(c){const sw=swStyle(c)+';background-size:cover';for(const id of ['wt-'+wcur,'wbig']){const e=$(id);if(e)e.style.cssText=sw}const n=$('wn-'+wcur);if(n)n.textContent=c.n}}
  if(d.sp&&openMat&&d.sp===`mats.${openMat}.n`){const h=$('medt');if(h)h.textContent=t.value||'Material'}
@@ -839,14 +845,19 @@ function sizeRing(){
   const snH=sn?sn.getBoundingClientRect().height:50;
   let top=Math.max(tt?tt.getBoundingClientRect().bottom:0,hd?hd.getBoundingClientRect().bottom:0)+16;
   let bot=H-(ssH+20)-10-snH-12;
-  /* TV (susun A): kad di atas, jalur info (material | tajuk | QR) di bawah, tiada yang bertindih */
-  if(DEV==='tv'){const sth=Math.round(Math.min(160,Math.max(84,H*.165))),pnb=ssH+20+6;
-   sc0.style.setProperty('--sth',sth+'px');sc0.style.setProperty('--pnb',pnb+'px');
-   top=(hd?hd.getBoundingClientRect().bottom:66)+Math.round(H*.055);bot=H-pnb-sth-Math.round(H*.02)}
+  /* susun C2: tajuk dalam kad, bawah kad cuma bar kemajuan + pil gaya (QR di kiri bawah) */
+  top=Math.max(tt?tt.getBoundingClientRect().bottom:0,hd?hd.getBoundingClientRect().bottom:0)+Math.round(H*.03);bot=(()=>{const r=ss&&ss.getBoundingClientRect();return r&&r.height?Math.round(r.top+r.height/2):H-10-Math.round(ssH/2)})(); /* tepi bawah kad = tengah pil gaya */
   let h=Math.max(180,bot-top);let w=h/.6;
-  if(w>W*TV.big/100){w=W*TV.big/100;h=w*.6}
+  const big=W>=700?Math.max(TV.big,70):TV.big;if(w>W*big/100){w=W*big/100;h=w*.6}
   SH.w=Math.round(w);SH.h=Math.round(h);
-  sc0.style.setProperty('--top',Math.round(top+(bot-top-SH.h)/2)+'px');
+  sc0.style.setProperty('--top',Math.round(bot-SH.h)+'px');
+  /* tablet menegak: kad lebar + pil ikut tepi bawah kad, blok di tengah ruang, QR di bawah */
+  const port=H>W*1.1;sc0.classList.toggle('port',port);
+  if(port){const q=$('sqr'),qh=q&&q.offsetHeight?q.offsetHeight:150,pH=ss?Math.max(ss.getBoundingClientRect().height,30):34;
+   const lim=H-qh-28-pH/2;w=W*.9;h=w*.8;if(h>lim-top){h=lim-top;w=Math.min(W*.9,h/.6)}
+   const ct=Math.round(top+(lim-top-h)/2);SH.w=Math.round(w);SH.h=Math.round(h);
+   sc0.style.setProperty('--top',ct+'px');sc0.style.setProperty('--sspb',Math.round(H-(ct+SH.h)-pH/2)+'px')}
+  else sc0.style.removeProperty('--sspb');
  }
  SH.step=360/Math.max(SH.n,1);SH.R=Math.max(SH.w*.85,(SH.w/2)/Math.tan(Math.PI/Math.max(SH.n,3))*1.04);
  const sc=$('show');sc.style.setProperty('--w',SH.w+'px');sc.style.setProperty('--h',SH.h+'px');sc.style.setProperty('--per',Math.round(SH.R*1.1+SH.w*1.6)+'px');
@@ -863,14 +874,17 @@ function smatSet(c){const b=$('smat');if(!b)return;let k='';try{k=matsFor(SH.cat
  <span class="smbad ${I.fb?'ok':'no'}">${I.fb?'Kalis air dan banjir':'Bukan untuk kawasan banjir'}</span>
  <span class="smbars">${bar(I.RL[0],I.r[0])}${bar(I.RL[1],I.r[1])}</span>
  <span class="smgo">${DEV==='tv'?'<kbd>OK</kbd> Lihat lapisan dalaman':'Lihat lapisan dalaman'} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
- b.hidden=false;requestAnimationFrame(panEq)}
+ b.hidden=true}
+function cmatSet(c){try{const box=c.el&&c.el.querySelector('.cmat');if(!box||box.dataset.k)return;const k=matsFor(SH.cat,c.y,c.e)[0];const I=window.MYRMaterial&&MYRMaterial.info&&k?MYRMaterial.info(k):null;if(!I)return;box.dataset.k=k;
+ const bar=(n,v)=>`<span class="cmb">${esc(n)} <i>${[1,2,3,4,5].map(x=>`<u class="${x<=v?'f':''}"></u>`).join('')}</i></span>`;
+ box.innerHTML=`<b>${esc(I.n)}</b>`+(I.RL||[]).slice(0,4).map((n,i)=>bar(n,(I.r||[])[i]||0)).join('')}catch(er){}}
 function buildRing(keep){
  const C=S[SH.cat];SH.cards=[];
  const hide=SET.hideTv||{};
  C.s.forEach((y,si)=>y.ex.forEach((e,ei)=>{if(!hide[pathEx(SH.cat,y,e)])SH.cards.push({y,e,si,ei})}));
  if(!SH.cards.length)C.s.forEach((y,si)=>y.ex.forEach((e,ei)=>SH.cards.push({y,e,si,ei})));
  SH.n=SH.cards.length;
- $('ring').innerHTML=SH.cards.map((c,i)=>`<div class="cc" data-ci="${i}" role="button" aria-label="${esc(c.e.n)}, ${esc(c.y.n)}"><div class="ci">${cardFace(c,'K'+i)}</div>${c.e.tags.length?`<div class="ctags">${c.e.tags.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<div class="clab"><i>${esc(c.y.n[0])}</i><span><b>${esc(c.e.n)}</b><small>${esc(c.y.n)}</small></span></div></div>`).join('');
+ $('ring').innerHTML=SH.cards.map((c,i)=>`<div class="cc" data-ci="${i}" role="button" aria-label="${esc(c.e.n)}, ${esc(c.y.n)}"><div class="ci">${cardFace(c,'K'+i)}</div>${c.e.tags.length?`<div class="ctags">${c.e.tags.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<div class="cband"><b>${esc(c.e.n)}</b><p>${esc([c.y.n,c.e.t,...c.e.tags].filter(Boolean).join(' · '))}</p><div class="cmat"></div></div><div class="clab"><i>${esc(c.y.n[0])}</i><span><b>${esc(c.e.n)}</b><small>${esc(c.y.n)}</small></span></div></div>`).join('');
  SH.cards.forEach((c,i)=>{c.el=$('ring').children[i]});
  if(!keep)SH.ang=0;sizeRing();
  $('scats').innerHTML=CATS.map(k=>`<button aria-pressed="${k===SH.cat}" data-scat="${k}">${S[k].n}</button>`).join('');
@@ -879,12 +893,12 @@ function buildRing(keep){
  SH.center=-1;paint();
 }
 const norm=a=>((a%360)+540)%360-180;
-const SIDE=()=>{const v=(+TV.side||76)/100;return DEV==='tv'?Math.min(v,.6):v};
+const SIDE=()=>{const v=(+TV.side||76)/100;return Math.min(v,.6)};
 function paint(){
  $('ring').style.transform=`translateZ(${-SH.R}px) rotateY(${-SH.ang}deg)`;
  let best=0,bd=999;
  SH.cards.forEach((c,i)=>{const r=Math.abs(norm(i*SH.step-SH.ang));if(r<bd){bd=r;best=i}const f=Math.max(0,1-r/SH.step);c.el.style.transform=`${c.base} translateZ(${(f*SH.w*.06).toFixed(1)}px) scale(${(SIDE()+(1-SIDE())*f).toFixed(4)})`;const o=r>100?0:Math.max(0,Math.min(1,1.2-r/70));c.el.style.opacity=o.toFixed(3);c.el.style.visibility=o<.02?'hidden':'visible'});
- if(best!==SH.center){setTimeout(vidSync,0);if(SH.cards[SH.center])SH.cards[SH.center].el.classList.remove('on');SH.center=best;const c=SH.cards[best];if(c){c.el.classList.add('on');$('snm').textContent=c.e.n;$('sns').textContent=[c.y.n,c.e.t,...c.e.tags].filter(Boolean).join(' · ');smatSet(c);qrLater(viewUrl(SH.cat,c.y,c.e));
+ if(best!==SH.center){setTimeout(vidSync,0);if(SH.cards[SH.center])SH.cards[SH.center].el.classList.remove('on');SH.center=best;const c=SH.cards[best];if(c){c.el.classList.add('on');$('snm').textContent=c.e.n;$('sns').textContent=[c.y.n,c.e.t,...c.e.tags].filter(Boolean).join(' · ');smatSet(c);cmatSet(c);SH.slT=Date.now();qrLater(viewUrl(SH.cat,c.y,c.e));
   for(const b of $('sstyles').querySelectorAll('[data-ss]'))b.setAttribute('aria-pressed',+b.dataset.ss===c.si);{const n=S[SH.cat].s.length,k=((c.si-SH.ws)%n+n)%n;if(n>SSN&&k>=SSN)ssPage(k===n-1?c.si:c.si-SSN+1)}}}
 }
 function vidSync(){SH.cards.forEach((c,i)=>{const v=c.el&&c.el.querySelector('video');if(!v)return;const d=Math.min(Math.abs(i-SH.center),SH.n-Math.abs(i-SH.center));if(SH.mode==='show'&&d<=1){if(!v.getAttribute('src'))v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{try{v.pause()}catch(er){}}})}
@@ -904,6 +918,7 @@ function tick(t){
  const dt=Math.min(.05,(t-(last||t))/1000);last=t;
  /* pengaman: animasi flip tak patut lebih 2.5 s (Mi Box perlahan / Back ditekan bertubi). Kalau tersekat: tutup flip, pulihkan kad, karusel jalan semula */
  if(SH.mode==='flip'){if(!SH.flipT)SH.flipT=Date.now();else if(Date.now()-SH.flipT>2500)flipHeal()}else SH.flipT=0;
+ if(SH.mode==='show'&&!SH.anim&&SH.chk%15===0){const c=SH.cards[SH.center];if(c&&c.el){const r=c.el.getBoundingClientRect(),sc=$('show');if(r.width){sc.style.setProperty('--ct',Math.round(r.top)+'px');sc.style.setProperty('--cr',Math.round(innerWidth-r.right)+'px')}}}
  if(SH.mode==='show'&&++SH.chk%60===0){const f=$('flip');if(f&&!f.hidden){f.hidden=true;f.classList.remove('open')}if(document.body.className!=='mode-show')document.body.className='mode-show'}
  if(SH.mode==='show'){
   if(SH.anim){const a=SH.anim,k=Math.min(1,(t-a.t0)/a.d),ease=a.io?(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2):1-Math.pow(1-k,4);SH.ang=a.from+(a.to-a.from)*ease;if(k>=1){SH.anim=null;if(a.done)a.done()}}
@@ -921,7 +936,11 @@ function tick(t){
  else if(SH.mode==='tvd'&&Date.now()-SH.cfgT>90000&&$('setdlg').hidden)backToShow();
  requestAnimationFrame(tick);
 }
-function HOLD(){const h=+TV.hold;return (h>0&&h<=60?h:3.5)*1000}
+function SLIDE(){const v=+TV.slide;return (v>=1.5&&v<=30?v:4)*1000}
+/* kad tengah: masa berhenti; kalau 'tunggu semua gambar' hidup, cukup masa untuk setiap gambar dalam kad ditunjuk sekali */
+function HOLD(){const h=+TV.hold;let ms=(h>0&&h<=60?h:6)*1000;
+ if(TV.allPics!==0&&TV.allPics!=='0'){const c=SH.cards[SH.center],n=c&&c.el?c.el.querySelectorAll('.slides img').length:0;if(n>1)ms=Math.max(ms,n*SLIDE())}
+ return ms}
 function flipHeal(){const f=$('flip');if(f){f.hidden=true;f.classList.remove('open')}SH.flipT=0;
  if(!$('tvd').hidden&&$('tvd').innerHTML){SH.mode='tvd';SH.cfgT=Date.now();document.body.className='mode-tvd';return}
  SH.mode='show';document.body.className='mode-show';SH.cards.forEach(c=>{c.el.style.visibility='visible'});sizeRing();SH.anim=null;SH.vel=0;SH.idleT=Date.now()-9000;SH.idle=false;SH.auto=false;$('show').classList.remove('idle');paint();vidSync()}
@@ -1014,7 +1033,9 @@ addEventListener('pointerdown',()=>{if(SH.mode==='cfg'||SH.mode==='tvd')SH.cfgT=
 addEventListener('resize',()=>{sizeRing();paint()});
 if(document.fonts)document.fonts.ready.then(()=>{sizeRing();paint()});
 addEventListener('scroll',()=>{const s=document.querySelector('.stage');if(s)s.classList.toggle('mini',innerWidth<1081&&scrollY>120)},{passive:true});
-setInterval(()=>{if(document.hidden)return;if(SH.mode==='show'){const c=SH.cards[SH.center];if(c&&!SH.anim)stepSlides(c.el)}else if(SH.mode==='cfg')stepSlides(document.querySelector('.pv.gm'));else if(SH.mode==='tvd')stepSlides($('tvd'))},3800);
+/* gambar dalam satu kad bertukar ikut Settings → TV 'Tukar gambar dalam kad' */
+setInterval(()=>{if(document.hidden)return;const now=Date.now();if(SH.anim){SH.slT=now;return}if(now-(SH.slT||0)<SLIDE())return;SH.slT=now;
+ if(SH.mode==='show'){const c=SH.cards[SH.center];if(c)stepSlides(c.el)}else if(SH.mode==='cfg')stepSlides(document.querySelector('.pv.gm'));else if(SH.mode==='tvd')stepSlides($('tvd'))},250);
 $('kol').addEventListener('click',()=>backToShow(false));
 
 /* ---------- pasang app + auto kemas kini ---------- */
@@ -1040,7 +1061,7 @@ if(VIEW){SH.mode='view';document.body.className='mode-view';$('view').hidden=fal
 else if(DEV==='phone'){load();SH.mode='cfg';document.body.className='mode-cfg';SH.cat=st.cat;render();requestAnimationFrame(tick)}
 else{load();render();musicSync();
 SH.cat=st.cat;buildRing(false);styleChips();$('show').classList.add('idle');$('show').focus();keepAwake();requestAnimationFrame(tick);
-addEventListener('load',()=>{try{const c=SH.cards&&SH.cards[SH.center];if(c)smatSet(c)}catch(er){}});
+addEventListener('load',()=>{try{const c=SH.cards&&SH.cards[SH.center];if(c){smatSet(c);cmatSet(c)}}catch(er){}});
 if($('smat'))$('smat').addEventListener('click',e=>{e.stopPropagation();const k=$('smat').dataset.k;if(k&&window.MYRMaterial)MYRMaterial.open(k)});
 $('shint').textContent=DEV==='tv'?'Tekan OK pada remote atau sentuh skrin untuk mula':'Klik atau sentuh untuk mula';}
 if(JUSTLINKED)setTimeout(()=>toast('Peranti ni dah disambung. Isi PIN dalam Settings → Sambungan untuk upload.',5000),800);
