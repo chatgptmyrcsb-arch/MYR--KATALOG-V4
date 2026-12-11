@@ -24,7 +24,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='11 Dis · Laras gambar + gambar tajam';
+const APPV='11 Dis · Karusel pulih sendiri';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -46,7 +46,10 @@ const TVDEF={hold:3.5,glide:3,side:76,big:64,musicOn:1,music:'lagu.mp3',vol:60};
 let TV={...TVDEF};
 function apply(){
  TV={...TVDEF,...(SET.tv||{})};
- M={...clone(DEF.M),...clone(SET.mats||{})};window.MYR.M=M;
+ M={...clone(DEF.M),...clone(SET.mats||{})};
+ /* material asal baru (cth. Kaca 4G/5G) tak diduplikasi kalau staff dah buat material sendiri dengan nama sama */
+ {const nn=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,''),own=SET.mats||{};for(const k of Object.keys(DEF.M))if(!own[k]&&Object.keys(own).some(j=>j!==k&&nn(own[j]&&own[j].n)===nn(DEF.M[k].n)))delete M[k]}
+ window.MYR.M=M;
  WARNA=clone(SET.warna||DEF.WARNA);window.MYR.W=WARNA;HANDLE=clone(SET.handles||DEF.HANDLE);ADDON=clone(SET.addons||DEF.ADDON);
  COMPANY={...DEF.COMPANY,...(SET.company||{})};AVAIL=SET.avail||{};POS=SET.pos||{};
  for(const c of CATS)for(const y of S[c].s){
@@ -653,9 +656,9 @@ function setRender(){
   <div class="wgrid">${P.map((x,i)=>`<button type="button" class="wcard${i===wcur?' on':''}" data-wpick="${i}" aria-pressed="${i===wcur}"><span class="wtile" id="wt-${i}" style="${swStyle(x)};background-size:cover">${x.w?'<em>Kayu</em>':''}</span><b id="wn-${i}">${esc(x.n)}</b>${x.kod?`<small>${esc(x.kod)}</small>`:''}</button>`).join('')}<button type="button" class="wcard wadd" data-addw="${wpal}"><span class="wtile">+</span><b>Tambah</b></button></div>
   ${c?`<div class="wedit"><div class="wbig" style="${swStyle(c)};background-size:cover" id="wbig"></div><div class="wform">
    <div class="g2"><label class="fld">Nama warna<input data-sp="warna.${wpal}.${wcur}.n" value="${esc(c.n)}"></label><label class="fld">Kod (pilihan)<input data-sp="warna.${wpal}.${wcur}.kod" value="${esc(c.kod||'')}" placeholder="cth. W1000 ST9"></label></div>
-   <div class="wrow3"><label class="wcol">Warna<input type="color" data-sp="warna.${wpal}.${wcur}.c" value="${esc(c.c)}"></label><label class="ad sm"><input type="checkbox" data-spb="warna.${wpal}.${wcur}.w" ${c.w?'checked':''}><span>Corak kayu</span></label></div>
+   <div class="wrow3"><label class="wcol">${c.img?'Warna asas':'Warna'}<input type="color" data-sp="warna.${wpal}.${wcur}.c" value="${esc(c.c)}"></label><label class="ad sm"><input type="checkbox" data-spb="warna.${wpal}.${wcur}.w" ${c.w?'checked':''}><span>Corak kayu</span></label></div>
    <div class="wrow3"><button class="btn dark sm" data-upw="${wpal}|${wcur}">${c.img?'Tukar gambar swatch':'Upload gambar swatch'}</button>${c.img?`<button class="btn ghost sm" data-nowimg="${wpal}|${wcur}">Buang gambar</button>`:''}<button class="btn ghost sm wdel" data-delw="${wpal}|${wcur}">Padam warna</button></div>
-   <p class="mut sm">Gambar swatch sebenar (dari buku sampel) dibalut terus ke pintu dalam lukisan.</p></div></div>`:'<p class="mut">Palet ni kosong. Tekan Tambah warna.</p>'}
+   <p class="mut sm">${c.img?'Warna ni guna <b>gambar swatch</b> pada lukisan dan 3D. Warna asas diambil automatik dari gambar dan dipakai sementara gambar dimuat. Nak guna warna rata sahaja? Tekan Buang gambar.':'Upload gambar swatch sebenar (dari buku sampel) supaya pintu dalam lukisan dan 3D ikut corak sebenar.'}</p></div></div>`:'<p class="mut">Palet ni kosong. Tekan Tambah warna.</p>'}
   </div>`;
  }
  if(stab==='add'){
@@ -747,7 +750,7 @@ $('setbody').addEventListener('click',async ev=>{const b=ev.target.closest('butt
  if(d.delm){if(b.dataset.sure!=='1'){for(const x of $('setbody').querySelectorAll('[data-sure]'))x.dataset.sure='';b.dataset.sure='1';toast('Tekan ✕ sekali lagi untuk padam.');return}try{await post('delete',{id:d.delm});toast('Dipadam.');await loadGallery(true)}catch(er){toast(er.message,4000)}return}
  if(d.addex){const sk=d.addex;(draft.customEx[sk]=draft.customEx[sk]||[]).push({key:'d'+Date.now().toString(36),n:'Design baru',t:'',base:0});setRender();const ed=$('setbody').querySelectorAll('.dz2');const last=ed[ed.length-1];if(last){last.scrollIntoView({block:'center'});const i=last.querySelector('input[data-sp]');if(i){i.focus();i.select()}}return}
  if(d.delex){const[sk,i]=d.delex.split('|');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tekan lagi untuk padam';return}draft.customEx[sk].splice(+i,1);setRender();return}
- if(d.upw){const[k,i]=d.upw.split('|');const w=draft.warna[k][+i];if(!canUpload())return;upTarget={path:`warna/${k}`,label:w.n,onFile:async f=>{const c=await avgColor(f);if(c)w.c=c},after:id=>{w.img=id;setRender();toast('Gambar swatch dipasang. Tekan Simpan.')}};$('up').value='';$('up').click();return}
+ if(d.upw){const[k,i]=d.upw.split('|');const w=draft.warna[k][+i];if(!canUpload())return;upTarget={path:`warna/${k}`,label:w.n,onFile:async f=>{const c=await avgColor(f);if(c)w.c=c},after:id=>{w.img=id;DIRTY=true;markDirty();setRender();toast('Gambar swatch dipasang. Tekan Simpan supaya material berubah.',4000)}};$('up').value='';$('up').click();return}
  if(d.nowimg){const[k,i]=d.nowimg.split('|');delete draft.warna[k][+i].img;setRender();return}
  if(d.addw){(draft.warna[d.addw]=draft.warna[d.addw]||[]).push({n:'Warna baru',c:'#cccccc'});wcur=draft.warna[d.addw].length-1;setRender();const f=$('setbody').querySelector(`[data-sp="warna.${d.addw}.${wcur}.n"]`);if(f){f.focus();f.select()}return}
  if(d.delw){const[k,i]=d.delw.split('|');if(!confirm(`Padam warna "${draft.warna[k][+i].n}"?`))return;draft.warna[k].splice(+i,1);wcur=Math.max(0,+i-1);setRender();return}
@@ -799,7 +802,7 @@ $('brodlg').addEventListener('click',ev=>{if(ev.target.id==='brodlg')closeSheets
 $('qrdlg').addEventListener('click',ev=>{if(ev.target.id==='qrdlg')closeSheets()});
 
 /* ---------- Mod paparan showroom: karusel 3D + flip ---------- */
-const SH={cat:'dapur',cards:[],n:0,step:0,R:0,w:0,h:0,ang:0,vel:0,auto:true,anim:null,idle:true,center:-1,drag:null,mode:'show',pushed:false,idleT:0,cfgT:0,lock:null};
+const SH={chk:0,flipT:0,cat:'dapur',cards:[],n:0,step:0,R:0,w:0,h:0,ang:0,vel:0,auto:true,anim:null,idle:true,center:-1,drag:null,mode:'show',pushed:false,idleT:0,cfgT:0,lock:null};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* QR carousel: dikira selepas karusel berhenti seketika, dan disimpan, supaya buka app dan pusing kad lebih ringan */
 const QRC=new Map();let qrT=0;
@@ -874,6 +877,9 @@ const ssVis=r=>[...r.querySelectorAll('[data-ss]:not(.ssoff)')].sort((a,b)=>a.st
 let last=0;
 function tick(t){
  const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+ /* pengaman: animasi flip tak patut lebih 2.5 s (Mi Box perlahan / Back ditekan bertubi). Kalau tersekat: tutup flip, pulihkan kad, karusel jalan semula */
+ if(SH.mode==='flip'){if(!SH.flipT)SH.flipT=Date.now();else if(Date.now()-SH.flipT>2500)flipHeal()}else SH.flipT=0;
+ if(SH.mode==='show'&&++SH.chk%60===0){const f=$('flip');if(f&&!f.hidden){f.hidden=true;f.classList.remove('open')}if(document.body.className!=='mode-show')document.body.className='mode-show'}
  if(SH.mode==='show'){
   if(SH.anim){const a=SH.anim,k=Math.min(1,(t-a.t0)/a.d),ease=a.io?(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2):1-Math.pow(1-k,4);SH.ang=a.from+(a.to-a.from)*ease;if(k>=1){SH.anim=null;if(a.done)a.done()}}
   else if(!SH.drag){if(!SH.auto||SH.anim){const bar=$('sbar');if(bar&&bar.style.transform!=='scaleX(0)')bar.style.transform='scaleX(0)'}
@@ -889,6 +895,9 @@ function tick(t){
  else if(SH.mode==='tvd'&&Date.now()-SH.cfgT>90000&&$('setdlg').hidden)backToShow();
  requestAnimationFrame(tick);
 }
+function flipHeal(){const f=$('flip');if(f){f.hidden=true;f.classList.remove('open')}SH.flipT=0;
+ if(!$('tvd').hidden&&$('tvd').innerHTML){SH.mode='tvd';SH.cfgT=Date.now();document.body.className='mode-tvd';return}
+ SH.mode='show';document.body.className='mode-show';SH.cards.forEach(c=>{c.el.style.visibility='visible'});sizeRing();SH.anim=null;SH.vel=0;SH.idleT=Date.now()-9000;SH.idle=false;SH.auto=false;$('show').classList.remove('idle');paint();vidSync()}
 function spinTo(i,extra){
  const target=i*SH.step;let d=norm(target-SH.ang);if(extra&&Math.abs(d)<90)d+=d>=0?360:-360;
  SH.vel=0;SH.anim={from:SH.ang,to:SH.ang+d,t0:performance.now(),d:reduce?1:Math.min(1700,600+Math.abs(d)*3.2)};
@@ -928,7 +937,7 @@ function backToShow(fromPop){
  SH.mode='flip';document.body.className='mode-flip';paint();
  const el=SH.cards[i].el;el.style.visibility='hidden';
  requestAnimationFrame(()=>{const r=el.getBoundingClientRect();requestAnimationFrame(()=>{f.classList.remove('open');Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})})});
- setTimeout(()=>{f.hidden=true;el.style.visibility='visible';SH.mode='show';document.body.className='mode-show';SH.idleT=Date.now();SH.idle=false;SH.auto=false;$('show').classList.remove('idle');$('show').focus();paint();vidSync()},reduce?60:840);
+ setTimeout(()=>{if(SH.mode!=='flip')return;f.hidden=true;f.classList.remove('open');el.style.visibility='visible';SH.mode='show';document.body.className='mode-show';sizeRing();SH.idleT=Date.now()-9000;SH.idle=false;SH.auto=false;$('show').classList.remove('idle');$('show').focus();paint();vidSync()},reduce?60:840);
 }
 
 /* sentuhan dan seret */
