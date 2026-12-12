@@ -99,6 +99,8 @@ caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!
  <div class="track" id="track"></div>
  <button class="gar l" id="gp" aria-label="Gambar sebelum">‹</button>
  <button class="gar r" id="gnx" aria-label="Gambar seterusnya">›</button>
+ <div class="grow" id="grow" hidden><span class="gdots" id="gdots" aria-hidden="true"></span><button class="gnext" id="gnext" type="button" hidden></button></div>
+ <div class="gdesc" id="gdesc" aria-live="polite" hidden></div>
  <p class="ghint">Leret kiri kanan · Tekan dua kali untuk zoom</p>
 </div>
 

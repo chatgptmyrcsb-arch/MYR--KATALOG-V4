@@ -141,6 +141,12 @@ Butang **Material** ada di sebelah Kabinet dapur, Wardrobe dan Kabinet TV, di TV
 - Badge air (contohnya "Tahan lembap harian" dan "Tak kalis banjir"; Aluminium: "Kalis air dan banjir")
 - Sehingga 6 kelebihan, dan markah Tahan air harian, Tahan lasak, Pilihan corak, Harga jimat
 
+Web, tablet dan telefon (satu skrin, tak perlu scroll halaman):
+
+- Web / tablet melintang: model 3D di kiri; di kanan butang **Material** (tekan untuk senarai pilihan) dan maklumat dalam tab **Kelebihan · Lapisan · Warna**.
+- Telefon / tablet menegak: model 3D di atas, tab maklumat di tengah, butang **Material** di bawah (buka senarai dari bawah). Leret model 3D ke kiri/kanan untuk tukar material. Butang Back tutup senarai dulu.
+- TV kekal guna deretan kad material di bawah dan remote.
+
 Remote TV:
 
 | Butang | Fungsi |
@@ -243,3 +249,5 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Gradient gelap di bawah tulisan kini ikut panjang tulisan (kiri bawah sahaja), dengan bayang halus pada tulisan supaya jelas atas gambar terang.
 - Mod TV ringan: di TV hanya kad dekat tengah muat gambar, gambar kad 1000px, tiada blur kaca dan bayang besar. Memori gambar turun dari ~370MB ke puluhan MB supaya karusel tak lag.
 - Kanta kaca cembung di skrin karusel: fokus remote/keyboard jadi kanta yang meluncur (tulisan nampak membesar), kekal saiz sama bila berhenti, hilang lepas 5 saat; kanta merah meluncur seiring kad berpusing; menu atas pilihan putih padu; gambar dalam kad bertukar dengan zoom lembut.
+- Tab Material (web, tablet, telefon): pilih material guna butang + senarai, maklumat dalam tab Kelebihan / Lapisan / Warna. Web: 3D kiri, pilihan kanan. TV tak berubah.
+- Skrin design di telefon: butang kamera dibuang; butang + (tambah gambar) dan QR kini di sebelah ✎. Tekan gambar untuk buka paparan penuh dengan keterangan (tag, nama, gaya · detail, material dan markah). Leret terus ke gambar design seterusnya; tutup paparan dan skrin pergi ke design yang terakhir dilihat.

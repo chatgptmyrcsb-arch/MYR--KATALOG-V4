@@ -1723,3 +1723,89 @@ html.tv body #show.show .cc.on,html.tv body #show.show:focus .cc.on,html.tv body
 .cc .slides img{transform:scale(calc(var(--z,1) * 1.08)) translateX(1.5%);transition:opacity 1.1s ease,transform 1.4s cubic-bezier(.22,.9,.24,1)}
 .cc .slides img.on{transform:scale(var(--z,1))}
 @media (prefers-reduced-motion:reduce){.cc .slides img,.cc .slides img.on{transform:scale(var(--z,1));transition:opacity .4s}}
+/* ===== Material 3D: pilih material guna butang + senarai, maklumat dalam tab (web, tablet, phone). TV kekal dek kad + remote ===== */
+#matx .mxside{display:contents}
+#matx .mxtabs,#matx .mxlays,#matx .mxpick,#matx .mxswipe{display:none}
+#matx .mxsheet[hidden]{display:none!important}
+/* bahagian sama untuk web & phone (bukan TV) */
+html:not(.tv) #matx .mxtabs{display:flex;gap:4px;margin:14px 0 12px;padding:4px;border-radius:999px;background:#ffffff12}
+html:not(.tv) #matx .mxtabs button{flex:1;border:0;border-radius:999px;padding:9px 0;background:none;color:#c9cbd0;font:600 14px/1 Inter,sans-serif;cursor:pointer}
+html:not(.tv) #matx .mxtabs button[aria-selected=true]{background:#fff;color:#111}
+html:not(.tv) #matx .mxpane[data-off]{display:none!important}
+html:not(.tv) #matx .mxlays{display:flex;flex-direction:column;gap:6px}
+#matx .mxly{display:flex;align-items:flex-start;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:14px;background:#ffffff0d;color:#fff;text-align:left;cursor:pointer;font:inherit}
+#matx .mxly.on{background:#ffffff1f;box-shadow:inset 0 0 0 1.5px #fff}
+#matx .mxly em{flex:none;width:24px;height:24px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;font:700 12px/1 Inter;font-style:normal}
+#matx .mxly b{display:block;font-size:14.5px}#matx .mxly small{display:block;font-size:12.5px;color:#a9abb2;margin-top:2px}
+html:not(.tv) #matx footer{display:none!important}
+html:not(.tv) #matx .mxpick{pointer-events:auto;display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px 8px 8px;border-radius:18px;border:1px solid #ffffff26;background:#1a1a1d;color:#fff;text-align:left;font:inherit;cursor:pointer}
+#matx .mxpick .mxsw,#matx .mxso .mxsw{flex:none;width:48px;height:48px;border-radius:12px;box-shadow:none}
+#matx .mxpick .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+#matx .mxpick small{font-size:11px;color:#9a9ca3}#matx .mxpick b{font-size:16.5px;line-height:1.2}
+#matx .mxpick em{font-style:normal;font-size:12.5px;color:#c9cbd0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#matx .mxpick .nv{font-size:12px;color:#9a9ca3}#matx .mxpick svg{width:22px;height:22px;flex:none}
+#matx .mxsheet{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-end;background:#0000;transition:background .22s}
+#matx .mxsheet.on{background:#0009}
+#matx .mxsbx{width:100%;max-height:74dvh;overflow-y:auto;overscroll-behavior:contain;background:#151517;border-radius:22px 22px 0 0;padding:8px 12px calc(16px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .25s cubic-bezier(.22,.9,.24,1)}
+#matx .mxsheet.on .mxsbx{transform:none}
+#matx .mxgrab{width:40px;height:5px;border-radius:3px;background:#ffffff40;margin:4px auto 12px}
+#matx .mxsbx h2{margin:0 6px 10px;font:700 17px/1.2 Inter,sans-serif}
+#matx .mxso{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:0;border-radius:14px;background:none;color:#fff;text-align:left;font:inherit;cursor:pointer}
+#matx .mxso:hover{background:#ffffff0d}
+#matx .mxso[aria-selected=true]{background:#ffffff14;box-shadow:inset 0 0 0 1.5px #fff}
+#matx .mxso .mxsw{width:44px;height:44px;border-radius:10px}
+#matx .mxso b{display:block;font-size:15.5px}#matx .mxso small{display:block;font-size:12.5px;color:#a9abb2}
+#matx .mxso em{display:inline-block;margin-top:3px;font-style:normal;font-size:11px;font-weight:700;color:#7ee2a8}
+#matx .mxso i{margin-left:auto;flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #ffffff40}
+#matx .mxso[aria-selected=true] i{background:#e11d2a;border-color:#e11d2a;box-shadow:inset 0 0 0 4px #151517}
+/* web & tablet melintang: 3D kiri, pilihan + maklumat kanan */
+@media (min-width:761px) and (orientation:landscape),(min-width:1101px){
+ html:not(.tv) #matx{grid-template-rows:auto minmax(0,1fr)}
+ html:not(.tv) #matx main{align-items:stretch!important;padding-bottom:24px!important}
+ html:not(.tv) #matx main{grid-template-columns:minmax(0,1.35fr) minmax(320px,.9fr)!important}
+ html:not(.tv) #matx .mxside{display:flex;flex-direction:column;min-height:0;align-self:center;height:min(100%,640px);padding:8px 0}
+ html:not(.tv) #matx .mxside .info{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 4px 6px 0!important;margin:0!important}
+ html:not(.tv) #matx .mxsheet{align-items:flex-start;background:#0000!important}
+ html:not(.tv) #matx .mxsbx{position:fixed;max-height:min(62vh,560px);border-radius:18px;padding:8px;box-shadow:0 24px 60px #000c,0 0 0 1px #ffffff1f;transform:translateY(-8px);opacity:0;transition:transform .2s,opacity .2s}
+ html:not(.tv) #matx .mxsheet.on .mxsbx{transform:none;opacity:1}
+ html:not(.tv) #matx .mxgrab,html:not(.tv) #matx .mxsbx h2{display:none}
+}
+/* phone & tablet menegak: satu skrin tanpa scroll. 3D atas, maklumat (tab) tengah, butang pilih material bawah */
+@media (max-width:760px),(max-width:1100px) and (orientation:portrait){
+ html:not(.tv) #matx:not([hidden]){display:flex!important;flex-direction:column;overflow:hidden!important}
+ html:not(.tv) #matx header{flex:none}
+ html:not(.tv) #matx main{flex:1 1 auto;min-height:0;display:flex!important;flex-direction:column;align-items:stretch!important;padding:0 16px calc(10px + env(safe-area-inset-bottom,0px))!important;overflow:hidden}
+ html:not(.tv) #matx .mxstage,html:not(.tv) #matx .mxstage.mx3on,html:not(.tv) #matx .mxstage.mx3on.many{width:auto!important;align-self:stretch;flex:0 0 auto;aspect-ratio:auto!important;height:clamp(200px,38dvh,520px)!important;min-height:0!important;touch-action:pan-y}
+ html:not(.tv) #matx .mxside .info{order:1;flex:1 1 auto;min-width:0;width:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:6px 0 10px!important;margin:0!important;align-self:stretch}
+ html:not(.tv) #matx .mxpick{order:2;flex:none}
+ html:not(.tv) #matx .mxswipe{order:3;display:block;margin:6px 0 0;text-align:center;font-size:11.5px;color:#8a8c93}
+ html:not(.tv) #matx .info .mxeye{margin:0}
+ html:not(.tv) #matx .info h1{font-size:28px!important;margin:2px 0 6px!important}
+ html:not(.tv) #matx .info h1 span{font-size:.58em;margin-top:2px}
+ html:not(.tv) #matx .info .cols>div{flex-wrap:wrap}
+ html:not(.tv) #matx .mxstage{overflow:hidden}
+ html:not(.tv) #matx .mxtags .tag small{display:none}
+}
+/* ===== Phone: butang + dan QR sebelah ✎, tekan gambar buka paparan penuh dengan keterangan ===== */
+.cap .capb{display:inline-grid;place-items:center;padding:0;margin-left:6px}
+.cap .capb svg{width:18px;height:18px}
+.pv.gm{cursor:zoom-in}
+.gal.gset .ghint{display:none}
+.grow{display:flex;align-items:center;gap:10px;min-height:34px;padding:8px 16px 0}
+.grow[hidden],.gdesc[hidden],.gnext[hidden]{display:none}
+.gdots{display:flex;gap:6px;align-items:center}.gdots i{width:7px;height:7px;border-radius:4px;background:#ffffff40;transition:width .25s,background .25s}.gdots i.on{width:20px;background:#fff}
+.gnext{margin-left:auto;border:0;border-radius:999px;padding:7px 12px;background:#ffffff1a;color:#e6e7ea;font:500 12.5px/1.2 Inter,sans-serif;max-width:65%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.gnext b{color:#fff}
+.gdesc{padding:8px 18px calc(22px + env(safe-area-inset-bottom,0px));color:#fff}
+.gdesc.in{animation:gdin .35s cubic-bezier(.22,.9,.24,1)}
+@keyframes gdin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gdt{display:flex;flex-wrap:wrap;font-size:12px;font-weight:600;color:#c9cbd0;margin-bottom:4px}
+.gdt span+span::before{content:"·";margin:0 .45em;opacity:.65}
+.gdn{display:block;font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.gds{margin:3px 0 0;font-size:13.5px;color:#c9cbd0;line-height:1.4}
+.gdm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-size:12px;color:#c9cbd0}
+.gdm>b{width:100%;font-size:13px;color:#fff}
+.gdb{display:inline-flex;align-items:center;gap:6px}
+.gdb i{display:inline-flex;gap:3px}.gdb u{width:14px;height:4px;border-radius:2px;background:#ffffff38}.gdb u.f{background:#fff}
+.gal.gset .gar{top:40%}
+.gal.gset .track{min-height:0}
