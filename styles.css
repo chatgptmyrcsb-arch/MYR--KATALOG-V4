@@ -1702,7 +1702,7 @@ html.tv .cband b,html.tv .cband p,html.tv .cband .ctg,html.tv .cmat{text-shadow:
 html.tv .cmb u{box-shadow:none!important}
 html.tv .sstyles [data-ss][aria-pressed=true]:not(.lz){box-shadow:inset 0 1.5px 0 #ffffff8c,0 0 0 1px #ff6b7380,0 0 16px 3px #ff2a3a4d!important}
 /* ===== Kanta kaca cembung skrin karusel (app.js letak #lens) ===== */
-#lens{position:fixed;left:0;top:0;z-index:70;pointer-events:none;opacity:0;border-radius:999px;
+#lens{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;opacity:0;border-radius:999px;
  -webkit-backdrop-filter:url(#lensf) saturate(1.25) brightness(1.08);backdrop-filter:url(#lensf) saturate(1.25) brightness(1.08);
  background:radial-gradient(110% 80% at 30% 0%,#ffffff59 0%,#ffffff10 42%,#fff0 70%),radial-gradient(80% 60% at 70% 110%,#ffffff2a,#fff0 70%);
  box-shadow:inset 0 2px 1px #ffffffe6,inset 0 -2px 2px #ffffff40,inset 0 0 0 1.2px #ffffffa0,inset 0 0 14px 2px #ffffff26,0 8px 22px #0009;transition:opacity .25s ease}
@@ -1809,3 +1809,12 @@ html:not(.tv) #matx .mxpick{pointer-events:auto;display:flex;align-items:center;
 .gdb i{display:inline-flex;gap:3px}.gdb u{width:14px;height:4px;border-radius:2px;background:#ffffff38}.gdb u.f{background:#fff}
 .gal.gset .gar{top:40%}
 .gal.gset .track{min-height:0}
+/* phone: nama design + ✎ + QR + tambah sebaris; nama panjang dipendekkan */
+body:not(.tv) .cap b:has(.capn){display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.cap .capn{font-style:normal;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap b:has(.capn) .tags{display:none}
+.cap b:has(.capn) .edit{flex:none;margin-left:0;width:42px;height:42px}
+.cap b:has(.capn)+span{display:none}
+/* Kanta: semasa meluncur di TV guna kaca ringan (tanpa bengkok SVG) supaya tak tersentak; bengkok cembung bila sampai */
+html.tv #lens.mv{-webkit-backdrop-filter:saturate(1.25) brightness(1.08);backdrop-filter:saturate(1.25) brightness(1.08)}
+#lens{will-change:transform,width,height;contain:layout style}

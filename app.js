@@ -24,7 +24,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='12 Dis · Material tab + galeri phone';
+const APPV='12 Dis · Kanta semua skrin';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -140,7 +140,7 @@ function render(){
   <div class="fl bl"><span class="sq" style="${colObj()?swStyle(colObj()):`background:${esc(colHex())}`};background-size:cover"></span><span><b>${esc(m.n)}</b>${esc(colName())}${pn}</span></div>
   <div class="fl br"><span class="ic">${hIcon(hm)}</span><span><b>Handle</b>${esc(hNames())}</span></div>
   ${DEV==='phone'?'':`<div class="side"><button data-gal aria-label="Gambar projek (${ph.length})">${CAM}${ph.length?`<span class="n">${ph.length}</span>`:''}</button><button data-up aria-label="Tambah gambar projek">${PLUS}</button><button data-qr aria-label="Kod QR untuk customer"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>`}</div>
-  <div class="cap"><b>${esc(e.n)}${tagsHtml(e.tags)}<button class="edit" data-edit aria-label="Ubah nama, keterangan dan gambar design ni" title="Ubah nama dan gambar">✎</button>${DEV==='phone'?`<button class="edit capb" data-up aria-label="Tambah gambar projek" title="Tambah gambar">${PLUS}</button><button class="edit capb" data-qr aria-label="Kod QR untuk customer" title="Kod QR"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`:''}</b><span>${esc(e.t)}</span></div></div>`;
+  <div class="cap"><b>${DEV==='phone'?`<em class="capn">${esc(e.n)}</em>`:esc(e.n)}${tagsHtml(e.tags)}<button class="edit" data-edit aria-label="Ubah nama, keterangan dan gambar design ni" title="Ubah nama dan gambar">✎</button>${DEV==='phone'?`<button class="edit capb" data-up aria-label="Tambah gambar projek" title="Tambah gambar">${PLUS}</button><button class="edit capb" data-qr aria-label="Kod QR untuk customer" title="Kod QR"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`:''}</b><span>${esc(e.t)}</span></div></div>`;
 
  let sn=0;const step=(t,v)=>`<div class="ch step"><h2><i aria-hidden="true">${++sn}</i>${t}</h2>${v?`<span>${v}</span>`:''}</div>`;
  let L=`<div class="card">${step('Pilih gaya',esc(y.n))}<div class="gy">${C.s.map((x,i)=>{const mm=matsFor(st.cat,x,x.ex[0]);return `<button class="gt${st.flood&&!mm.some(k=>M[k].banjir)?' off':''}" aria-pressed="${i===st.s}" data-s="${i}"><span class="im">${thumb(st.cat,x,null,mm[0],x.prof,'S'+i)}</span><b>${esc(x.n)}</b>${x.tag?`<small>${esc(x.tag)}</small>`:''}</button>`}).join('')}</div><p class="sdesc">${esc(y.t)}</p></div>`;
@@ -491,7 +491,7 @@ async function downloadBro(){
 
 /* ---------- gallery ---------- */
 let gl=[],gpath='',gmeta=null,gLast=-1;
-function openGal(list,title,start,path,meta){if(!list.length)return;gl=list;gpath=path||'';gmeta=meta||null;gLast=-1;$('gal').classList.toggle('gset',!!gmeta);$('gdesc').hidden=$('grow').hidden=!gmeta;$('gn').textContent=title;$('gdel').hidden=!(API()&&LOCAL.pin);$('track').innerHTML=list.map((p,i)=>`<div class="slide">${p.v?`<video controls playsinline preload="metadata" poster="${esc(img(p.id,1600))}" src="${esc(vurl(p.id))}"></video>`:`<img src="${esc(img(p.id,1600))}" alt="${esc(title)} gambar ${i+1}" ${Math.abs(i-start)>1?'loading="lazy"':''}>`}</div>`).join('');$('gal').hidden=false;document.body.style.overflow='hidden';const t=$('track');requestAnimationFrame(()=>{t.scrollLeft=t.clientWidth*start;count()});try{history.pushState({gal:1},'')}catch(er){}$('gx').focus()}
+function openGal(list,title,start,path,meta){if(!list.length)return;gl=list;gpath=path||'';gmeta=meta||null;gLast=-1;$('gal').classList.toggle('gset',!!gmeta);$('gdesc').hidden=$('grow').hidden=!gmeta;$('gn').textContent=title;$('gdel').hidden=!(API()&&LOCAL.pin);$('track').innerHTML=list.map((p,i)=>`<div class="slide">${p.v?`<video controls playsinline preload="metadata" poster="${esc(img(p.id,1600))}" src="${esc(vurl(p.id))}"></video>`:`<img src="${esc(img(p.id,1600))}" alt="${esc(title)} gambar ${i+1}" ${Math.abs(i-start)>1?'loading="lazy"':''}>`}</div>`).join('');$('gal').hidden=false;document.body.style.overflow='hidden';const t=$('track');gIdx=start;requestAnimationFrame(()=>{t.scrollLeft=t.clientWidth*start;count()});try{history.pushState({gal:1},'')}catch(er){}$('gx').focus()}
 function closeGal(fromPop){if($('gal').hidden)return;if(gmeta){const g=gmeta[Math.min(gi(),gmeta.length-1)];gmeta=null;if(g&&(g.si!==st.s||g.ei!==st.e)){st.s=g.si;st.e=g.ei;st.mat=null;setTimeout(render,0)}}for(const v of $('track').querySelectorAll('video'))try{v.pause()}catch(er){}$('gal').hidden=true;document.body.style.overflow='';if(!fromPop){SKIPPOP++;try{history.back()}catch(er){SKIPPOP--}}}
 const gi=()=>{const t=$('track');return Math.round(t.scrollLeft/Math.max(1,t.clientWidth))};
 function count(){const i=Math.min(gi(),gl.length-1);if(!gmeta){$('gc').textContent=`${i+1} / ${gl.length}`;return}const g=gmeta[i];if(!g)return;$('gc').textContent=`${g.k+1} / ${g.n}`;$('gdots').innerHTML=g.n>1?Array.from({length:g.n},(_,j)=>`<i class="${j===g.k?'on':''}"></i>`).join(''):'';const nx=g.k===g.n-1&&gmeta[i+1];$('gnext').hidden=!nx;if(nx)$('gnext').innerHTML=`Seterusnya: <b>${esc(nx.e.n)}</b> ›`;if(g.d===gLast)return;gLast=g.d;$('gn').textContent=g.e.n;galDesc(g)}
@@ -504,10 +504,12 @@ function openGalSet(){const C=S[st.cat],list=[],meta=[];let start=0,d=0;
  C.s.forEach((y,si)=>y.ex.forEach((e,ei)=>{const ph=phEx(st.cat,y,e);if(!ph.length)return;if(si===st.s&&ei===st.e)start=list.length;ph.forEach((p,k)=>{list.push(p);meta.push({y,e,si,ei,k,n:ph.length,d})});d++}));
  if(!list.length)return;openGal(list,cur().e.n,start,'',meta)}
 const stepG=d=>{const t=$('track');t.scrollBy({left:d*t.clientWidth,behavior:'smooth'})};
-$('track').addEventListener('scroll',count,{passive:true});
+let gIdx=0;$('track').addEventListener('scroll',()=>{if(!gRz)gIdx=gi();count()},{passive:true});
+/* galeri tak pernah bergerak sendiri: bila skrin pusing / saiz berubah, kekal pada gambar yang sama */
+let gRz=0;addEventListener('resize',()=>{if($('gal').hidden)return;const t=$('track');gRz=1;t.style.scrollSnapType='none';t.scrollLeft=gIdx*t.clientWidth;requestAnimationFrame(()=>{t.scrollLeft=gIdx*t.clientWidth;t.style.scrollSnapType='';gRz=0})});
 $('track').addEventListener('dblclick',ev=>{const s=ev.target.closest('.slide');if(s)s.classList.toggle('z')});
 $('gx').addEventListener('click',()=>closeGal());$('gnext').addEventListener('click',()=>{const i=gi(),g=gmeta&&gmeta[i];if(g)stepG(g.n-g.k)});
-$('pic').addEventListener('click',ev=>{if(DEV!=='phone'||ev.target.closest('button,a,.pvt,.fl'))return;if(ev.target.closest('.pv.gm'))openGalSet()});$('gp').addEventListener('click',()=>stepG(-1));$('gnx').addEventListener('click',()=>stepG(1));
+$('pic').addEventListener('click',ev=>{if(DEV==='tv'||ev.target.closest('button,a,.pvt,.fl'))return;if(ev.target.closest('.pv.gm'))openGalSet()});$('gp').addEventListener('click',()=>stepG(-1));$('gnx').addEventListener('click',()=>stepG(1));
 $('gdel').addEventListener('click',async()=>{const p=gl[gi()];if(!p)return;const b=$('gdel');if(b.dataset.sure!==p.id){b.dataset.sure=p.id;toast('Tekan sekali lagi untuk padam gambar ni.');return}b.dataset.sure='';try{await post('delete',{id:p.id});toast('Dipadam.');closeGal();await loadGallery(true)}catch(er){toast(er.message,4000)}});
 let SKIPPOP=0;
 window.addEventListener('popstate',()=>{if(SKIPPOP>0){SKIPPOP--;return}if(!$('matdlg').hidden){closeMatSheet(true);return}if(!$('gal').hidden){closeGal(true);return}if(typeof SH!=='undefined'&&SH.mode==='tvd'&&TVS.ed){tvdEdit(false);try{history.pushState({tvd:1},'')}catch(er){SH.pushed=false}return}if(typeof SH!=='undefined'&&(SH.mode==='cfg'||SH.mode==='tvd'))backToShow(true)});
@@ -515,8 +517,10 @@ window.addEventListener('popstate',()=>{if(SKIPPOP>0){SKIPPOP--;return}if(!$('ma
 const anyOpen=()=>{try{const mx=document.getElementById('matx');return (mx&&!mx.hidden)||!$('matdlg').hidden||!$('gal').hidden||!$('setdlg').hidden||!$('brodlg').hidden||!$('qrdlg').hidden||(DEV!=='phone'&&(SH.mode==='cfg'||SH.mode==='tvd'||SH.mode==='flip'))}catch(er){return false}};
 let BK={t:0,open:false};
 window.addEventListener('keydown',ev=>{if(ev.key==='Escape'||ev.key==='GoBack'||ev.key==='BrowserBack')BK={t:Date.now(),open:anyOpen()}},true);
+/* TV lambat (Mi Box dll): keydown Back sampai dulu dan dah tutup sesuatu, MYRBack sampai lewat. Token sekali guna, tahan 4 saat, supaya satu tekan = satu langkah sahaja */
+let BKX=0;
 window.MYRBack=function(){
- if(BK.open&&Date.now()-BK.t<800){BK.t=0;return true}
+ if(BK.open&&Date.now()-BK.t<4000){BK.t=0;BK.open=false;return true}
  if(window.MYRMaterial&&MYRMaterial.back&&MYRMaterial.back())return true;
  if(!$('matdlg').hidden){closeMatSheet(true);return true}
  if(!$('gal').hidden){closeGal(true);return true}
@@ -524,7 +528,9 @@ window.MYRBack=function(){
  if(SH.mode==='tvd'&&TVS.ed){tvdEdit(false);return true}
  if(SH.mode==='flip')return true;
  if(DEV!=='phone'&&(SH.mode==='cfg'||SH.mode==='tvd')){backToShow(true);return true}
- return false};
+ /* skrin utama: tekan Back dua kali untuk keluar app, elak terkeluar tak sengaja */
+ if(Date.now()-BKX<3000){BKX=0;return false}
+ BKX=Date.now();toast('Tekan Back sekali lagi untuk keluar.',3000);return true};
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'||ev.key==='BrowserBack'||ev.key==='GoBack'){if(!$('matdlg').hidden)closeMatSheet();else if(!$('gal').hidden)closeGal();else if(!$('setdlg').hidden&&openMat){const id=openMat;openMat='';setRender();const r=$('setbody').querySelector(`[data-om="${id}"]`);if(r)r.focus()}else if(!$('setdlg').hidden||!$('brodlg').hidden||!$('qrdlg').hidden)closeSheets();else if(SH.mode==='cfg'||(SH.mode==='tvd'&&!TVS.ed))backToShow(false)}if($('gal').hidden)return;if(ev.key==='ArrowLeft')stepG(-1);if(ev.key==='ArrowRight')stepG(1)});
 
 /* ---------- Settings ---------- */
@@ -1018,7 +1024,7 @@ addEventListener('pointercancel',()=>{if(SH.drag){SH.drag=null;snap()}});
 sc.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;SH.idleT=Date.now();
  if(b.dataset.scat){wake();SH.cat=b.dataset.scat;buildRing(false);styleChips();spinTo(0,true);return}
  if(b.dataset.sp){wake();ssPage(SH.ws+ +b.dataset.sp);return}
- if(b.dataset.ss!==undefined){wake();const si=+b.dataset.ss;const i=SH.cards.findIndex(c=>c.si===si);if(i>=0)spinTo(i,true);return}
+ if(b.dataset.ss!==undefined){wake();const si=+b.dataset.ss;const i=SH.cards.findIndex(c=>c.si===si);if(i>=0)spinTo(i,false);return}
  if(b.id==='sfs'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(er){}return}
 });
 /* remote TV / papan kekunci */
@@ -1053,7 +1059,7 @@ if(document.fonts)document.fonts.ready.then(()=>{sizeRing();paint()});
 addEventListener('scroll',()=>{const s=document.querySelector('.stage');if(s)s.classList.toggle('mini',innerWidth<1081&&scrollY>120)},{passive:true});
 /* gambar dalam satu kad bertukar ikut Settings → TV 'Tukar gambar dalam kad' */
 setInterval(()=>{if(document.hidden)return;const now=Date.now();if(SH.anim){SH.slT=now;return}if(now-(SH.slT||0)<SLIDE())return;SH.slT=now;
- if(SH.mode==='show'){const c=SH.cards[SH.center];if(c)stepSlides(c.el)}else if(SH.mode==='cfg')stepSlides(document.querySelector('.pv.gm'));else if(SH.mode==='tvd')stepSlides($('tvd'))},250);
+ if(SH.mode==='show'){const c=SH.cards[SH.center];if(c)stepSlides(c.el)}else if(SH.mode==='cfg'&&$('gal').hidden)stepSlides(document.querySelector('.pv.gm'));else if(SH.mode==='tvd')stepSlides($('tvd'))},250);
 $('kol').addEventListener('click',()=>backToShow(false));
 
 /* ---------- pasang app + auto kemas kini ---------- */
@@ -1110,7 +1116,7 @@ if('serviceWorker' in navigator)try{const had=!!navigator.serviceWorker.controll
   if(el.matches('input[type=checkbox],input[type=radio]'))el=el.closest('label')||el;
   off(cur);cur=null;
   if(!el.matches(SEL)||el.matches(NO))return;
-  if(SH.mode==='show'&&DEV!=='phone'&&el.closest('#show'))return; /* skrin karusel guna kanta cembung baru (di bawah) */
+  if(DEV!=='phone')return; /* TV, web, tablet: guna kanta cembung baru (modul kanta di bawah). Phone kekal gaya lama */
   let vis=true;try{vis=e.target.matches(':focus-visible')||tv()}catch(er){vis=tv()}if(!vis)return;
   const r=el.getBoundingClientRect();if(!r.width||!r.height||r.width*r.height>innerWidth*innerHeight*.2)return;
   const cs=getComputedStyle(el);if(cs.display==='contents')return;
@@ -1126,7 +1132,7 @@ if('serviceWorker' in navigator)try{const had=!!navigator.serviceWorker.controll
 /* tanda navigasi kekunci: kad tengah jadi kaca cembung; hilang bila guna tetikus/sentuh */
 addEventListener('keydown',e=>{if(/^Arrow/.test(e.key)&&SH.mode==='show')$('show').classList.add('navk')},true);
 addEventListener('pointerdown',()=>$('show').classList.remove('navk'),true);
-/* Kanta kaca cembung (skrin karusel, web/tablet/TV): bila fokus remote/keyboard bergerak, satu kanta meluncur ke butang baru
+/* Kanta kaca cembung (semua skrin, web/tablet/TV): bila fokus remote/keyboard bergerak, satu kanta meluncur ke butang baru
    dan tulisan di bawahnya nampak membesar & melengkung. Kanta kekal saiz sama bila berhenti, hilang lepas 5 saat tak tekan (idle).
    Fokus pada kad: bingkai kaca keliling kad. Bila gaya bertukar sendiri: kanta kemerahan meluncur sekejap ke pill baru. */
 {const NS='http://www.w3.org/2000/svg';let L=null,mapI=null,dm=null,cur=null,tgt=null,raf=0,last=0,cache={},nC=0;
@@ -1140,34 +1146,57 @@ addEventListener('pointerdown',()=>$('show').classList.remove('navk'),true);
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const cx=Math.min(Math.max(i,R),w-R),dx=(i-cx)/R,dy=(j-h/2)/R,r=Math.min(1,Math.hypot(dx,dy)),e=r*r*r,nx=(i-w/2)/(w/2),ny=(j-h/2)/(h/2);
    const ox=-(nx*.22+dx*e*.38),oy=-(ny*.22+dy*e*.38),q=(j*w+i)*4;d.data[q]=128+Math.max(-127,Math.min(127,ox*127));d.data[q+1]=128+Math.max(-127,Math.min(127,oy*127));d.data[q+2]=128;d.data[q+3]=255}
   x.putImageData(d,0,0);return cache[k]=c.toDataURL()}
- function rectOf(el){if(!el||!el.isConnected)return null;let t=el,card=false;if(el.id==='show'||el.closest('.cc')){t=document.querySelector('#ring .cc.on');card=true}if(!t)return null;const r=t.getBoundingClientRect();if(!r.width||!r.height)return null;return {x:r.left,y:r.top,w:r.width,h:r.height,card}}
- function put(r){const pad=r.card?0:5,W=Math.round(r.w+pad*2),H=Math.round(r.h+pad*2);L.style.width=W+'px';L.style.height=H+'px';L.style.transform=`translate(${(r.x-pad).toFixed(1)}px,${(r.y-pad).toFixed(1)}px)`;
-  const flat=H>80; /* kanta besar (dari/ke kad): kaca biasa tanpa bengkok, elak herot */L.classList.toggle('flat',flat);if(!flat){const k=W+'x'+H;if(mapI._k!==k){mapI._k=k;mapI.setAttribute('width',W);mapI.setAttribute('height',H);mapI.setAttribute('href',mapURL(Math.max(8,Math.round(W/4)),Math.max(8,Math.round(H/4))));dm.setAttribute('scale',Math.round(H*.55))}}}
+ function rectOf(el){if(!el||!el.isConnected)return null;let t=el,card=false;if(el.id==='show'||el.closest('.cc')){t=document.querySelector('#ring .cc.on');card=true}if(!t)return null;const r=t.getBoundingClientRect();if(!r.width||!r.height)return null;return {x:r.left,y:r.top,w:r.width,h:r.height,card,fl:t.matches('input,textarea,select')}}
+ function put(r,mv){const pad=r.card?0:5,W=Math.round(r.w+pad*2),H=Math.round(r.h+pad*2);L.classList.toggle('mv',!!mv);L.style.width=W+'px';L.style.height=H+'px';L.style.transform=`translate(${(r.x-pad).toFixed(1)}px,${(r.y-pad).toFixed(1)}px)`;
+  const flat=H>80||!!r.fl; /* kanta besar (dari/ke kad): kaca biasa tanpa bengkok, elak herot */L.classList.toggle('flat',flat);if(!flat){const k=W+'x'+H;if(mapI._k!==k){mapI._k=k;mapI.setAttribute('width',W);mapI.setAttribute('height',H);dm.setAttribute('scale',Math.round(H*.55));
+   /* semasa meluncur: regang peta sedia ada (murah). Peta tepat dilukis sekali bila sampai — elak tersentak di TV */
+   if(!mv||!mapI.getAttribute('href'))mapI.setAttribute('href',mapURL(Math.max(8,Math.round(W/4)),Math.max(8,Math.round(H/4))))}}}
+ /* luncuran: saiz kanta tetap (saiz destinasi), hanya transform translate+scale setiap frame — tiada layout, licin di TV */
+ function base(to){const W=Math.round(to.w+10),H=Math.round(to.h+10);put({...to,card:false},true);L.style.transformOrigin='0 0';return {W,H}}
+ function putMv(r,b){L.style.transform=`translate(${(r.x-5).toFixed(1)}px,${(r.y-5).toFixed(1)}px) scale(${((r.w+10)/b.W).toFixed(4)},${((r.h+10)/b.H).toFixed(4)})`}
  function arrive(to,red){cur=to;const sh=$('show');sh.classList.toggle('lensc',!!to.card&&!red);if(to.card&&!red)L.classList.remove('on');if(red)setTimeout(()=>{if(L.classList.contains('red'))L.classList.remove('on','red')},500)}
  function trip(el,red){init();redA=null;const to=rectOf(el);if(!to)return;tgt=el;cancelAnimationFrame(raf);L.classList.toggle('red',!!red);$('show').classList.remove('lensc');
   const from=cur&&L.classList.contains('on')||cur&&cur.card?cur:to;L.classList.add('on');
   if(reduce.matches||from===to){put(to);arrive(to,red);return}
   const t0=performance.now(),D=480,ease=t=>1-Math.pow(1-t,4); /* lembut, tanpa lantunan */
-  const step=n=>{const k=Math.min(1,(n-t0)/D),e=ease(k),m=(a,b)=>a+(b-a)*e;put({x:m(from.x,to.x),y:m(from.y,to.y),w:Math.max(8,m(from.w,to.w)),h:Math.max(8,m(from.h,to.h)),card:false});
+  const B=base(to);putMv(from,B);
+  const step=n=>{const k=Math.min(1,(n-t0)/D),e=ease(k),m=(a,b)=>a+(b-a)*e;putMv({x:m(from.x,to.x),y:m(from.y,to.y),w:Math.max(8,m(from.w,to.w)),h:Math.max(8,m(from.h,to.h))},B);
    if(k<1)raf=requestAnimationFrame(step);else{raf=0;put(to);arrive(to,red)}};raf=requestAnimationFrame(step)}
  function hide(){redA=null;if(L)L.classList.remove('on','red');$('show').classList.remove('lensc');cur=null;tgt=null;cancelAnimationFrame(raf);raf=0}
- addEventListener('keydown',e=>{if(SH.mode!=='show'||DEV==='phone'||!/^Arrow/.test(e.key))return;last=Date.now();
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=document.activeElement;if(a&&$('show').contains(a))trip(a,false)}))},true);
- addEventListener('pointerdown',()=>{last=0;hide()},true);
+ /* semua skrin (TV, web, tablet): kanta ikut fokus remote/keyboard. Phone guna sentuhan, tiada kanta */
+ const OKS='button,a[href],summary,label,input,select,textarea,[role=button],[role=tab],[role=option],[role=radio],[role=checkbox],[role=menuitem],[role=link],[tabindex]';
+ const NOS='section,main,header,nav,dialog,[role=dialog],[role=group],[role=list],#matx,.scene,.tvd,.view,.frame,body,html';
+ const okEl=a=>{if(!a||a===document.body||!a.isConnected)return false;if(a.id==='show'||a.closest('#show .cc'))return SH.mode==='show';if(a.matches('input[type=checkbox],input[type=radio]'))a=a.closest('label')||a;
+  if(!a.matches(OKS)||a.matches(NOS))return false;const r=a.getBoundingClientRect();return r.width>0&&r.height>0&&r.width*r.height<innerWidth*innerHeight*.25};
+ const elOf=a=>a&&a.matches&&a.matches('input[type=checkbox],input[type=radio]')?(a.closest('label')||a):a;
+ let kb=DEV==='tv';
+ const mxOpen=()=>{const m=document.getElementById('matx');return m&&!m.hidden&&window.MYRMaterial&&MYRMaterial.vf};
+ const focusEl=()=>mxOpen()?MYRMaterial.vf():document.activeElement;
+ /* skrin Material tangkap keydown sendiri: guna keyup untuk tahu remote/keyboard sedang dipakai */
+ addEventListener('keyup',e=>{if(DEV!=='phone'&&/^(Arrow|Tab$|Enter$)/.test(e.key)&&mxOpen()){kb=true;last=Date.now()}},true);
+ addEventListener('keydown',e=>{if(DEV==='phone'||!/^(Arrow|Tab$|Enter$| $|Escape$|Backspace$)/.test(e.key))return;kb=true;last=Date.now();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=focusEl();if(okEl(a))trip(elOf(a),false);else hide()}))},true);
+ addEventListener('pointerdown',()=>{last=0;kb=DEV==='tv';hide()},true);
  addEventListener('resize',()=>{if(tgt&&!raf){const r=rectOf(tgt);if(r){cur=r;if(!r.card)put(r)}}});
- setInterval(()=>{if(!L&&SH.mode!=='show')return;if(SH.mode!=='show'){if(L&&(cur||L.classList.contains('on')))hide();return}
-  const sh=$('show'),active=last&&Date.now()-last<5000;
-  if(last&&!active){last=0;hide()}
-  /* kanta ikut butang kalau ia beralih (pill bertukar halaman, kad berpusing) */
-  if(active&&tgt&&!raf&&cur){const r=rectOf(tgt);if(r&&(Math.abs(r.x-cur.x)>1||Math.abs(r.y-cur.y)>1||Math.abs(r.w-cur.w)>1)){cur=r;if(!r.card)put(r)}}
-  if(!active&&!redA&&SH.anim&&SH.anim.io&&SH.auto&&DEV!=='phone')redGo(SH.anim)},150);
+ /* senarai yang boleh skrol (Settings, Material, baris pilihan): kanta ikut serta-merta */
+ addEventListener('scroll',()=>{if(tgt&&!raf&&cur){const r=rectOf(tgt);if(r){cur=r;if(!r.card)put(r)}else hide()}},{capture:true,passive:true});
+ setInterval(()=>{if(DEV==='phone')return;const show=SH.mode==='show'&&!mxOpen(),a=focusEl();if(!L){if(kb&&!show&&okEl(a))trip(elOf(a),false);return}
+  /* skrin karusel: hilang lepas 5 saat tak tekan (idle). Skrin lain: kekal selagi guna remote/keyboard */
+  const active=show?(last&&Date.now()-last<5000):kb;
+  if(show&&last&&!active){last=0;hide()}
+  if(active&&!raf){
+   if(okEl(a)){const el=elOf(a);if(el!==tgt||!tgt.isConnected)trip(el,false)
+    else if(cur){const r=rectOf(tgt);if(r&&(Math.abs(r.x-cur.x)>1||Math.abs(r.y-cur.y)>1||Math.abs(r.w-cur.w)>1||Math.abs(r.h-cur.h)>1)){cur=r;if(!r.card)put(r)}}}
+   else if(tgt&&L.classList.contains('on')&&!L.classList.contains('red'))hide()}
+  if(show&&!active&&!redA&&SH.anim&&SH.anim.io&&SH.auto)redGo(SH.anim)},150);
  /* idle: kanta merah meluncur seiring kad berpusing, dengan lengkung masa yang sama macam karusel */
  let redA=null;const pillOf=a=>{const n=SH.cards.length;if(!n)return null;const c=SH.cards[((Math.round(a/SH.step))%n+n)%n];return c?$('sstyles').querySelector(`[data-ss="${c.si}"]`):null};
  function redGo(A){init();redA=A;tgt=null;cancelAnimationFrame(raf);raf=0;const fp=pillOf(A.from),tp=pillOf(A.to);let fr=rectOf(fp)||rectOf(tp);if(!fr){redA=null;return}
   $('show').classList.remove('lensc');L.classList.add('on','red');
-  const step=()=>{if(redA!==A)return;if(SH.anim!==A||SH.mode!=='show'||(last&&Date.now()-last<5000)){redA=null;if(!(last&&Date.now()-last<5000)){const tr=rectOf(tp);if(tr)put(tr);setTimeout(()=>{if(!redA&&L.classList.contains('red'))L.classList.remove('on','red')},350)}return}
+  let B=null;
+  const step=()=>{if(redA!==A)return;if(SH.anim!==A||SH.mode!=='show'||(last&&Date.now()-last<5000)){redA=null;if(!(last&&Date.now()-last<5000)){const tr=rectOf(tp);if(tr)put(tr,false);setTimeout(()=>{if(!redA&&L.classList.contains('red'))L.classList.remove('on','red')},350)}return}
    const k=Math.min(1,(performance.now()-A.t0)/A.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,tr=rectOf(tp)||fr,m=(a,b)=>a+(b-a)*e;
-   put({x:m(fr.x,tr.x),y:m(fr.y,tr.y),w:m(fr.w,tr.w),h:m(fr.h,tr.h),card:false});cur={...tr,card:false};requestAnimationFrame(step)};
+   if(!B||B.t!==tr.w)B={...base(tr),t:tr.w};putMv({x:m(fr.x,tr.x),y:m(fr.y,tr.y),w:m(fr.w,tr.w),h:m(fr.h,tr.h)},B);cur={...tr,card:false};requestAnimationFrame(step)};
   requestAnimationFrame(step)}
 }
 /* panel material (kiri) dan QR (kanan): tinggi disamakan supaya atas dan bawah sebaris */
