@@ -51,6 +51,29 @@ Nota keselamatan: fail `android/app/myr.keystore` ialah kunci tandatangan APK. K
 - **Android (Chrome):** buka link app → menu ⋮ → **Install app**.
 - **iPhone (Safari):** buka link app → butang Share → **Add to Home Screen**.
 
+## Paparan ikut peranti (auto)
+
+App kesan sendiri jenis peranti. Boleh paksa dalam Settings → Sambungan → "Jenis peranti ni".
+
+| Peranti | Apa keluar |
+|---|---|
+| **TV** | Karusel + QR dengan arahan scan. Tekan gambar: kiri kabinet, kanan keterangan (spesifikasi, kelebihan material, QR). Tekan ▶ atau butang **Ubah warna & material** untuk tukar material, warna dan handle; gambar kiri berubah terus. Back atau **Siap** balik ke keterangan, dan QR bawa pilihan tu ke telefon customer. Pilihan reset bila tukar design, balik ke koleksi atau 90 saat tiada orang guna. Tiada brochure PDF di TV. Settings cuma ada Paparan TV dan Sambungan. Lagu latar main di TV sahaja. |
+| **Phone** | Terus buka katalog (tiada karusel). Tekan material: helaian detail besar keluar dari bawah. |
+| **Web (PC / tablet)** | Karusel sebagai pintu masuk, kemudian katalog dua lajur. Tekan material: panel detail besar di tengah. |
+
+Dalam Settings → Material (phone dan web), tekan nama material untuk buka editor besar di depan.
+
+**Lagu latar (TV sahaja, bunyi sahaja):** Settings → Paparan TV → Lagu latar → **Upload lagu MP3**, kemudian Simpan. Atau letak fail bernama `lagu.mp3` dalam folder app dan hantar dengan `katalog.bat`. Lagu terus main bila app APK dibuka di TV dan ulang tanpa henti. Tiada apa keluar di skrin. Link YouTube tak boleh main senyap, jadi guna MP3.
+
+## Cara app kenal TV
+
+1. **APK baru:** app tanya Android sendiri sama ada peranti tu TV (mod TV atau Android TV / Leanback). Kalau ya, app terus guna paparan TV.
+2. **APK lama:** kalau app dibuka dalam APK dan skrin melintang yang besar (bukan telefon), app anggap TV. Tablet yang buka APK secara melintang pun akan jadi TV; tukar di Settings kalau tak mahu.
+3. **Nama TV atau TV box:** app kenal terus Android TV, Google TV, Samsung (Tizen), LG (webOS), Sony BRAVIA, Sharp AQUOS, Panasonic VIERA, Hisense VIDAA, Xiaomi Mi Box / Mi TV / TV stick, Chromecast, Fire TV, Astro Ulti Box, unifi TV, Coocaa, Skyworth, Changhong, Devant, dan TV box Android biasa (X96, H96, T95, MXQ, TX3).
+4. **Jenama TV popular** (Toshiba, TCL, Philips, Haier, Sharp, Panasonic, Hisense, Sony, Samsung, LG, Xiaomi, Realme, Acer, Polytron, Prism, Nokia, Pensonic, Akira, iSonic): dikira TV bila skrin besar melintang dan bukan tablet.
+5. **Lain-lain:** Android tanpa "Mobile" dan tanpa skrin sentuh.
+6. **Paksa sendiri (paling pasti):** Settings → Sambungan → **Jenis peranti ni** → *TV showroom*, kemudian Simpan. Disimpan dalam TV tu sahaja.
+
 ## Mod paparan showroom (TV)
 
 App dibuka dengan karusel 3D latar hitam. Kad gambar kabinet berputar sendiri.
@@ -61,6 +84,7 @@ App dibuka dengan karusel 3D latar hitam. Kad gambar kabinet berputar sendiri.
 - **Butang Koleksi** (kiri atas) atau butang back: kad flip balik ke karusel.
 - Kalau tak disentuh selama 15 saat, karusel berputar sendiri semula. Kalau configurator dibiar 3 minit, app kembali ke karusel.
 - **Remote TV:** ◀ ▶ tukar kad, ▲ ▼ tukar gaya, OK buka kad, Back kembali.
+- **Remote di detail TV:** ▶ ubah warna & material, ▲ ▼ design lain, Back kembali ke koleksi. Semasa ubah: ▲ ▼ pilih baris, ◀ ▶ tukar pilihan, OK atau Back siap.
 - Kad guna gambar projek sebenar yang diupload. Design yang belum ada gambar guna lukisan.
 
 Cara pasang di TV showroom:
@@ -109,6 +133,25 @@ Settings → Warna. Tekan petak warna untuk upload gambar swatch dari buku sampe
 2. Tick **Ada harga** kalau nak letak harga, kemudian isi jumlah dan nota.
 3. Tekan **Jana brochure**, kemudian pilih **Muat turun HTML** atau **Cetak / simpan PDF**.
 
+## Tab Material
+
+Butang **Material** ada di sebelah Kabinet dapur, Wardrobe dan Kabinet TV, di TV, telefon dan web. Tab ni tunjuk material sahaja, tanpa gambar kabinet:
+
+- Lapisan papan yang dipecahkan (explode view), dengan nama setiap lapisan
+- Badge air (contohnya "Tahan lembap harian" dan "Tak kalis banjir"; Aluminium: "Kalis air dan banjir")
+- Sehingga 6 kelebihan, dan markah Tahan air harian, Tahan lasak, Pilihan corak, Harga jimat
+
+Remote TV:
+
+| Butang | Fungsi |
+|---|---|
+| ◀ ▶ | Tukar material |
+| ▲ ▼ | Tengok setiap lapisan (▲ di atas sekali: pergi ke tab) |
+| OK | Rapat / pecah lapisan |
+| Back | Buang pilihan lapisan, tekan lagi untuk keluar |
+
+Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`MATS`, `MOIST`, `EXTRA`). Gambar sebenar untuk lapisan boleh ditambah dalam `PH` (contoh `'hpl-2':'https://...'`). Lapisan tanpa gambar tak tunjuk kotak gambar.
+
 ## Fail dalam repo
 
 | Fail | Guna untuk |
@@ -116,9 +159,87 @@ Settings → Warna. Tekan petak warna untuk upload gambar swatch dari buku sampe
 | `index.html`, `styles.css`, `app.js` | Rupa dan fungsi app |
 | `data.js` | Nilai asal: gaya, design, material, warna, handle, item. Juga `CONFIG.api` (URL Google). |
 | `lib/qrcode.js` | Library QR (MIT) |
+| `lib/material.js` | Tab Material: data material dan paparan lapisan |
 | `draw.js` | Lukisan kabinet yang berubah ikut material, warna dan handle |
 | `android/` | Projek app Android (APK) yang buka web app |
 | `google/Code.gs` | Kod untuk Google Apps Script (Settings bersama + gambar Drive) |
 | `.github/workflows/pages.yml` | Terbit web setiap kali ada push |
 | `.github/workflows/build-apk.yml` | Bina APK dan letak dalam Releases |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Bahagian PWA (install dan offline) |
+
+### Gambar Material
+- `lib/img/mat/` gambar anatomi (pecahan lapisan) setiap material. Tukar fail dengan nama sama untuk kemas kini.
+- `lib/img/prof/` gambar profil pintu (`nama.webp` besar, `nama-s.webp` kecil).
+- Kedudukan titik merah pada gambar diset dalam `lib/material.js` (dua nombor terakhir setiap lapisan, 0–1).
+
+### Model 3D Material
+- `lib/mat3d.js` bina model 3D setiap material ikut gambar anatomi (pelan asal). Guna `lib/three.min.js` (three.js r149, lesen MIT dalam `lib/three-LICENSE.txt`), dimuat hanya bila tab Material dibuka.
+- Kalau peranti tiada WebGL, tab Material tunjuk gambar anatomi dalam `lib/img/mat/` sebagai ganti.
+- Kad bawah ialah dek bertindih: kad pilihan besar di depan, kad lain bertindih di belakang dan berpusing tanpa hujung.
+- Pilih profil atau warna: model 3D rapat jadi satu panel dan warna kemasan bertukar perlahan ke pilihan. Warna dalam `COLS` (lib/material.js) ialah contoh sahaja, bukan senarai stok.
+- Shaker HDF: teras HDF HMR hijau satu keping dengan poket Shaker, lapisan cat putih dan primer (terpotong serong bila pecah supaya nampak teras), dan engsel tersembunyi.
+- Shaker Aluminium: 4 batang bingkai aluminium potong serong, siku L dengan skru di 4 bucu, jalur getah EPDM, panel tengah ACP beralur, dan engsel.
+- Dek kad besar bila sedang pilih (anak panah kiri/kanan, tetikus di atas dek). Tekan OK atau klik kad: dek turun dan mengecil supaya model 3D jadi tumpuan.
+- Fokus semua butang (menu atas, configurator, detail TV, Settings, Material) guna gaya "kanta kaca cecair": butang membesar macam di bawah kanta cembung. Saiz ikut butang: kecil lebih besar, kad besar sikit sahaja. Kodnya di hujung app.js (kelas .lz).
+- Settings di TV ringkas: Paparan TV (masa carousel, saiz kad, lagu on/off, kuat bunyi) dan Sambungan (URL, PIN, jenis peranti). Tambah material, gambar, detail, upload lagu dan nama sales hanya dari telefon, tablet atau web.
+- Kalau tiada sentuhan/butang: 4 saat model pecah semula (explode), kemudian 6 saat (bar merah pada kad) baru gerak ke material seterusnya, dan berulang setiap 6 saat. Masa diubah di `AUTO_WAIT` dan `AUTO_EACH`.
+- Dek material kini kipas melengkung: kad potret bergambar penuh, kad tengah ada kanta kaca. Kad berjarak (tidak bertindih), lengkung landai; jarak dan lengkung dalam `place()` lib/material.js (R, TH, push), saiz kad `--cw` dalam styles.css.
+
+### Carousel utama
+- Kad tengah jadi kaca cembung (rim terang, pantulan, gambar sedikit membesar) bila dipilih dengan anak panah atau remote, termasuk bila fokus turun ke panel material atau pil gaya. Hilang bila guna tetikus/sentuh.
+- Panel material (kiri bawah): material pintu design di tengah. ▼ dari kad untuk fokus, OK buka lapisan dalaman di tab Material.
+- Panel QR (kanan bawah) dan panel material guna gaya kaca cembung. QR dikira sejurus selepas kad berhenti, dan disimpan, supaya pusingan lebih ringan.
+
+### Settings
+- Tab disusun: Design, Material, Warna, Handle, Item tambahan | Syarikat, Paparan TV | Sambungan.
+- Pil status di atas menunjukkan keadaan sambungan; butang "Isi PIN"/"Sambung" terus ke ruangan yang perlu diisi. Tab tidak keluar dari tetingkap Settings.
+
+### Laju buka (semua platform)
+- `sw.js` hidang app terus dari simpanan peranti (tidak tunggu internet). Buka kali kedua dan seterusnya: lebih kurang 0.1 saat.
+- Bila katalog diterbitkan, GitHub tukar nama simpanan dalam `sw.js`. Versi baru dimuat turun di belakang tabir dan app muat semula sendiri bila selamat: dalam 8 saat pertama selepas buka, atau bila skrin utama sedang rehat.
+- Fon Inter dimuat tanpa menyekat paparan pertama. Gambar Google Drive dan fon disimpan berasingan dan tidak dibuang bila versi bertukar.
+- Tanpa internet app tetap boleh dibuka (termasuk pautan QR yang pernah dibuka).
+- Pil gaya (bawah): 4 sahaja, gelung tanpa hujung (selepas gaya terakhir terus ke yang pertama). Remote: → pada pil terakhir gelongsor satu gaya; anak panah ‹ › untuk tetikus/sentuh. Pil aktif kaca cembung merah, yang lain kaca gelap. Bilangan per halaman: `SSN` dalam app.js.
+- Fokus remote/kekunci: cincin putih tebal + cahaya di luar kaca (kelas .lz, kad tengah karusel, kad dek material, profil/warna). Kaca biasa kekal halus, jadi fokus jelas. Pil merah = gaya aktif; cincin putih = tempat fokus sekarang. Bila fokus turun ke panel/pil, kad tengah malap sedikit.
+- Panel material (kiri) dan QR (kanan) duduk sama aras: dasar, jarak tepi dan tinggi disamakan (`panEq` dalam app.js), di atas baris pil.
+- Bar kategori dalam halaman Material dipin tepat di tempat bar skrin utama (`pinCats` dalam lib/material.js), jadi tidak bergerak bila Material dibuka.
+- Bar kategori: tab aktif = kaca cembung lut sinar (tulisan putih); tab yang difokus = kaca cembung putih (tulisan hitam) dengan cincin putih.
+- Material 3D: pilih warna atau profil → model rapat, kamera dekat (lebih besar), label dan anak panah pudar, dek turun. 4 saat tanpa tekan apa-apa → kembali ke paparan pecah asal dengan label. Kadar zum: `1.35` dalam `frame()` lib/material.js.
+- Kawasan kosong dek kad tidak lagi menghalang klik pada butang warna/profil.
+- Pulih sendiri: `sw.js` muat turun fail versi baru dengan alamat unik (`?v=`) supaya semua fail sepadan. Kalau skrip gagal semasa buka, `index.html` buang simpanan app dan muat semula sekali.
+- Material: dek kad kini "rak sampel" — satu baris lurus, jubin tepi gambar material sahaja, jubin tengah besar dengan nama di bawah (`#mx-cap`). Kipas lama masih ada: buang kelas `strip` dalam lib/material.js untuk guna semula.
+- D-pad Material ikut susun atur skrin: dek (◀ ▶ tukar material) · ▲ ke warna & profil (kanan) · ◀ dari item pertama ke lapisan (kiri) · ▶ dari lapisan balik ke warna · ▼ balik ke dek · ▲ dari atas ke menu · Back balik ke dek, kemudian keluar.
+- 3D HPL ikut anatomi HPL Blockboard: HPL atas, gam, teras 7 jalur kayu solid (cincin kayu di hujung, garis gam di antara), HPL pengimbang, tepi ABS. Lapisan MDF/crossband dibuang.
+- 3D warna lebih tepat: tanpa tone mapping ACES (warna tak pudar/berubah), lapisan pelindung melamine hampir jernih, tepi ABS ikut warna pilihan, kaca ikut warna sebenar.
+- 3D profil lebih jelas: cahaya utama serong dari kiri atas + bayang lembut, jadi alur Shaker, Bead, Reeded, X-panel dan Raised nampak timbul.
+- TV (skrin rendah ≤600px): halaman Material kini papar detail penuh di sebelah 3D — kelebihan ✓ (3 teratas), bar penilaian (Tahan air, Tahan lasak, Pilihan corak, Harga jimat), penerangan setiap lapisan (1 baris), profil dan contoh warna; semua muat di atas Rak sampel.
+- Settings > Material > Ubah kini sambung ke halaman 3D Material (tab Material & "Lihat lapisan dalaman") dan panel Material di karusel: nama, kalis banjir, kelebihan, bar penilaian ikut Settings. Bahagian baru "Paparan 3D Material": Teras / papan dan Lapisan 3D ("Tajuk: penerangan", satu baris satu lapisan). Kosong = teks asal. Material dipadankan ikut kunci atau nama sama (cth. Kaca 4G).
+- Contoh warna di halaman 3D Material kini ikut Settings > Warna, guna palet yang dipilih dalam Ubah material (Palet warna). Nama, warna asas, tanda Kayu dan gambar swatch dipakai; maksimum 8 warna (TV: satu baris).
+- Settings > Warna direka semula: palet sebagai tab (dengan titik warna + bilangan), grid petak warna besar, tekan satu warna untuk ubah nama/kod/warna/corak kayu/gambar swatch dalam panel bawah; padam minta pengesahan.
+- Material > Ubah: "Warna yang ada untuk material ni" — cip tekan buka/tutup setiap warna palet. Dipakai di konfigurator, TV dan 3D. Shaker Aluminium asal: tiada woodgrain.
+- 3D Material: gambar swatch yang di-upload dalam Settings > Warna dibalut terus ke permukaan model 3D (warna asas dipakai sementara gambar dimuat atau jika gagal).
+- Tab **Settings** (ikon gear) di bar kategori atas selepas Material — telefon, tablet dan web sahaja (TV tak berubah: tekan lama logo / M×3). Peranti tanpa PIN: dialog "Masuk Settings" minta PIN pasukan, disemak dengan Google (action `check`). PIN betul disimpan dalam peranti, lepas tu terus masuk tanpa PIN. Semua jalan masuk Settings (gear, sync, pensel ubah) melalui pintu PIN yang sama.
+- Gambar karusel lebih tajam: saiz gambar Drive ikut saiz kad sebenar × ketumpatan skrin (1000–2400 px, dulu tetap 1000).
+- Settings → Design → gambar → **Laras**: seret untuk pilih bahagian gambar, zum 100–250%, atau "Tunjuk penuh (tak potong)". Bingkai sama bentuk dengan kad karusel. Disimpan dalam `pos` (dikongsi dengan semua peranti) dan dipakai di karusel, TV dan konfigurator.
+- Material asal kini ada **Kaca 3G**, **Kaca 4G** dan **Kaca 5G** berasingan dalam Settings → Material (dulu satu "Kaca 3G / 4G / 5G"). Kalau staff dah buat material sendiri dengan nama sama (cth. Kaca 4G), yang asal tak ditambah supaya tiada dua.
+- 3D: gambar swatch dimuat dari lh3.googleusercontent.com dulu, kemudian drive.google.com/thumbnail; kalau kedua-dua gagal, warna asas dipakai. Upload gambar warna kini tandakan Settings belum disimpan.
+- Karusel pulih sendiri: kalau animasi kembali dari kad tersekat lebih 2.5 saat, app tutup paparan besar dan kembali ke karusel. Saiz kad dikira semula selepas kembali, dan auto-pusing sambung semula ~6 saat selepas kembali.
+- Karusel auto: pusing sendiri walaupun peranti setkan 'kurangkan animasi' (Windows Animation effects OFF / Android Remove animations). Lepas disentuh, auto sambung semula ~8 saat kemudian. Nilai 'Masa berhenti' yang pelik diganti 3.5 saat.
+- Gambar simpan dalam peranti: TV/web download semua gambar kad di belakang tabir (satu demi satu) dan buka dari peranti selepas itu, walaupun tanpa internet. Gambar yang dibuang dari galeri dipadam dari peranti. Status di Settings: 'Gambar dalam peranti x/y'.
+- TV susun A: kad diturunkan dan dikecilkan (kad tepi ~58% kad tengah), jalur info di bawah kad: Material | nama design (2 baris) | QR. Tiada lagi bertindih.
+- Pil gaya kekal nampak semasa karusel jalan sendiri; gaya gambar di tengah menyala merah.
+- Lagu (lagu.mp3) dan video tidak lagi melalui simpanan app (sw.js): main terus sambil muat turun, sesuai untuk fail besar.
+- TV: jalur info direndahkan (label kecil Material dan baris 'Tekan OK' dibuang) supaya kad tengah lebih besar.
+- Lagu: link kongsi Google Drive (file/d/.../view) ditukar sendiri jadi link terus fail.
+- Lagu upload disimpan di Google Drive: MYR Katalog Gambar → lagu. Bila lagu ditukar dan Simpan ditekan, lagu lama dalam folder tu dipadam sendiri (masuk Sampah Drive).
+- Susun C2 (web, tablet, TV): nama design, detail, material + graf rating dalam gambar kad tengah; tag lokasi/tarikh jadi tulisan bersih di kiri atas; bar kemajuan di atas kanan kad; QR "Imbas" di kiri bawah.
+- Pil gaya separuh atas tepi bawah gambar, sentiasa di depan; pil gaya semasa bercahaya merah lembut.
+- Tablet menegak: kad lebar 90% dengan pil di tepi bawahnya, QR di bawah.
+- Settings → TV: Masa berhenti (2–30 s), Tukar gambar dalam satu kad (2–15 s), Tunggu semua gambar dalam kad habis. Setting ni untuk semua peranti (disync).
+- Tulisan dalam gambar (nama, detail, material, graf, tag) dikecilkan supaya gambar lebih nampak.
+- Tag tarikh · tempat · material kini satu baris kecil di atas tajuk dalam kad tengah; tag di atas-kiri gambar dibuang (web/tablet/TV).
+- Lagu dari link Google Drive: guna link muat turun terus (lepas amaran fail besar), cuba link kedua kalau gagal, dan TV tunjuk mesej kalau lagu tetap tak boleh main.
+- Tulisan dalam gambar dikecilkan lagi (tajuk, detail, tag, material).
+- Gradient gelap di bawah tulisan kini ikut panjang tulisan (kiri bawah sahaja), dengan bayang halus pada tulisan supaya jelas atas gambar terang.
+- Mod TV ringan: di TV hanya kad dekat tengah muat gambar, gambar kad 1000px, tiada blur kaca dan bayang besar. Memori gambar turun dari ~370MB ke puluhan MB supaya karusel tak lag.
+- Kanta kaca cembung di skrin karusel: fokus remote/keyboard jadi kanta yang meluncur (tulisan nampak membesar), kekal saiz sama bila berhenti, hilang lepas 5 saat; kanta merah meluncur seiring kad berpusing; menu atas pilihan putih padu; gambar dalam kad bertukar dengan zoom lembut.

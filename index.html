@@ -13,8 +13,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>/* pulih sendiri: kalau skrip gagal semasa buka (fail versi lama/baru bercampur), buang simpanan app dan muat semula sekali */
+(function(){var t=Date.now();addEventListener('error',function(e){if(!(e instanceof ErrorEvent)||Date.now()-t>15000||!('caches' in window))return;try{if(sessionStorage.getItem('myr-heal'))return;sessionStorage.setItem('myr-heal','1')}catch(x){return}
+caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!=='myr-img'&&n!=='myr-font'}).map(function(n){return caches.delete(n)}))}).then(function(){location.reload()})})})();</script>
 <link rel="stylesheet" href="styles.css">
+<!-- Fon dimuat tanpa menyekat paparan pertama (app terus keluar, fon tukar bila sampai) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 </head>
 <body class="mode-show">
 <section class="show" id="show" aria-label="Koleksi MYR" tabindex="-1">
@@ -27,10 +32,12 @@
  <div class="stt"><h1 id="sh1">Koleksi kabinet dapur</h1><p id="sh2">Rekaan MYR Furniture, Kota Bharu</p></div>
  <div class="scene" id="scene"><div class="ring" id="ring"></div></div>
  <div class="snow"><b id="snm"></b><span id="sns"></span><i class="sbar" aria-hidden="true"><i id="sbar"></i></i></div>
+ <button class="smat" id="smat" type="button" hidden></button>
  <div class="sstyles sui" id="sstyles"></div>
  <p class="shint" id="shint">Sentuh skrin untuk mula</p>
- <div class="sqr" id="sqr" aria-label="Kod QR design di tengah"><div class="sqrc" id="sqrc"></div><span>Scan untuk tengok<br>di telefon anda</span></div>
+ <div class="sqr" id="sqr" aria-label="Kod QR design di tengah"><div class="sqrc" id="sqrc"></div><div class="sqrt"><b>Imbas</b><small>Tengok design ni di telefon anda</small></div></div>
 </section>
+<section class="tvd" id="tvd" role="dialog" aria-modal="true" aria-labelledby="tvdt" tabindex="-1" hidden></section>
 <section class="view" id="view" hidden></section>
 <div class="flip" id="flip" hidden><div class="fi"><div class="ff" id="ff"></div><div class="fb"><div class="fbl">MYR<i></i></div></div></div></div>
 <div class="frame">
@@ -54,11 +61,12 @@
 
 <div class="dock"><div><b id="dt"></b><span id="ds"></span></div><button class="cta" data-bro>Brochure</button></div>
 <input type="file" id="up" accept="image/*,video/*" multiple hidden>
+<div class="music" id="music" aria-label="Lagu latar" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <div class="sheet set" id="setdlg" role="dialog" aria-modal="true" aria-labelledby="sett" hidden>
  <div class="setwrap">
-  <div class="sethd"><h2 id="sett">Settings</h2><span class="mut" id="setst"></span><button class="btn ghost" data-close>Tutup</button><button class="btn dark" id="setsave">Simpan</button></div>
+  <div class="sethd"><h2 id="sett">Settings</h2><span class="setst" id="setst" role="status"></span><button class="btn ghost" data-close>Tutup</button><button class="btn dark" id="setsave">Simpan</button></div>
   <nav class="settabs" id="settabs"></nav>
   <div class="setbody" id="setbody"></div>
  </div>
@@ -84,6 +92,8 @@
  <div class="broscroll"><div id="bro"></div></div>
 </div>
 
+<div class="sheet msh" id="matdlg" role="dialog" aria-modal="true" aria-labelledby="mdt" hidden><div class="mbox" id="mbox"></div></div>
+
 <div class="gal" id="gal" role="dialog" aria-modal="true" aria-label="Gambar projek" hidden>
  <div class="gtop"><span id="gc"></span><b id="gn"></b><button class="gx" id="gdel" aria-label="Padam gambar ini" title="Padam gambar">🗑</button><button class="gx" id="gx" aria-label="Tutup">✕</button></div>
  <div class="track" id="track"></div>
@@ -95,6 +105,8 @@
 <script src="lib/qrcode.js"></script>
 <script src="data.js"></script>
 <script src="draw.js"></script>
+<section class="matx" id="matx" tabindex="-1" hidden aria-label="Material"></section>
 <script src="app.js"></script>
+<script src="lib/material.js"></script>
 </body>
 </html>
