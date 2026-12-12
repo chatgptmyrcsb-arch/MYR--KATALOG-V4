@@ -133,6 +133,16 @@ Settings → Warna. Tekan petak warna untuk upload gambar swatch dari buku sampe
 2. Tick **Ada harga** kalau nak letak harga, kemudian isi jumlah dan nota.
 3. Tekan **Jana brochure**, kemudian pilih **Muat turun HTML** atau **Cetak / simpan PDF**.
 
+## Warna, saiz tulisan dan jarak
+
+Nilai asas ada dalam `:root` di `styles.css`. Guna nama ini bila tambah gaya baru:
+
+- Warna teks: `--ink` (utama), `--ink2` (kedua), `--mut` (keterangan), `--redt` (tulisan merah atas latar gelap). `--red` kekal untuk butang dan latar.
+- Saiz tulisan paling kecil ialah 12px (TV 13px untuk teks biasa). Ada sedikit 11px dalam CSS lama yang tidak kelihatan pada skrin yang diuji.
+- Saiz yang dipakai: 12, 13, 14, 15, 16, 18, 20, 22px dan ke atas.
+- Jarak (gap/padding): 2, 4, 8, 12, 16, 24, 32px. Jarak 6 dan 10px masih ada di beberapa tempat.
+- Bucu (radius): 4, 8, 14, 22, 999px.
+
 ## Tab Material
 
 Butang **Material** ada di sebelah Kabinet dapur, Wardrobe dan Kabinet TV, di TV, telefon dan web. Tab ni tunjuk material sahaja, tanpa gambar kabinet:

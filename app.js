@@ -24,7 +24,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='12 Dis · Kanta semua skrin';
+const APPV='12 Dis · Audit warna & tulisan';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -128,7 +128,9 @@ function render(){
  if(VIEW){renderView();return}
  fix();const{C,y,e,ms}=cur(),m=M[st.mat],o=opts(),hm=hdMain();
  const total=C.s.reduce((a,x)=>a+x.ex.length,0);
- $('cats').innerHTML=CATS.map(k=>`<button aria-pressed="${k===st.cat}" data-cat="${k}">${S[k].n}</button>`).join('');
+ /* phone: label pendek (Dapur, Wardrobe, TV) supaya tak pecah dua baris, sama macam skrin Material */
+ const catN=k=>{const n=S[k].n;if(DEV!=='phone')return n;const t=n.replace(/^Kabinet\s+/i,'');return t.charAt(0).toUpperCase()+t.slice(1)};
+ $('cats').innerHTML=CATS.map(k=>`<button aria-pressed="${k===st.cat}" data-cat="${k}" aria-label="${esc(S[k].n)}">${esc(catN(k))}</button>`).join('');
  const pn=isShk(st.mat)?` · ${PR[st.prof].n}`:'';
  $('dt').textContent=e.n;$('ds').textContent=`${m.n} · ${colName()} · ${hNames()}`;
  const bad=k=>st.flood&&!M[k].banjir;
@@ -873,7 +875,7 @@ function sizeRing(){
   /* tablet menegak: kad lebar + pil ikut tepi bawah kad, blok di tengah ruang, QR di bawah */
   const port=H>W*1.1;sc0.classList.toggle('port',port);
   if(port){const q=$('sqr'),qh=q&&q.offsetHeight?q.offsetHeight:150,pH=ss?Math.max(ss.getBoundingClientRect().height,30):34;
-   const lim=H-qh-28-pH/2;w=W*.9;h=w*.8;if(h>lim-top){h=lim-top;w=Math.min(W*.9,h/.6)}
+   const lim=H-qh-28-pH/2;w=W*.92;h=w*1.1;if(h>lim-top){h=lim-top;w=Math.min(W*.92,h/.6)} /* tablet menegak: kad lebih tinggi, penuhkan ruang */
    const ct=Math.round(top+(lim-top-h)/2);SH.w=Math.round(w);SH.h=Math.round(h);
    sc0.style.setProperty('--top',ct+'px');sc0.style.setProperty('--sspb',Math.round(H-(ct+SH.h)-pH/2)+'px')}
   else sc0.style.removeProperty('--sspb');
