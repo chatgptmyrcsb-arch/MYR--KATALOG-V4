@@ -65,6 +65,8 @@ Rupa baru: kad kaca, tekan kad dan ia membesar jadi panel gambar sebenar. Karuse
 - **Panel design** tunjuk terus kotak material: nama, teras papan, kalis banjir atau tidak, graf 4 bar dan 2 kelebihan. Butang **Lapisan material ›** (TV) atau **Lapisan** (phone/web) tukar panel ke senarai lapisan; Back balik ke design.
 - **TV tiada butang "Ubah warna & material".** Customer imbas QR dalam panel untuk ubah warna di phone.
 - **Back di skrin utama TV:** tekan sekali keluar mesej, tekan lagi dalam 3 saat baru keluar app. App tak muat semula sendiri (versi baru) selagi ada orang guna remote; tunggu 1 minit terbiar.
+- **Latar belakang kabur** diambil sekali dari gambar design pertama dan tak bertukar ikut kad (ringan untuk TV). Kad pepejal tanpa bayang; kad sisi digelapkan dengan lapisan hitam nipis.
+- **Gambar anatomi material** dalam `lib/img/mat/`: mfc, hpl, nya, 3g, 4g, dan (baru) hdf, ply, 5g, hca, sal. Titik merah pada gambar ikut senarai lapisan dalam `lib/material.js`.
 - **Panel material** terus tunjuk graf (Tahan air, Tahan lasak, Pilihan corak, Harga jimat), kelebihan dan senarai lapisan. Di TV, ▲ ▼ skrol panel bila isinya panjang.
 - **Baris 📍 pada kad** diambil dari tag projek design (contoh "Siap Jan 2026, Pasir Mas").
 
