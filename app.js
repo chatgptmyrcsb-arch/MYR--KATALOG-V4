@@ -24,7 +24,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='14 Dis · Video main dalam panel karusel';
+const APPV='14 Dis · QR ikut design di tengah, QR semua dalam Settings';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -658,6 +658,8 @@ function setRender(){
    ${sl('slide','Tukar gambar dalam satu kad',2,15,.5,' saat','Kalau satu design ada beberapa gambar, setiap gambar ditunjuk selama ni.')}
    <label class="ad"><input type="checkbox" data-spb="tv.allPics" ${v.allPics!==0?'checked':''}><span>Tunggu semua gambar dalam kad habis ditunjuk sebelum ke design seterusnya</span></label>
    <div class="acts"><button class="btn ghost" data-tvr>Guna tetapan asal</button></div></div>
+   <div class="ed"><div class="ch"><h2>QR semua katalog</h2></div><p class="mut" style="margin:0 0 10px;font-size:13px">QR di skrin utama hanya buka design yang di tengah. Tunjuk QR ni bila customer nak tengok semua design.</p>
+   <div class="acts" style="justify-content:flex-start"><button class="btn dark" data-qrall>Tunjuk QR semua katalog</button></div></div>
    <div class="ed"><div class="ch"><h2>Lagu latar</h2><span class="mut">Main di TV sahaja, tiada apa keluar di skrin</span></div>
    <label class="ad"><input type="checkbox" data-spb="tv.musicOn" ${v.musicOn?'checked':''}><span>Main lagu di TV showroom</span></label>
    ${DEV==='tv'?`<p class="mut" style="margin:0;font-size:13px">Tukar atau upload lagu dari telefon / web (Settings → Paparan TV).</p>`:`<div class="acts" style="justify-content:flex-start"><button class="btn dark" data-upmus>Upload lagu MP3</button><span class="mut" style="font-size:13px">${/drive\.google/.test(v.music||'')?'Lagu sekarang: fail di Google Drive, folder <b>MYR Katalog Gambar → lagu</b>. Upload lagu baru = lagu lama dipadam sendiri lepas tekan Simpan.':(v.music||'')==='lagu.mp3'?'Guna fail lagu.mp3 dalam folder app.':'Guna link di bawah.'}</span></div>
@@ -712,6 +714,7 @@ $('setbody').addEventListener('change',ev=>{const t=ev.target,d=t.dataset;if(!t.
 $('setbody').addEventListener('toggle',ev=>{const t=ev.target;if(!t.matches||!t.matches('details.dd2'))return;
  if(t.open){openDD=t.dataset.dd;for(const o of $('setbody').querySelectorAll('details.dd2[open]'))if(o!==t)o.open=false}else if(openDD===t.dataset.dd)openDD=''},true);
 $('setbody').addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.hasAttribute('data-qrall')){const u=new URL(location.href);u.hash='';u.search='';if(LOCAL.sales&&LOCAL.sales.n)u.searchParams.set('s',LOCAL.sales.n);if(LOCAL.sales&&LOCAL.sales.p)u.searchParams.set('p',LOCAL.sales.p);if(DIRTY){toast('Simpan perubahan dulu, kemudian tekan semula.',3500);return}closeSheets();$('qrn').textContent='Semua katalog '+COMPANY.nama;$('qrbig').innerHTML=qrSvg(u.toString());$('qrl').textContent=u.toString();$('qrdlg').hidden=false;const x=$('qrdlg').querySelector('button');if(x)x.focus();return}
  if(d.mpos){posEdit(d.mpos,b);return}
  if(d.wpal){wpal=d.wpal;wcur=0;setRender();const f=$('setbody').querySelector(`[data-wpal="${wpal}"]`);if(f)f.focus();return}
  if(d.wpick!==undefined){wcur=+d.wpick;setRender();const f=$('setbody').querySelector(`[data-wpick="${wcur}"]`);if(f)f.focus();return}
