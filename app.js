@@ -24,7 +24,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='14 Dis · Seret gambar dengan mouse';
+const APPV='14 Dis · TV: karusel baru + graf material';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -72,7 +72,8 @@ const phHandle=h=>(G[`handle/${h.id}`]||[])[0]||(h.img?{id:h.img}:null);
 /* ---------- QR + pautan customer ---------- */
 const VIEWQ=new URLSearchParams(location.search);const VIEW=VIEWQ.get('lihat');const VMATK=VIEW?'':VIEWQ.get('material');
 /* karusel baru (cubaan): ?baru=1 hidupkan di peranti ni, ?baru=0 matikan. Disimpan dalam peranti sahaja */
-const NK=(()=>{try{const q=VIEWQ.get('baru');if(q==='1')localStorage.setItem('myr-baru','1');if(q==='0')localStorage.removeItem('myr-baru');return !VIEW&&!VMATK&&localStorage.getItem('myr-baru')==='1'}catch(er){return false}})();
+/* karusel baru: default di TV ('0' = guna yang lama); peranti lain ikut pilihan ('1') */
+const NK=(()=>{try{const q=VIEWQ.get('baru');if(q==='1')localStorage.setItem('myr-baru','1');if(q==='0')localStorage.setItem('myr-baru','0');const v=localStorage.getItem('myr-baru');return !VIEW&&!VMATK&&(v==='1'||(DEV==='tv'&&v!=='0'))}catch(er){return DEV==='tv'&&!VIEW&&!VMATK}})();
 const viewUrl=(c,y,e)=>{const u=new URL(location.href);u.hash='';u.search='';u.searchParams.set('lihat',`${c}/${y.id}/${e.key}`);if(LOCAL.sales&&LOCAL.sales.n)u.searchParams.set('s',LOCAL.sales.n);if(LOCAL.sales&&LOCAL.sales.p)u.searchParams.set('p',LOCAL.sales.p);if(!D.CONFIG.api&&LOCAL.api)u.searchParams.set('a',LOCAL.api);return u.toString()};
 const salesQ=u=>{if(LOCAL.sales&&LOCAL.sales.n)u.searchParams.set('s',LOCAL.sales.n);if(LOCAL.sales&&LOCAL.sales.p)u.searchParams.set('p',LOCAL.sales.p);if(!D.CONFIG.api&&LOCAL.api)u.searchParams.set('a',LOCAL.api);return u.toString()};
 /* link keterangan material untuk customer (?material=mel) */
@@ -749,7 +750,7 @@ function setRender(){
    <p class="mut" style="margin:0;font-size:13px">Lagu terus main bila app (APK) dibuka di TV, dan ulang tanpa henti. ${DEV==='tv'?'':'Link YouTube tak boleh main senyap, jadi guna fail MP3 (maksimum 35MB). Tekan Simpan selepas upload.'}</p></div>`;
  }
  if(stab==='co')h+=`<div class="g2">${inp('company.nama','Nama syarikat')}${inp('company.tel','No telefon syarikat')}${inp('company.alamat','Alamat showroom')}${inp('company.kilang','Alamat kilang')}</div><p class="mut">Keluar dalam brochure.</p>`;
- if(stab==='con')h+=`<p class="mut">Bahagian ni disimpan dalam ${DEV==='tv'?'TV':'peranti'} ni sahaja.${DEV==='tv'?' Tambah material, gambar dan detail dibuat dari telefon, tablet atau web.':''}</p><label class="ad"><input type="checkbox" data-nkt ${NK?'checked':''}><span>Cuba karusel baru di ${DEV==='tv'?'TV':'peranti'} ni (app dimuat semula)</span></label>${DEV==='tv'?'':`<div class="g2">${inp('local.sales.n','Nama sales (dalam brochure)')}${inp('local.sales.p','No telefon sales','01x-xxx xxxx')}</div>`}
+ if(stab==='con')h+=`<p class="mut">Bahagian ni disimpan dalam ${DEV==='tv'?'TV':'peranti'} ni sahaja.${DEV==='tv'?' Tambah material, gambar dan detail dibuat dari telefon, tablet atau web.':''}</p><label class="ad"><input type="checkbox" data-nkt ${NK?'checked':''}><span>Guna karusel baru di ${DEV==='tv'?'TV':'peranti'} ni (app dimuat semula)</span></label>${DEV==='tv'?'':`<div class="g2">${inp('local.sales.n','Nama sales (dalam brochure)')}${inp('local.sales.p','No telefon sales','01x-xxx xxxx')}</div>`}
   <div class="g2">${inp('local.api','URL sambungan Google (Web App)','https://script.google.com/macros/s/.../exec')}${inp('local.pin','PIN pasukan','','password')}</div>
   <p class="devnow">Peranti ni dikesan sebagai <b>${DEV==='tv'?'TV':DEV==='phone'?'Telefon':'Web / tablet'}</b> · Versi app <b>${APPV}</b>${PRE.total?` · Gambar dalam peranti <b>${PRE.done}/${PRE.total}</b>`:''}</p>
   <label class="fld">Jenis peranti ni<select data-sp="local.tvMode">${opt([['auto','Kesan sendiri'],['on','TV showroom (main sahaja, sorok butang ubah)'],['off','Telefon / PC (boleh ubah)']],draft.local.tvMode||'auto')}</select></label>
@@ -783,7 +784,7 @@ $('setbody').addEventListener('input',ev=>{const t=ev.target,d=t.dataset;DIRTY=t
 });
 /* remote TV: butang OK (Enter) tanda/buang tanda kotak semak dan pilihan radio */
 addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.keyCode===23)&&!e.repeat&&t&&t.matches&&t.matches('input[type=checkbox],input[type=radio]')){e.preventDefault();t.click()}},true);
-$('setbody').addEventListener('change',ev=>{const t=ev.target,d=t.dataset;if(t.matches('[data-nkt]')){try{if(t.checked)localStorage.setItem('myr-baru','1');else localStorage.removeItem('myr-baru')}catch(er){}const u=new URL(location.href);u.searchParams.delete('baru');u.hash='';try{history.replaceState(null,'',u.toString())}catch(er){}location.reload();return}if(!t.matches('[data-dcat],[data-dsty]')){DIRTY=true;markDirty()}
+$('setbody').addEventListener('change',ev=>{const t=ev.target,d=t.dataset;if(t.matches('[data-nkt]')){try{localStorage.setItem('myr-baru',t.checked?'1':'0')}catch(er){}const u=new URL(location.href);u.searchParams.delete('baru');u.hash='';try{history.replaceState(null,'',u.toString())}catch(er){}location.reload();return}if(!t.matches('[data-dcat],[data-dsty]')){DIRTY=true;markDirty()}
  if(d.spb!==undefined){setPath(draft,d.spb,t.checked?1:0);if(/^warna\./.test(d.spb))setRender();return}
  if(d.tv){if(t.checked)delete draft.hideTv[d.tv];else draft.hideTv[d.tv]=1;return}
  if(d.av){const[c,id]=d.av.split('|');const a=draft.avail[c];if(t.checked){if(!a.includes(id))a.push(id)}else draft.avail[c]=a.filter(x=>x!==id);return}
@@ -1139,7 +1140,7 @@ tvClass();syncBadge();pull();
 /* Laju buka: service worker hidang app dari simpanan. Bila versi baru diterbitkan, ia dimuat turun
    di belakang tabir; app muat semula sendiri hanya bila selamat (baru buka, atau skrin utama sedang rehat). */
 const T0=Date.now();let SWREG=null,NEWVER=false;
-const safeReload=()=>Date.now()-T0<8000||(SH.mode==='show'&&SH.idle&&$('setdlg').hidden);
+const safeReload=()=>Date.now()-T0<8000||((SH.mode==='show'&&SH.idle||SH.mode==='nk'&&window.MYRNK&&MYRNK.idle())&&$('setdlg').hidden);
 if('serviceWorker' in navigator)try{const had=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.register('sw.js').then(r=>{SWREG=r}).catch(()=>{});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;NEWVER=true;if(safeReload())location.reload()});

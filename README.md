@@ -56,12 +56,15 @@ Nota keselamatan: fail `android/app/myr.keystore` ialah kunci tandatangan APK. K
 Rupa baru: kad kaca, tekan kad dan ia membesar jadi panel gambar sebenar. Karusel lama masih asal sampai karusel baru diluluskan.
 
 - **Hidupkan:** buka link app dengan `?baru=1` di hujung (contoh `…/index.html?baru=1`). Peranti tu akan ingat.
-- **TV (APK):** Settings → Sambungan → tanda **Cuba karusel baru di TV ni**. Buang tanda untuk balik ke karusel lama.
+- **TV (APK):** karusel baru kini **default**. Untuk balik ke karusel lama: Settings → Sambungan → buang tanda **Guna karusel baru di TV ni**.
 - **Matikan:** `?baru=0`, atau buang tanda yang sama dalam Settings.
 - **Phone:** leret kad kiri/kanan, tekan kad untuk gambar penuh, bar bawah untuk Dapur, Wardrobe, TV dan Material. Butang ⚙ untuk Settings.
 - **TV / web:** ◀ ▶ tukar design, OK buka, ▼ sekali ke baris gaya, ▼ lagi ke bar kategori, ▲ naik balik, Back tutup.
 - **Gerak sendiri:** gambar dalam kad tengah bertukar ikut "Tukar gambar setiap" (semua peranti). Di TV dan web, kalau tiada orang guna 15 saat, kad bergerak ke design seterusnya ikut "Masa berhenti setiap design". Kalau "Tunggu semua gambar" hidup, kad tunggu semua gambarnya habis ditunjuk dulu.
 - **Gambar besar dalam panel:** phone leret dengan jari, PC seret dengan mouse atau tekan ‹ › atau ← →, TV tekan ◀ ▶.
+- **Panel design** tunjuk terus kotak material: nama, teras papan, kalis banjir atau tidak, graf 4 bar dan 2 kelebihan. Butang **Lapisan material ›** (TV) atau **Lapisan** (phone/web) tukar panel ke senarai lapisan; Back balik ke design.
+- **TV tiada butang "Ubah warna & material".** Customer imbas QR dalam panel untuk ubah warna di phone.
+- **Back di skrin utama TV:** tekan sekali keluar mesej, tekan lagi dalam 3 saat baru keluar app. App tak muat semula sendiri (versi baru) selagi ada orang guna remote; tunggu 1 minit terbiar.
 - **Panel material** terus tunjuk graf (Tahan air, Tahan lasak, Pilihan corak, Harga jimat), kelebihan dan senarai lapisan. Di TV, ▲ ▼ skrol panel bila isinya panjang.
 - **Baris 📍 pada kad** diambil dari tag projek design (contoh "Siap Jan 2026, Pasir Mas").
 
