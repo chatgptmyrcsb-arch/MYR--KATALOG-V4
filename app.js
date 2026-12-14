@@ -24,7 +24,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='14 Dis · Karusel baru (cubaan)';
+const APPV='14 Dis · Karusel baru: fokus & gambar gerak';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -1207,7 +1207,7 @@ addEventListener('pointerdown',()=>$('show').classList.remove('navk'),true);
  /* semua skrin (TV, web, tablet): kanta ikut fokus remote/keyboard. Phone guna sentuhan, tiada kanta */
  const OKS='button,a[href],summary,label,input,select,textarea,[role=button],[role=tab],[role=option],[role=radio],[role=checkbox],[role=menuitem],[role=link],[tabindex]';
  const NOS='section,main,header,nav,dialog,[role=dialog],[role=group],[role=list],#matx,.scene,.tvd,.view,.frame,body,html';
- const okEl=a=>{if(!a||a===document.body||!a.isConnected)return false;if(a.id==='show'||a.closest('#show .cc'))return SH.mode==='show';if(a.matches('input[type=checkbox],input[type=radio]'))a=a.closest('label')||a;
+ const okEl=a=>{if(!a||a===document.body||!a.isConnected)return false;if(a.id==='show'||a.closest('#show .cc'))return SH.mode==='show';if(a.closest('#nk'))return false;if(a.matches('input[type=checkbox],input[type=radio]'))a=a.closest('label')||a;
   if(!a.matches(OKS)||a.matches(NOS))return false;const r=a.getBoundingClientRect();return r.width>0&&r.height>0&&r.width*r.height<innerWidth*innerHeight*.25};
  const elOf=a=>a&&a.matches&&a.matches('input[type=checkbox],input[type=radio]')?(a.closest('label')||a):a;
  let kb=DEV==='tv';

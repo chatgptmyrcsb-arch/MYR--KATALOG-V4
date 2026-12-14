@@ -59,7 +59,9 @@ Rupa baru: kad kaca, tekan kad dan ia membesar jadi panel gambar sebenar. Karuse
 - **TV (APK):** Settings → Sambungan → tanda **Cuba karusel baru di TV ni**. Buang tanda untuk balik ke karusel lama.
 - **Matikan:** `?baru=0`, atau buang tanda yang sama dalam Settings.
 - **Phone:** leret kad kiri/kanan, tekan kad untuk gambar penuh, bar bawah untuk Dapur, Wardrobe, TV dan Material. Butang ⚙ untuk Settings.
-- **TV:** ◀ ▶ tukar design, OK buka, ▼ ke bar kategori, Back tutup. Kalau tiada orang guna 15 saat, kad bergerak sendiri ikut "Masa berhenti setiap design".
+- **TV / web:** ◀ ▶ tukar design, OK buka, ▼ sekali ke baris gaya, ▼ lagi ke bar kategori, ▲ naik balik, Back tutup.
+- **Gerak sendiri:** gambar dalam kad tengah bertukar ikut "Tukar gambar setiap" (semua peranti). Di TV dan web, kalau tiada orang guna 15 saat, kad bergerak ke design seterusnya ikut "Masa berhenti setiap design". Kalau "Tunggu semua gambar" hidup, kad tunggu semua gambarnya habis ditunjuk dulu.
+- **Panel material** terus tunjuk graf (Tahan air, Tahan lasak, Pilihan corak, Harga jimat), kelebihan dan senarai lapisan. Di TV, ▲ ▼ skrol panel bila isinya panjang.
 - **Baris 📍 pada kad** diambil dari tag projek design (contoh "Siap Jan 2026, Pasir Mas").
 
 ## Paparan ikut peranti (auto)

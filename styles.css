@@ -1931,6 +1931,8 @@ body:not(.mode-nk) .nk{display:none!important}
 .nkc.side{filter:brightness(.62)}
 .nkc .im{position:relative;aspect-ratio:4/3;background:#1d1e21;overflow:hidden}
 .nkc .im>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nkc .im>img.nkfade{opacity:0;transition:opacity .8s ease}.nkc .im>img.nkfade.in{opacity:1}
+.nkc .im>.n{z-index:1}
 .nkc .n{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.62);border-radius:999px;padding:4px 10px;font-size:12px;display:flex;gap:5px;align-items:center}
 .nkc .n svg{width:13px;height:13px}
 .nkart,.nkart svg{width:100%;height:100%;display:block;background:#f1eee9}
@@ -1958,18 +1960,20 @@ body:not(.mode-nk) .nk{display:none!important}
 .nkhint{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:4px;font-size:12px;font-style:normal;color:var(--mut);white-space:nowrap}
 .nkhint kbd{font:inherit;font-weight:700;color:#000;background:#fff;border-radius:6px;padding:2px 7px}
 .nk.tv .nkcount{display:none}
-.nkdock{position:absolute;left:50%;bottom:calc(2.4*var(--u));transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(30,31,35,.86);box-shadow:inset 0 0 0 1px var(--line),0 20px 40px -10px #000;max-width:96vw;z-index:4}
-.nkdock .cats,.nkdock .sty{display:flex;gap:2px;align-items:center}
-.nkdock .sty{overflow-x:auto;scrollbar-width:none;max-width:52vw}
-.nkdock .sty::-webkit-scrollbar{display:none}
+.nkdock{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(2.4*var(--u));display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(30,31,35,.86);box-shadow:inset 0 0 0 1px var(--line),0 20px 40px -10px #000;max-width:96vw;z-index:4}
+.nkdock .cats{display:flex;gap:2px;align-items:center}
+/* baris gaya: atas dock, tengah, boleh skrol bila banyak */
+.nksty{position:absolute;left:0;right:0;margin:0 auto;width:max-content;max-width:min(92vw,980px);bottom:calc(2.4*var(--u) + 68px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px;z-index:4;scroll-padding:0 40px}
+.nksty::-webkit-scrollbar{display:none}
+.nksty[hidden]{display:none}
+.nksty button{flex:none;padding:6px 14px;min-height:32px;border-radius:999px;background:rgba(30,31,35,.72);box-shadow:inset 0 0 0 1px var(--line);font-size:max(12px,calc(1.15*var(--u)));color:var(--ink2);white-space:nowrap}
+.nksty button[aria-pressed=true]{background:rgba(255,255,255,.92);color:#000;font-weight:600}
+.nksty button.kf,.nksty button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .nkdock button{padding:calc(.8*var(--u)) calc(1.6*var(--u));min-height:36px;border-radius:999px;font-size:max(13px,calc(1.3*var(--u)));color:var(--ink2);white-space:nowrap;display:flex;align-items:center;gap:6px}
 .nkdock .cats button[aria-current=true]{background:#fff;color:#000;font-weight:700}
-.nkdock .sty button{font-size:max(12px,calc(1.15*var(--u)));flex:none}
 .nkdock .cats button{flex:none}
 .nkc .pl li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nk.tv .nkdeck{top:19%;bottom:19%}
-.nkdock .sty button[aria-pressed=true]{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
-.nkdock .sep{width:1px;height:24px;background:var(--line);margin:0 4px;flex:none}
+.nk.tv .nkdeck{top:19%;bottom:24%}
 .nkdock button.kf,.nkdock button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* panel besar */
 .nkdet{position:fixed;inset:0;z-index:30;pointer-events:none}
@@ -2004,6 +2008,18 @@ body:not(.mode-nk) .nk{display:none!important}
 .nkp .row small{display:block;color:var(--mut);font-size:12px}
 .nkp .nkfb{margin-top:10px}
 .nkp .pl.big{font-size:max(14px,calc(1.35*var(--u)));gap:8px;margin-top:14px}
+.nkp h3{margin:calc(2*var(--u)) 0 0;font-size:max(13px,calc(1.2*var(--u)));font-weight:700;color:var(--ink)}
+.nkp h3+.pl.big{margin-top:8px}
+.nkbars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin-top:calc(1.8*var(--u))}
+.nkbars div{font-size:max(12px,calc(1.15*var(--u)));color:var(--mut)}
+.nkbars b{display:flex;gap:4px;margin-top:5px}
+.nkbars i{flex:1;height:6px;border-radius:4px;background:#ffffff1a}.nkbars i.f{background:var(--ink)}
+.nkly{margin:8px 0 0;padding:0;list-style:none;counter-reset:ly;display:grid;gap:8px}
+.nkly li{counter-increment:ly;display:grid;grid-template-columns:24px 1fr;column-gap:8px;font-size:max(13px,calc(1.25*var(--u)));color:var(--ink2)}
+.nkly li::before{content:counter(ly);grid-row:span 2;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink)}
+.nkly li span{color:var(--mut);font-size:12px;line-height:1.35}
+.nkp.mat{grid-template-columns:44% 1fr}
+.nkp.mat .acts{position:sticky;bottom:calc(-3*var(--u));background:linear-gradient(transparent,#17181b 30%);padding-bottom:4px}
 .nkp .acts{margin-top:auto;padding-top:18px;display:flex;gap:10px;align-items:center}
 .nkp .btn{height:max(46px,calc(4.6*var(--u)));border-radius:999px;padding:0 calc(2*var(--u));font-weight:700;font-size:max(14px,calc(1.35*var(--u)));display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
 .nkp .btn.p{background:#fff;color:#000;flex:1}
