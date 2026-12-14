@@ -21,25 +21,8 @@ caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!
 <!-- Fon dimuat tanpa menyekat paparan pertama (app terus keluar, fon tukar bila sampai) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 </head>
-<body class="mode-show">
-<section class="show" id="show" aria-label="Koleksi MYR" tabindex="-1">
- <div class="shd">
-  <div class="slogo"><b>MYR</b><span>Furniture</span></div>
-  <div class="scats sui" id="scats" role="group" aria-label="Kategori"></div>
-  <button class="inst sui" data-inst hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pasang app</button>
-  <button class="sfs sui" id="sfs" aria-label="Skrin penuh"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
- </div>
- <div class="stt"><h1 id="sh1">Koleksi kabinet dapur</h1><p id="sh2">Rekaan MYR Furniture, Kota Bharu</p></div>
- <div class="scene" id="scene"><div class="ring" id="ring"></div></div>
- <div class="snow"><b id="snm"></b><span id="sns"></span><i class="sbar" aria-hidden="true"><i id="sbar"></i></i></div>
- <button class="smat" id="smat" type="button" hidden></button>
- <div class="sstyles sui" id="sstyles"></div>
- <p class="shint" id="shint">Sentuh skrin untuk mula</p>
- <div class="sqr" id="sqr" aria-label="Kod QR design di tengah"><div class="sqrc" id="sqrc"></div><div class="sqrt"><b>Imbas</b><small>Tengok design ni di telefon anda</small></div></div>
-</section>
-<section class="tvd" id="tvd" role="dialog" aria-modal="true" aria-labelledby="tvdt" tabindex="-1" hidden></section>
+<body class="mode-nk">
 <section class="view" id="view" hidden></section>
-<div class="flip" id="flip" hidden><div class="fi"><div class="ff" id="ff"></div><div class="fb"><div class="fbl">MYR<i></i></div></div></div></div>
 <div class="frame">
  <header class="nav">
   <div class="lgw"><button class="kol" id="kol" aria-label="Kembali ke koleksi"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Koleksi</span></button><a class="logo" href="#" aria-label="MYR Furniture"><b>MYR</b><span>Katalog</span></a></div>

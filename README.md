@@ -51,13 +51,11 @@ Nota keselamatan: fail `android/app/myr.keystore` ialah kunci tandatangan APK. K
 - **Android (Chrome):** buka link app → menu ⋮ → **Install app**.
 - **iPhone (Safari):** buka link app → butang Share → **Add to Home Screen**.
 
-## Karusel baru (cubaan)
+## Karusel (skrin utama)
 
-Rupa baru: kad kaca, tekan kad dan ia membesar jadi panel gambar sebenar. Karusel lama masih asal sampai karusel baru diluluskan.
+Satu karusel sahaja untuk TV, web, tablet dan phone (`lib/baru.js`). Karusel 3D lama, kad flip dan skrin detail TV lama sudah dibuang (14 Dis). Pilihan `?baru=` dan tanda "Guna karusel baru" dalam Settings juga dibuang.
 
-- **Hidupkan:** buka link app dengan `?baru=1` di hujung (contoh `…/index.html?baru=1`). Peranti tu akan ingat.
-- **TV (APK):** karusel baru kini **default**. Untuk balik ke karusel lama: Settings → Sambungan → buang tanda **Guna karusel baru di TV ni**.
-- **Matikan:** `?baru=0`, atau buang tanda yang sama dalam Settings.
+- Tekan kad: kad membesar jadi panel gambar, kotak material dan graf. Phone/web: butang **Ubah warna & material** buka configurator; butang Koleksi atau Back balik ke karusel.
 - **Phone:** leret kad kiri/kanan, tekan kad untuk gambar penuh, bar bawah untuk Dapur, Wardrobe, TV dan Material. Butang ⚙ untuk Settings.
 - **TV / web:** ◀ ▶ tukar design, OK buka, ▼ sekali ke baris gaya, ▼ lagi ke bar kategori, ▲ naik balik, Back tutup.
 - **Gerak sendiri:** gambar dalam kad tengah bertukar ikut "Tukar gambar setiap" (semua peranti). Di TV dan web, kalau tiada orang guna 15 saat, kad bergerak ke design seterusnya ikut "Masa berhenti setiap design". Kalau "Tunggu semua gambar" hidup, kad tunggu semua gambarnya habis ditunjuk dulu.
@@ -95,16 +93,7 @@ Dalam Settings → Material (phone dan web), tekan nama material untuk buka edit
 
 ## Mod paparan showroom (TV)
 
-App dibuka dengan karusel 3D latar hitam. Kad gambar kabinet berputar sendiri.
-
-- **Sentuh skrin sekali:** putaran berhenti, dan pilihan kategori serta gaya keluar.
-- **Tekan gaya:** karusel berputar ke design gaya tu dan berhenti di tengah.
-- **Tekan kad di tengah:** kad flip dan buka configurator.
-- **Butang Koleksi** (kiri atas) atau butang back: kad flip balik ke karusel.
-- Kalau tak disentuh selama 15 saat, karusel berputar sendiri semula. Kalau configurator dibiar 3 minit, app kembali ke karusel.
-- **Remote TV:** ◀ ▶ tukar kad, ▲ ▼ tukar gaya, OK buka kad, Back kembali.
-- **Remote di detail TV:** ▶ ubah warna & material, ▲ ▼ design lain, Back kembali ke koleksi. Semasa ubah: ▲ ▼ pilih baris, ◀ ▶ tukar pilihan, OK atau Back siap.
-- Kad guna gambar projek sebenar yang diupload. Design yang belum ada gambar guna lukisan.
+TV guna karusel yang sama (lihat bahagian Karusel). Kalau tiada orang guna selama 15 saat, karusel bergerak sendiri. Masa berhenti dan tukar gambar diubah dalam Settings → Paparan TV → **Karusel bergerak sendiri**. Configurator yang dibiar 3 minit (bukan phone) kembali ke karusel.
 
 Cara pasang di TV showroom:
 
@@ -225,7 +214,7 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Shaker Aluminium: 4 batang bingkai aluminium potong serong, siku L dengan skru di 4 bucu, jalur getah EPDM, panel tengah ACP beralur, dan engsel.
 - Dek kad besar bila sedang pilih (anak panah kiri/kanan, tetikus di atas dek). Tekan OK atau klik kad: dek turun dan mengecil supaya model 3D jadi tumpuan.
 - Fokus semua butang (menu atas, configurator, detail TV, Settings, Material) guna gaya "kanta kaca cecair": butang membesar macam di bawah kanta cembung. Saiz ikut butang: kecil lebih besar, kad besar sikit sahaja. Kodnya di hujung app.js (kelas .lz).
-- Settings di TV ringkas: Paparan TV (masa carousel, saiz kad, lagu on/off, kuat bunyi) dan Sambungan (URL, PIN, jenis peranti). Tambah material, gambar, detail, upload lagu dan nama sales hanya dari telefon, tablet atau web.
+- Settings di TV ringkas: Paparan TV (masa karusel, tukar gambar, lagu on/off, kuat bunyi) dan Sambungan (URL, PIN, jenis peranti). Tambah material, gambar, detail, upload lagu dan nama sales hanya dari telefon, tablet atau web.
 - Kalau tiada sentuhan/butang: 4 saat model pecah semula (explode), kemudian 6 saat (bar merah pada kad) baru gerak ke material seterusnya, dan berulang setiap 6 saat. Masa diubah di `AUTO_WAIT` dan `AUTO_EACH`.
 - Dek material kini kipas melengkung: kad potret bergambar penuh, kad tengah ada kanta kaca. Kad berjarak (tidak bertindih), lengkung landai; jarak dan lengkung dalam `place()` lib/material.js (R, TH, push), saiz kad `--cw` dalam styles.css.
 
