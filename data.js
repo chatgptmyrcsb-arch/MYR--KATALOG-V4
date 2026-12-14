@@ -7,7 +7,7 @@
    SAHKAN spesifikasi Honeycomb Aluminium, Shaker Aluminium dan Nyatoh Solid dengan kilang. */
 const M={
  mel:{n:'Melamine',sub:'Pintu Chipboard E1',rupa:'flat',col:'lam',r:[1,2,5,5],
-  plus:['Harga paling jimat untuk satu set penuh','Corak paling banyak: kayu, solid, marble, tekstur','Permukaan licin, senang lap','Siap cepat sebab bahan standard'],
+  plus:['Harga paling jimat untuk satu set penuh','Corak paling banyak: kayu, solid, marble, tekstur','Permukaan licin, senang lap'],
   det:[['Pintu','Melamine atas Chipboard E1'],['Kemasan','Laminate corak kayu / solid / marble'],['Penjagaan','Lap kain lembap, jangan biar air bertakung di bucu']],
   fit:'Bajet jimat, rumah tak pernah dimasuki air banjir, nak banyak pilihan warna.',warn:'Tak sesuai kalau air banjir masuk rumah.'},
  hpl:{n:'HPL / Formika',sub:'Atas Blockboard',rupa:'gloss',col:'lam',r:[3,4,4,4],

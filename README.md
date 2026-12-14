@@ -51,6 +51,17 @@ Nota keselamatan: fail `android/app/myr.keystore` ialah kunci tandatangan APK. K
 - **Android (Chrome):** buka link app → menu ⋮ → **Install app**.
 - **iPhone (Safari):** buka link app → butang Share → **Add to Home Screen**.
 
+## Karusel baru (cubaan)
+
+Rupa baru: kad kaca, tekan kad dan ia membesar jadi panel gambar sebenar. Karusel lama masih asal sampai karusel baru diluluskan.
+
+- **Hidupkan:** buka link app dengan `?baru=1` di hujung (contoh `…/index.html?baru=1`). Peranti tu akan ingat.
+- **TV (APK):** Settings → Sambungan → tanda **Cuba karusel baru di TV ni**. Buang tanda untuk balik ke karusel lama.
+- **Matikan:** `?baru=0`, atau buang tanda yang sama dalam Settings.
+- **Phone:** leret kad kiri/kanan, tekan kad untuk gambar penuh, bar bawah untuk Dapur, Wardrobe, TV dan Material. Butang ⚙ untuk Settings.
+- **TV:** ◀ ▶ tukar design, OK buka, ▼ ke bar kategori, Back tutup. Kalau tiada orang guna 15 saat, kad bergerak sendiri ikut "Masa berhenti setiap design".
+- **Baris 📍 pada kad** diambil dari tag projek design (contoh "Siap Jan 2026, Pasir Mas").
+
 ## Paparan ikut peranti (auto)
 
 App kesan sendiri jenis peranti. Boleh paksa dalam Settings → Sambungan → "Jenis peranti ni".
@@ -167,6 +178,15 @@ Remote TV:
 | Back | Buang pilihan lapisan, tekan lagi untuk keluar |
 
 Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`MATS`, `MOIST`, `EXTRA`). Gambar sebenar untuk lapisan boleh ditambah dalam `PH` (contoh `'hpl-2':'https://...'`). Lapisan tanpa gambar tak tunjuk kotak gambar.
+
+### Kongsi keterangan material kepada customer
+
+- Dalam ruang Material, tekan **Kongsi** (phone, tablet, web). Pilih WhatsApp, atau link disalin kalau menu kongsi tiada.
+- Di TV, kod QR ada di penjuru kanan atas ruang Material. Customer imbas dengan phone.
+- Link nampak macam `…/?material=mel`. Nama dan nombor sales (dari Settings → Sales) ikut sekali, untuk butang WhatsApp.
+- Halaman tu cuma keterangan: kelebihan, bar penilaian, lapisan, profil pintu, contoh warna dan material lain. Tiada 3D, tiada harga.
+- Dari halaman design customer (`?lihat=…`), tekan material, kemudian **Baca keterangan penuh**.
+- Teks kelebihan boleh diubah di Settings → Material. Kalau teks lama masih keluar, semak di situ.
 
 ## Fail dalam repo
 
