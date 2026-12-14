@@ -55,7 +55,8 @@ Nota keselamatan: fail `android/app/myr.keystore` ialah kunci tandatangan APK. K
 
 Satu karusel sahaja untuk TV, web, tablet dan phone (`lib/baru.js`). Karusel 3D lama, kad flip dan skrin detail TV lama sudah dibuang (14 Dis). Pilihan `?baru=` dan tanda "Guna karusel baru" dalam Settings juga dibuang.
 
-- Tekan kad: kad membesar jadi panel gambar, kotak material dan graf. Phone/web: butang **Ubah warna & material** buka configurator; butang Koleksi atau Back balik ke karusel.
+- Tekan kad: kad membesar jadi panel gambar, kotak material dan graf.
+- **Video:** upload video di Settings → Design → **Gambar / video** (had 35MB). Kad yang ada video dapat tanda **▶ Video**. Dalam panel, video duduk selepas gambar; ia main sendiri tanpa bunyi bila dileret ke situ, dan tekan video untuk buka/tutup bunyi. Video baru mungkin perlu beberapa minit sebelum Google Drive siap buat gambar kecilnya. Phone/web: butang **Ubah warna & material** buka configurator; butang Koleksi atau Back balik ke karusel.
 - **Phone:** leret kad kiri/kanan, tekan kad untuk gambar penuh, bar bawah untuk Dapur, Wardrobe, TV dan Material. Butang ⚙ untuk Settings.
 - **TV / web:** ◀ ▶ tukar design, OK buka, ▼ sekali ke baris gaya, ▼ lagi ke bar kategori, ▲ naik balik, Back tutup.
 - **Gerak sendiri:** gambar dalam kad tengah bertukar ikut "Tukar gambar setiap" (semua peranti). Di TV dan web, kalau tiada orang guna 15 saat, kad bergerak ke design seterusnya ikut "Masa berhenti setiap design". Kalau "Tunggu semua gambar" hidup, kad tunggu semua gambarnya habis ditunjuk dulu.

@@ -1906,6 +1906,8 @@ body:not(.mode-nk) .nk{display:none!important}
 .nkp .strip{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .nkp .strip::-webkit-scrollbar{display:none}
 .nkp .strip img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.nkp .strip video{flex:none;width:100%;height:100%;object-fit:contain;background:#000;scroll-snap-align:center}
+.nkc .n .vb{font-weight:600}.nkc .n svg+.vb{margin-left:4px;padding-left:8px;border-left:1px solid #ffffff40}
 .nkp .ph>img.fit{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .nkart.big{position:absolute;inset:0}
 .nkp .pc{position:absolute;bottom:14px;left:14px;background:rgba(0,0,0,.62);border-radius:999px;padding:5px 12px;font-size:13px}
