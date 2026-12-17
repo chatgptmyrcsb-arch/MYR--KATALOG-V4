@@ -1,0 +1,10 @@
+# Hujung baris: simpan LF dalam repo. Fail .bat mesti CRLF supaya Windows boleh jalan.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp3 binary
+*.glb binary
+*.zip binary

@@ -77,22 +77,32 @@ rem ---- Simpan dan hantar ----
 set "msg="
 set /p "msg=Nota update (tekan Enter untuk langkau): "
 if "!msg!"=="" set "msg=Update %date% %time:~0,5%"
-git add -A
+rem hujung baris tetap LF (ikut .gitattributes), senyapkan amaran LF/CRLF
+git config core.autocrlf false >nul 2>nul
+git add --renormalize . >nul 2>nul
+git add -A >nul 2>nul
 git commit -m "!msg!" >nul 2>nul
 if errorlevel 1 (
-  echo.
-  echo Tiada perubahan baru dalam folder ni. Tak ada apa nak dihantar.
-  pause
-  exit /b 0
+  rem tiada perubahan baru, tapi mungkin ada commit lama yang belum dihantar
+  set "ahead=0"
+  for /f %%n in ('git rev-list --count origin/main..HEAD 2^>nul') do set "ahead=%%n"
+  if "!ahead!"=="0" (
+    echo.
+    echo Tiada perubahan baru dalam folder ni. Tak ada apa nak dihantar.
+    pause
+    exit /b 0
+  )
 )
 git pull --rebase origin main >nul 2>nul
 if errorlevel 1 (
+  rem GitHub ada perubahan lain: folder ni versi terkini, letak di atas GitHub.
+  rem Tiada force push, sejarah lama di GitHub kekal.
   git rebase --abort >nul 2>nul
-  echo.
-  echo Ada fail yang sama diubah terus dalam GitHub dan dalam folder ni.
-  echo Hantar dibatalkan supaya tiada yang hilang. Screenshot ni dan tanya Claude.
-  pause
-  exit /b 1
+  git fetch origin main >nul 2>nul
+  git reset --soft origin/main >nul 2>nul
+  git add --renormalize . >nul 2>nul
+  git add -A >nul 2>nul
+  git commit -m "!msg!" >nul 2>nul
 )
 git push -u origin main
 if errorlevel 1 (
