@@ -59,3 +59,19 @@ Buka Apps Script, tukar `PIN_PASUKAN` di atas sekali, tekan Save, kemudian pilih
 ## Kalau kod `Code.gs` dikemas kini
 
 Tampal kod baru, kemudian **Deploy → Manage deployments → Edit (pensel) → Version: New version → Deploy**. URL kekal sama.
+
+## Kemas kini Disember 2026: Settings → Media (sekali sahaja)
+Tab **Media** dalam Settings senaraikan semua video dan lagu dalam Drive, semak fail yang tak boleh main, dan padam fail rosak atau tak digunakan.
+
+1. Buka Google Sheet katalog → **Extensions → Apps Script**.
+2. Ganti semua kod dengan isi fail `google/Code.gs` yang baru, kemudian tekan **Save**. Jangan ubah baris `PIN_PASUKAN`.
+3. **Deploy → Manage deployments → ✏️ (Edit) → Version: New version → Deploy.** URL kekal sama; peranti tak perlu disambung semula.
+
+Sebelum langkah ni, tab Media hanya senaraikan video dalam folder design, tanpa saiz dan tanpa lagu.
+
+### Pilihan: padam terus, bukan ke Trash
+Biasanya fail yang dipadam masuk **Trash** Google Drive dan hilang sendiri selepas 30 hari, dan masih guna ruang sampai masa tu. Untuk padam terus dan kosongkan ruang serta-merta:
+1. Dalam Apps Script, di sebelah kiri tekan **Services (+)** → pilih **Drive API** → **Add**.
+2. Ulang langkah 3 di atas (Deploy versi baru). Google mungkin minta kebenaran sekali lagi: tekan **Allow**.
+
+Tab Media akan tunjuk "ruang terus kosong" bila ini sudah aktif.

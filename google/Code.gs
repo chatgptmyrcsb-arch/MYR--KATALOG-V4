@@ -73,13 +73,21 @@ function doPost(e) {
       return out_({ ok: true, id: file.getId(), name: name });
     }
     if (b.action === 'delete') {
-      const file = DriveApp.getFileById(String(b.id));
-      if (!isInside_(file)) return out_({ ok: false, error: 'luar folder' });
-      file.setTrashed(true);
+      const r = remove_(String(b.id), b.by);
       CacheService.getScriptCache().remove('gal');
-      log_(b.by, 'Padam', file.getName());
-      return out_({ ok: true });
+      return out_(r);
     }
+    /* padam banyak fail sekali gus (Settings → Media) */
+    if (b.action === 'deleteMany') {
+      const ids = (b.ids || []).slice(0, 200).map(String);
+      const done = [], fail = [];
+      let mode = 'trash';
+      ids.forEach(id => { const r = remove_(id, b.by); if (r.ok) { done.push(id); mode = r.mode; } else fail.push(id); });
+      CacheService.getScriptCache().remove('gal');
+      return out_({ ok: true, done: done, fail: fail, mode: mode });
+    }
+    /* senarai semua video dan lagu dalam folder katalog, dengan saiz (Settings → Media) */
+    if (b.action === 'media') return out_({ ok: true, media: media_(), perm: permOk_() });
     return out_({ ok: false, error: 'action' });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -146,6 +154,40 @@ function isInside_(file) {
     while (up.hasNext()) stack.push(up.next());
   }
   return false;
+}
+/**
+ * Padam fail dalam folder katalog.
+ * Kalau servis "Drive API" dihidupkan (Editor → Services → Drive API), fail dipadam TERUS dan ruang terus kosong.
+ * Kalau tidak, fail masuk Trash Google Drive dan hilang sendiri selepas 30 hari.
+ */
+function remove_(id, by) {
+  let file;
+  try { file = DriveApp.getFileById(id); } catch (x) { return { ok: true, mode: 'gone' }; }
+  if (!isInside_(file)) return { ok: false, error: 'luar folder' };
+  const name = file.getName();
+  let mode = 'trash';
+  try { if (typeof Drive !== 'undefined' && Drive.Files) { Drive.Files.remove(id); mode = 'perm'; } } catch (x) { mode = 'trash'; }
+  if (mode === 'trash') file.setTrashed(true);
+  log_(by, mode === 'perm' ? 'Padam terus' : 'Padam (Trash)', name);
+  return { ok: true, mode: mode };
+}
+function permOk_() { try { return typeof Drive !== 'undefined' && !!Drive.Files; } catch (x) { return false; } }
+/** Semua video dan lagu: [{id, n, path, size, mime, t}] */
+function media_() {
+  const out = [];
+  const walk = (folder, path) => {
+    const it = folder.getFiles();
+    while (it.hasNext()) {
+      const f = it.next();
+      const mime = f.getMimeType();
+      if (!/^(video|audio)\//.test(mime) && !/\.(mp3|mp4|mov|m4a|webm)$/i.test(f.getName())) continue;
+      out.push({ id: f.getId(), n: f.getName(), path: path, size: f.getSize(), mime: mime, t: f.getDateCreated().getTime() });
+    }
+    const sub = folder.getFolders();
+    while (sub.hasNext()) { const s = sub.next(); walk(s, path ? path + '/' + s.getName() : s.getName()); }
+  };
+  walk(root_(), '');
+  return out;
 }
 /** Senarai semua gambar ikut folder: { "dapur/japandi/oak-lurus-tall-unit": [{id, n}] } */
 function gallery_(fresh) {

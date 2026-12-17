@@ -84,9 +84,8 @@ git merge-base HEAD origin/main >nul 2>nul
 if errorlevel 1 git reset --soft origin/main >nul 2>nul
 
 rem ---- Simpan dan hantar ----
-set "msg="
-set /p "msg=Nota update (tekan Enter untuk langkau): "
-if "!msg!"=="" set "msg=Update %date% %time:~0,5%"
+rem nota update dibuat sendiri (tarikh & masa), tak perlu taip apa-apa
+set "msg=Update %date% %time:~0,5%"
 rem hujung baris tetap LF (ikut .gitattributes), senyapkan amaran LF/CRLF
 git config core.autocrlf false >nul 2>nul
 git add --renormalize . >nul 2>nul

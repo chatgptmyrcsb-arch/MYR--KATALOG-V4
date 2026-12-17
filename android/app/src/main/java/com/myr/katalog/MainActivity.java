@@ -129,6 +129,36 @@ public class MainActivity extends Activity {
         super.onActivityResult(req, res, data);
     }
 
+    /** Keluar app (TV ke skrin utama / app lain / skrin tutup): jeda lagu & video. */
+    @Override
+    protected void onPause() {
+        if (web != null) {
+            web.evaluateJavascript("window.MYRLife&&MYRLife(false)", null);
+            web.onPause();
+        }
+        super.onPause();
+    }
+
+    /** Masuk semula: sambung lagu sendiri, tak perlu tekan butang remote. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) {
+            web.onResume();
+            web.evaluateJavascript("window.MYRLife&&MYRLife(true)", null);
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (web != null) {
+            web.loadUrl("about:blank");
+            web.destroy();
+            web = null;
+        }
+        super.onDestroy();
+    }
+
     @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);

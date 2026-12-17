@@ -2430,3 +2430,36 @@ html:not(.tv) #setdlg .setsv #setsave{min-height:44px;display:inline-flex;align-
 html:not(.tv) #matx .prof button{width:auto;min-width:56px;max-width:84px}
 html:not(.tv) #matx .prof button b{overflow-wrap:anywhere}
 html:not(.tv) #matx .prof button.on img,html:not(.tv) #matx .prof button.on i.slab{outline-color:var(--sel)}
+
+/* ---------- Settings → Media (video & lagu dalam Drive) ---------- */
+#setdlg .msum{margin:4px 0 8px;font-size:15px}
+#setdlg .mlist{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px}
+#setdlg .mrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #ffffff1f;border-radius:12px;background:#ffffff08}
+#setdlg .mrow.junk{border-color:#e11d2a80;background:#e11d2a12}
+#setdlg .mrow .mic{flex:0 0 36px;height:36px;border-radius:9px;display:grid;place-items:center;background:#ffffff14;font-size:15px}
+#setdlg .mrow .mtx{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+#setdlg .mrow .mtx b{flex-basis:100%;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#setdlg .mrow .mtx small{flex-basis:100%;font-size:12px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#setdlg .mst{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#ffffff14}
+#setdlg .mst.ok{color:#7ee2a0;background:#1f7a4026}
+#setdlg .mst.bad{color:#fff;background:#e11d2a}
+#setdlg .mst.slow,#setdlg .mst.warn{color:#ffd27a;background:#a0700026}
+#setdlg .mrow .btn{flex:0 0 auto;min-height:40px;padding:0 12px;font-size:13px}
+#setdlg .mrow .btn.del[data-sure="1"]{background:#e11d2a;color:#fff;border-color:#e11d2a}
+@media(max-width:560px){#setdlg .mrow{flex-wrap:wrap}#setdlg .mrow .mtx{flex-basis:calc(100% - 46px)}#setdlg .mrow .btn{flex:1}}
+/* Media: susun grid (elak gaya umum Settings yang jadikan div menegak) */
+#setdlg .mlist .mrow{display:grid!important;grid-template-columns:36px minmax(0,1fr) auto auto;align-items:center;gap:8px 10px;flex-direction:row!important}
+#setdlg .mlist .mrow .mic{width:36px}
+#setdlg .mlist .mrow .btn.p,#setdlg [data-medall]{background:var(--sel,#e11d2a);color:#fff}
+@media(max-width:560px){#setdlg .mlist .mrow{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr)}#setdlg .mlist .mrow .mtx{grid-column:2 / -1}#setdlg .mlist .mrow .btn{grid-row:2}#setdlg .mlist .mrow [data-medplay]{grid-column:2}#setdlg .mlist .mrow [data-meddel]{grid-column:3}}
+/* + Gaya: bentuk, tambahan, rupa */
+#setdlg .nsty .sgrp{margin:18px 0 6px}
+#setdlg .nsty .nsh{margin:-2px 0 8px;font-size:13px}
+#setdlg .nsadd{display:inline-flex;gap:6px;align-items:center}
+#setdlg .nsadd input{width:150px;min-height:40px;padding:0 12px;border-radius:999px;border:1px dashed #ffffff40;background:transparent;color:#fff;font:inherit;font-size:14px}
+#setdlg .nsadd input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#setdlg .nscw{display:flex;align-items:center;gap:8px;margin-top:6px}
+#setdlg .nscw input[type=color]{width:48px;height:40px;padding:0;border:1px solid #ffffff40;border-radius:10px;background:none}
+#setdlg .nscs{display:flex;gap:6px;flex-wrap:wrap}
+#setdlg .nssw{width:32px;height:32px;border-radius:50%;border:1px solid #ffffff40;padding:0;cursor:pointer}
+#setdlg .nssw:focus-visible{outline:2px solid #fff;outline-offset:2px}
