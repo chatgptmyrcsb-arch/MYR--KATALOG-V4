@@ -306,3 +306,10 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Web/tablet (≥761px): susun atur karusel sama dengan TV — tab kategori di atas tengah, label di bawah logo ("KABINET DAPUR · 21 REKAAN · SEMUA GAYA"), label GAYA atas pil, nombor 1/21 di bawah pil. Anak panah: ▲ tab, ▼ gaya. Halaman Material guna bar atas yang sama, tab Kelebihan/Lapisan/Warna bergaris merah.
 - Telefon: tab bawah kekal (bar merah kecil atas ikon dipilih), cip gaya titik merah, tab Material atas bergaris merah.
 - Detail: butang "Ubah warna & material" tak lagi terkeluar tulisan di skrin sempit.
+
+## Kemas kini UI (Disember 2026)
+- **3D**: tidak lagi hilang sekejap semasa tekan & pusing (punca: nama kelas `mxgrab` bertembung dengan gaya pemegang sheet; kini `mxdrag`).
+- **Phone – karusel**: bar bawah kekal di bawah, gaya TV (teks, garis merah = dipilih, putih = fokus).
+- **Phone – Material**: jalur material di atas bar bawah; tekan 3D → 3D besar, yang lain turun; tarik/tekan pemegang putih untuk kembali.
+- **Konfigurator**: langkah bertab (Gaya, Design, Material, Warna, Handle, Profil, Aksesori, Brochure) + bar "Seterusnya ›" di bawah.
+- **Settings**: tab bergaris merah, bar "Simpan / Buang" muncul bila ada perubahan, senarai Design ringkas, **+ Gaya** untuk tambah gaya baru, tab **Peranti ini** (URL/PIN dalam "Lanjutan").

@@ -13,6 +13,10 @@ const CHK='<svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 12.5l4 4 
 const CAM='<svg viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 const PLUS='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 for(const c of CATS)for(const y of S[c].s){y.t0=y.t;for(const e of y.ex){e.key=slug(e.n);e.n0=e.n;e.t0=e.t}y.exBase=[...y.ex]}
+/* C · gaya sendiri (Settings → Design → + Gaya): disalin dari gaya asas, mula dengan satu design */
+function applySty(cs){for(const c of CATS){S[c].s=S[c].s.filter(y=>!y.cs);for(const x of ((cs||{})[c]||[])){if(!x||!x.id)continue;const b=S[c].s.find(y=>y.id===x.base)||S[c].s[0];if(!b)continue;
+ const e0={...b.exBase[0],key:'design-1',n:'Design 1',n0:'Design 1',t:'',t0:'',tags0:''};
+ S[c].s.push({...b,id:x.id,n:x.n||'Gaya baru',tag:x.tag||'',t:x.t||'',t0:x.t||'',cs:1,base:b.id,ex:[e0],exBase:[e0]})}}}
 
 /* ---------- simpanan tempatan + settings bersama ---------- */
 /* kekunci dalam dialog PIN: didaftar awal supaya pengendali kekunci karusel/global tak tangkap Enter, Escape, anak panah */
@@ -51,7 +55,7 @@ function apply(){
  {const nn=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,''),own=SET.mats||{};for(const k of Object.keys(DEF.M))if(!own[k]&&Object.keys(own).some(j=>j!==k&&nn(own[j]&&own[j].n)===nn(DEF.M[k].n)))delete M[k]}
  window.MYR.M=M;
  WARNA=clone(SET.warna||DEF.WARNA);window.MYR.W=WARNA;HANDLE=clone(SET.handles||DEF.HANDLE);ADDON=clone(SET.addons||DEF.ADDON);
- COMPANY={...DEF.COMPANY,...(SET.company||{})};AVAIL=SET.avail||{};POS=SET.pos||{};
+ COMPANY={...DEF.COMPANY,...(SET.company||{})};AVAIL=SET.avail||{};POS=SET.pos||{};applySty(SET.customSty);
  for(const c of CATS)for(const y of S[c].s){
   const cu=((SET.customEx||{})[`${c}/${y.id}`]||[]).filter(x=>x&&x.key);
   y.ex=[...y.exBase,...cu.map(x=>{const b=y.exBase[+x.base||0]||y.exBase[0];return {...b,key:x.key,n0:x.n||'Design baru',t0:x.t||'',tags0:x.tags||'',custom:1,base:+x.base||0}})];
@@ -155,24 +159,31 @@ function render(){
   <div class="cap"><b>${DEV==='phone'?`<em class="capn">${esc(e.n)}</em>`:esc(e.n)}${tagsHtml(e.tags)}<button class="edit" data-edit aria-label="Ubah nama, keterangan dan gambar design ni" title="Ubah nama dan gambar">✎</button>${DEV==='phone'?`<button class="edit capb" data-up aria-label="Tambah gambar projek" title="Tambah gambar">${PLUS}</button><button class="edit capb" data-qr aria-label="Kod QR untuk customer" title="Kod QR"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`:''}</b><span>${esc(e.t)}</span></div></div>`;
 
  let sn=0;const step=(t,v)=>`<div class="ch step"><h2><i aria-hidden="true">${++sn}</i>${t}</h2>${v?`<span>${v}</span>`:''}</div>`;
- let L=`<div class="card">${step('Pilih gaya',esc(y.n))}<div class="gy">${C.s.map((x,i)=>{const mm=matsFor(st.cat,x,x.ex[0]);return `<button class="gt${st.flood&&!mm.some(k=>M[k].banjir)?' off':''}" aria-pressed="${i===st.s}" data-s="${i}"><span class="im">${thumb(st.cat,x,null,mm[0],x.prof,'S'+i)}</span><b>${esc(x.n)}</b>${x.tag?`<small>${esc(x.tag)}</small>`:''}</button>`}).join('')}</div><p class="sdesc">${esc(y.t)}</p></div>`;
- L+=`<div class="card">${step('Pilih design',esc(e.n))}<div class="des">${y.ex.map((x,i)=>{const n=phEx(st.cat,y,x).length;return `<button class="dz" aria-pressed="${i===st.e}" data-e="${i}"><span class="im">${thumb(st.cat,y,x,i===st.e?st.mat:matsFor(st.cat,y,x)[0],x.prof||y.prof,'E'+i,i===st.e?o:null)}</span>${n?`<span class="pc">${n} gambar</span>`:''}${i===st.e?'<span class="tick"></span>':''}<b>${esc(x.n)}</b><small>${esc(x.t)}</small></button>`}).join('')}</div></div>`;
+ let L=`<div class="card" data-st="g">${step('Pilih gaya',esc(y.n))}<div class="gy">${C.s.map((x,i)=>{const mm=matsFor(st.cat,x,x.ex[0]);return `<button class="gt${st.flood&&!mm.some(k=>M[k].banjir)?' off':''}" aria-pressed="${i===st.s}" data-s="${i}"><span class="im">${thumb(st.cat,x,null,mm[0],x.prof,'S'+i)}</span><b>${esc(x.n)}</b>${x.tag?`<small>${esc(x.tag)}</small>`:''}</button>`}).join('')}</div><p class="sdesc">${esc(y.t)}</p></div>`;
+ L+=`<div class="card" data-st="e">${step('Pilih design',esc(e.n))}<div class="des">${y.ex.map((x,i)=>{const n=phEx(st.cat,y,x).length;return `<button class="dz" aria-pressed="${i===st.e}" data-e="${i}"><span class="im">${thumb(st.cat,y,x,i===st.e?st.mat:matsFor(st.cat,y,x)[0],x.prof||y.prof,'E'+i,i===st.e?o:null)}</span>${n?`<span class="pc">${n} gambar</span>`:''}${i===st.e?'<span class="tick"></span>':''}<b>${esc(x.n)}</b><small>${esc(x.t)}</small></button>`}).join('')}</div></div>`;
  const kuat=k=>RL.filter((l,i)=>((M[k].r||[])[i]||0)>=4);
- L+=`<div class="two"><div class="card">${step('Pilih material pintu',esc(m.n))}<p class="hint3">Tekan material untuk tengok kelebihan dan spesifikasi.</p><div class="mats">${ms.map(k=>`<button class="mt" aria-pressed="${k===st.mat}" aria-haspopup="dialog" data-m="${k}">${doorSw(e,k,st.prof,'M'+k,{hd:hm})}<span><b>${esc(M[k].n)}</b><small class="${bad(k)?'bad':''}">${bad(k)?'Tak sesuai kawasan banjir':esc(M[k].sub)}</small><span class="kt">${M[k].banjir?'<em class="kb">Kalis banjir</em>':''}${kuat(k).map(l=>`<em>${esc(l)}</em>`).join('')}</span></span><i></i><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')}</div>${st.flood&&!m.banjir?`<p class="mwarn">Kawasan banjir: pilih material kalis banjir.${ms.some(k=>M[k].banjir)?'':' Design ini belum ada pilihan kalis banjir.'}</p>`:''}</div>
-  <div class="card">${step('Pilih warna',esc(colName()))}<div class="sw"><button aria-pressed="${st.col<0}" data-c="-1" aria-label="Warna asal design" title="Warna asal design"><span class="dot${e.w&&m.rupa!=='shkpaint'?' w':''}" style="background-color:${esc(m.rupa==='shkpaint'&&e.w?(e.p||'#e6dccd'):e.c)}"></span>Asal</button>${pal().map((c,i)=>`<button aria-pressed="${i===st.col}" data-c="${i}"><span class="dot${c.w&&!c.img?' w':''}${c.img?' ph':''}" style="${swStyle(c)}"></span>${esc(c.n)}</button>`).join('')}</div></div></div>`;
- L+=`<div class="card hcard" style="margin-top:14px">${step('Pilih handle',esc(hNames()))}<p class="hint3">Boleh pilih lebih dari satu.</p>
+ L+=`<div class="two"><div class="card" data-st="m">${step('Pilih material pintu',esc(m.n))}<p class="hint3">Tekan material untuk tengok kelebihan dan spesifikasi.</p><div class="mats">${ms.map(k=>`<button class="mt" aria-pressed="${k===st.mat}" aria-haspopup="dialog" data-m="${k}">${doorSw(e,k,st.prof,'M'+k,{hd:hm})}<span><b>${esc(M[k].n)}</b><small class="${bad(k)?'bad':''}">${bad(k)?'Tak sesuai kawasan banjir':esc(M[k].sub)}</small><span class="kt">${M[k].banjir?'<em class="kb">Kalis banjir</em>':''}${kuat(k).map(l=>`<em>${esc(l)}</em>`).join('')}</span></span><i></i><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')}</div>${st.flood&&!m.banjir?`<p class="mwarn">Kawasan banjir: pilih material kalis banjir.${ms.some(k=>M[k].banjir)?'':' Design ini belum ada pilihan kalis banjir.'}</p>`:''}</div>
+  <div class="card" data-st="w">${step('Pilih warna',esc(colName()))}<div class="sw"><button aria-pressed="${st.col<0}" data-c="-1" aria-label="Warna asal design" title="Warna asal design"><span class="dot${e.w&&m.rupa!=='shkpaint'?' w':''}" style="background-color:${esc(m.rupa==='shkpaint'&&e.w?(e.p||'#e6dccd'):e.c)}"></span>Asal</button>${pal().map((c,i)=>`<button aria-pressed="${i===st.col}" data-c="${i}"><span class="dot${c.w&&!c.img?' w':''}${c.img?' ph':''}" style="${swStyle(c)}"></span>${esc(c.n)}</button>`).join('')}</div></div></div>`;
+ L+=`<div class="card hcard" data-st="h">${step('Pilih handle',esc(hNames()))}<p class="hint3">Boleh pilih lebih dari satu.</p>
   <button class="dd" data-dd aria-expanded="${st.dd}"><span class="ddv">${hds().length?hds().map(h=>`<span class="hc"><span class="hi">${hIcon(h)}</span>${esc(h.n)}</span>`).join(''):'<span class="mut">Pilih handle</span>'}</span><svg viewBox="0 0 24 24" class="car"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   ${st.dd?`<div class="ddl" role="listbox" aria-multiselectable="true">${HANDLE.map(h=>`<button class="ddo" role="option" aria-selected="${st.hids.includes(h.id)}" data-h="${esc(h.id)}"><span class="hi big">${hIcon(h)}</span><span><b>${esc(h.n)}</b><small>${esc(h.t||'')}</small></span><i></i></button>`).join('')||'<p class="mut">Belum ada handle. Tambah dalam Settings.</p>'}<button class="btn dark" data-dd style="justify-self:end">Siap</button></div>`:''}
 </div>`;
- if(isShk(st.mat))L+=`<div class="card">${step('Pilih profil Shaker',esc(PR[st.prof].n))}<div class="pf">${Object.keys(PR).map(k=>`<button class="pb" aria-pressed="${k===st.prof}" data-p="${k}"><svg viewBox="0 0 70 58" aria-hidden="true">${profFront(k)}</svg><svg viewBox="0 0 70 20" aria-hidden="true"><path d="${PR[k].sec}" fill="#d9c7ae" stroke="#5a4a3a"/></svg><b>${PR[k].n}</b>${k===st.prof?'<span class="tick"></span>':''}</button>`).join('')}</div></div>`;
- L+=`<div class="card">${step('Item tambahan',st.adds.size?st.adds.size+' dipilih':'')}<p class="hint3">Tick yang customer nak.</p><div class="adds">${addsFor().map(a=>`<label class="ad"><input type="checkbox" data-a="${esc(a.id)}" ${st.adds.has(a.id)?'checked':''}><span>${esc(a.n)}</span></label>${a.note&&st.adds.has(a.id)?`<input class="note" id="note" placeholder="Nama / kod dari buku katalog" value="${esc(st.note)}">`:''}`).join('')||'<p class="mut">Tiada item untuk kategori ni.</p>'}</div></div>`;
- L+=`<div class="card">${step('Jana brochure untuk customer','')}
+ if(isShk(st.mat))L+=`<div class="card" data-st="p">${step('Pilih profil Shaker',esc(PR[st.prof].n))}<div class="pf">${Object.keys(PR).map(k=>`<button class="pb" aria-pressed="${k===st.prof}" data-p="${k}"><svg viewBox="0 0 70 58" aria-hidden="true">${profFront(k)}</svg><svg viewBox="0 0 70 20" aria-hidden="true"><path d="${PR[k].sec}" fill="#d9c7ae" stroke="#5a4a3a"/></svg><b>${PR[k].n}</b>${k===st.prof?'<span class="tick"></span>':''}</button>`).join('')}</div></div>`;
+ L+=`<div class="card" data-st="a">${step('Item tambahan',st.adds.size?st.adds.size+' dipilih':'')}<p class="hint3">Tick yang customer nak.</p><div class="adds">${addsFor().map(a=>`<label class="ad"><input type="checkbox" data-a="${esc(a.id)}" ${st.adds.has(a.id)?'checked':''}><span>${esc(a.n)}</span></label>${a.note&&st.adds.has(a.id)?`<input class="note" id="note" placeholder="Nama / kod dari buku katalog" value="${esc(st.note)}">`:''}`).join('')||'<p class="mut">Tiada item untuk kategori ni.</p>'}</div></div>`;
+ L+=`<div class="card" data-st="b">${step('Jana brochure untuk customer','')}
   <div class="form"><label class="fld">Nama customer<input id="cust" value="${esc(st.cust)}" placeholder="Contoh: Puan Aminah" autocomplete="off"></label><label class="fld">Ukuran (pilihan)<input id="size" value="${esc(st.size)}" placeholder="Contoh: 10 kaki" autocomplete="off"></label></div>
   <label class="ad" style="margin-bottom:6px"><input type="checkbox" id="pon" ${st.priceOn?'checked':''}><span>Ada harga</span></label>
   ${st.priceOn?`<div class="form"><label class="fld">Harga (RM)<input id="price" inputmode="decimal" value="${esc(st.price)}" placeholder="18500"></label><label class="fld">Nota harga<input id="pnote" value="${esc(st.priceNote)}" placeholder="Contoh: termasuk tabletop"></label></div>`:''}
   <button class="cta wide" data-bro>Jana brochure <svg viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
+ /* A · satu langkah pada satu masa: tab langkah bergaris merah + bar bawah (ringkasan, Seterusnya, Brochure) */
+ if(DEV!=='tv'){const SL=stepList();if(!SL.some(x=>x[0]===STP))STP='m';const ix=SL.findIndex(x=>x[0]===STP),nx=SL[ix+1];
+  const tabs=`<nav class="stp" role="tablist" aria-label="Langkah">${SL.map(([k,n],i)=>`<button type="button" role="tab" data-stp="${k}" aria-selected="${k===STP}" class="${i<ix?'done':''}"><em>${i+1}</em>${n}</button>`).join('')}</nav>`;
+  const foot=`<div class="stpf"><div class="t"><b>${esc(m.n)} · ${esc(colName())}</b><small>${esc(hNames())}${st.adds.size?` · ${st.adds.size} item`:''}</small></div>${nx?`<button type="button" class="btn g" data-stp="${nx[0]}" aria-label="Seterusnya: ${nx[1]}">Seterusnya <span aria-hidden="true">›</span></button>`:''}<button type="button" class="cta" data-bro>${DEV==='phone'?'Brochure':'Jana brochure'}</button></div>`;
+  L=tabs+`<div class="stpb" data-cur="${STP}">${L}</div>`+foot;$('opt').classList.add('stepped')}
  $('opt').innerHTML=L;save();
 }
+let STP='m';
+const stepList=()=>[['g','Gaya'],['e','Design'],['m','Material'],['w','Warna'],['h','Handle'],...(isShk(st.mat)?[['p','Profil']]:[]),['a','Tambahan'],['b','Brochure']];
 
 /* ---------- paparan detail material (keluar di depan, besar) ---------- */
 let MS=null;
@@ -278,8 +289,8 @@ $('view').addEventListener('click',ev=>{const v=ev.target.closest('[data-vm]');i
 let toastT;
 function toast(msg,ms){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);if(ms!==0)toastT=setTimeout(()=>{t.hidden=true},ms||2600)}
 async function post(action,body){
- if(!API())throw new Error('Belum disambung. Isi URL dalam Settings → Sambungan.');
- if(!LOCAL.pin)throw new Error('Masukkan PIN pasukan dalam Settings → Sambungan.');
+ if(!API())throw new Error('Belum disambung. Isi URL dalam Settings → Peranti ini → Lanjutan.');
+ if(!LOCAL.pin)throw new Error('Masukkan PIN pasukan dalam Settings → Peranti ini → Lanjutan.');
  const r=await fetch(API(),{method:'POST',body:JSON.stringify({...body,action,pin:LOCAL.pin,by:LOCAL.sales.n||'-'})});
  const j=await r.json();if(!j.ok)throw new Error(j.error==='pin'?'PIN salah.':j.error||'Ralat');return j;
 }
@@ -345,7 +356,7 @@ let upTarget=null;
 async function avgColor(f){try{const b=await createImageBitmap(f);const cv=document.createElement('canvas');cv.width=cv.height=16;const x=cv.getContext('2d');x.drawImage(b,0,0,16,16);const p=x.getImageData(0,0,16,16).data;let r=0,g=0,bl=0;for(let i=0;i<p.length;i+=4){r+=p[i];g+=p[i+1];bl+=p[i+2]}const n=p.length/4,h=v=>Math.round(v/n).toString(16).padStart(2,'0');return '#'+h(r)+h(g)+h(bl)}catch(er){return null}}
 const VMAX=35*1024*1024;
 const readB64=f=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(f)});
-function canUpload(){if(!API()||!LOCAL.pin){toast(!API()?'Upload perlukan sambungan Google. Isi dalam Settings → Sambungan.':'Masukkan PIN pasukan dalam Settings → Sambungan.',4200);return false}return true}
+function canUpload(){if(!API()||!LOCAL.pin){toast(!API()?'Upload perlukan sambungan Google. Isi dalam Settings → Peranti ini → Lanjutan.':'Masukkan PIN pasukan dalam Settings → Peranti ini → Lanjutan.',4200);return false}return true}
 function pickUpload(path,label,after){
  if(!canUpload())return;
  upTarget={path,label,after};$('up').value='';$('up').click();
@@ -484,8 +495,9 @@ const RUPA=[['flat','Rata (laminate)'],['gloss','Rata berkilat'],['shkpaint','Sh
 const PAL=[['lam','Laminate'],['paint','Cat'],['wood','Kayu'],['alu','Aluminium'],['glass','Kaca']];
 const HK=[['hl','Handleless / J-profile'],['bar','Batang (bar)'],['knob','Tombol (knob)'],['edge','Edge pull']];
 /* susun ikut kekerapan guna: katalog (selalu) → kedai → peranti (sekali sahaja) */
-const TABS=[['des','Design'],['mat','Material'],['war','Warna'],['han','Handle'],['add','Item tambahan'],['co','Syarikat'],['tv','Paparan TV'],['con','Sambungan']];
+const TABS=[['des','Design'],['mat','Material'],['war','Warna'],['han','Handle'],['add','Item tambahan'],['co','Syarikat'],['tv','Paparan TV'],['con','Peranti ini']];
 const TGRP={co:1,con:1};
+let desOpen='',styForm=0;
 const tabsFor=()=>DEV==='tv'?TABS.filter(t=>t[0]==='tv'||t[0]==='con'):TABS;
 let draft=null,stab=DEV==='tv'?'tv':'des',dcat='dapur',dsty=0,openMat='';let wpal='lam',wcur=0;
 let DIRTY=false;
@@ -569,7 +581,7 @@ function addSetTab(nav){if(!nav||DEV==='tv')return;let b=nav.querySelector('[dat
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-settab]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();openSet()},true);
 function openSet0(){
  DIRTY=false;
- draft={mats:clone(M),avail:Object.fromEntries(CATS.map(c=>[c,AVAIL[c]?[...AVAIL[c]]:Object.keys(M)])),warna:clone(WARNA),handles:clone(HANDLE),addons:clone(ADDON),company:clone(COMPANY),styleText:clone(SET.styleText||{}),exText:clone(SET.exText||{}),customEx:clone(SET.customEx||{}),hideTv:clone(SET.hideTv||{}),cover:clone(SET.cover||{}),exCfg:clone(SET.exCfg||{}),pos:clone(SET.pos||{}),tv:{...TV},local:clone(LOCAL)};
+ draft={mats:clone(M),avail:Object.fromEntries(CATS.map(c=>[c,AVAIL[c]?[...AVAIL[c]]:Object.keys(M)])),warna:clone(WARNA),handles:clone(HANDLE),addons:clone(ADDON),company:clone(COMPANY),styleText:clone(SET.styleText||{}),exText:clone(SET.exText||{}),customEx:clone(SET.customEx||{}),customSty:clone(SET.customSty||{}),hideTv:clone(SET.hideTv||{}),cover:clone(SET.cover||{}),exCfg:clone(SET.exCfg||{}),pos:clone(SET.pos||{}),tv:{...TV},local:clone(LOCAL)};
  $('setdlg').hidden=false;document.body.style.overflow='hidden';setRender();
 }
 const opt=(list,v)=>list.map(([k,n])=>`<option value="${k}" ${k===v?'selected':''}>${n}</option>`).join('');
@@ -577,7 +589,8 @@ function setPath(o,path,val){const ks=path.split('.');let x=o;for(let i=0;i<ks.l
 function getPath(o,path){return path.split('.').reduce((x,k)=>x==null?x:x[k],o)}
 const inp=(path,label,ph,type)=>`<label class="fld">${label}<input data-sp="${path}" value="${esc(getPath(draft,path)??'')}" ${ph?`placeholder="${esc(ph)}"`:''} ${type?`type="${type}"`:''}></label>`;
 const withCoverD=(p,l)=>{const c=(draft&&draft.cover||{})[p];if(!c)return l;const i=l.findIndex(x=>x.id===c);return i>0?[l[i],...l.slice(0,i),...l.slice(i+1)]:l};
-function markDirty(){const b=$('setsave');if(!b)return;b.classList.toggle('dirty',DIRTY);b.textContent=DIRTY?'Simpan perubahan':'Simpan'}
+function markDirty(){const b=$('setsave');if(!b)return;b.classList.toggle('dirty',DIRTY);b.textContent='Simpan';const dl=$('setdlg');if(dl)dl.classList.toggle('dirty',!!DIRTY);
+ if(!$('setsv')){const w=dl&&dl.querySelector('.setwrap');if(w){const bar=document.createElement('div');bar.className='setsv';bar.id='setsv';bar.innerHTML='<span><i aria-hidden="true"></i>Ada perubahan belum disimpan</span><button type="button" class="btn ghost" data-setbuang>Buang</button>';w.appendChild(bar);bar.appendChild(b)}}}
 function cfgEff(c,y,d,path){
  const cf=draft.exCfg[path]||{},e=y.exBase[d.custom?d.base:y.exBase.findIndex(b=>b.key===d.key)]||y.exBase[0];
  const av=(draft.avail[c]||Object.keys(draft.mats)).filter(k=>draft.mats[k]);
@@ -607,14 +620,30 @@ function setRender(){
   <button class="btn ghost" data-addmat>+ Tambah material</button>${openMat&&draft.mats[openMat]?matModal(openMat):''}`;
 
  }
- if(stab==='des'){
+ if(stab==='des'){applySty(draft.customSty);if(!S[dcat].s[dsty])dsty=0;
   const y=S[dcat].s[dsty]||S[dcat].s[0],sk=`${dcat}/${y.id}`,cust=draft.customEx[sk]||[];
   const list=[...y.exBase.map(e=>({e,key:e.key,n0:e.n0,t0:e.t0,custom:0})),...cust.map((x,ci)=>({key:x.key,n0:x.n||'Design baru',t0:x.t||'',custom:1,ci,base:+x.base||0}))];
   const conn=API()&&LOCAL.pin;
-  h+=`<div class="g2"><label class="fld">Kategori<select data-dcat>${CATS.map(c=>`<option value="${c}" ${c===dcat?'selected':''}>${S[c].n}</option>`).join('')}</select></label><label class="fld">Gaya<select data-dsty>${S[dcat].s.map((x,i)=>`<option value="${i}" ${i===dsty?'selected':''}>${esc(x.n)}</option>`).join('')}</select></label></div>
-  <label class="fld">Keterangan gaya ${esc(y.n)}<textarea data-sp="styleText.${sk}" rows="2">${esc(draft.styleText[sk]||y.t0)}</textarea></label>
-  ${conn?'':`<div class="ed warnbox"><b>Upload belum boleh.</b> Sambung Google dulu, kemudian isi PIN pasukan. <button class="btn dark" data-stab="con">Pergi ke Sambungan</button></div>`}
-  ${list.map(d=>{const path=`${sk}/${d.key}`,k=`exText.${path}`,media=withCoverD(path,G[path]||[]),hid=!!draft.hideTv[path];
+  const ci=(draft.customSty[dcat]||[]).findIndex(x=>x.id===y.id);
+  h+=`<div class="spills" role="group" aria-label="Kategori">${CATS.map(c=>`<button type="button" class="spl" data-dcatp="${c}" aria-pressed="${c===dcat}">${esc(S[c].n)}</button>`).join('')}</div>
+  <div class="spills" role="group" aria-label="Gaya">${S[dcat].s.map((x,i)=>`<button type="button" class="spl" data-dstyp="${i}" aria-pressed="${i===dsty&&!styForm}">${esc(x.n)}</button>`).join('')}<button type="button" class="spl add" data-addsty aria-pressed="${!!styForm}">+ Gaya</button></div>`;
+  if(styForm){const base=S[dcat].s.filter(x=>!x.cs);
+   h+=`<div class="ed nsty"><div class="ch"><h2>Gaya baru · ${esc(S[dcat].n)}</h2></div>
+    <label class="fld">Nama gaya<input id="nsn" placeholder="Contoh: Scandinavian" autocomplete="off"></label>
+    <label class="fld">Keterangan (keluar di karusel dan brochure)<textarea id="nst" rows="2" placeholder="Contoh: Kayu cerah, putih, ringkas"></textarea></label>
+    <p class="flab">Label kecil (pilihan)</p><div class="spills" role="radiogroup" aria-label="Label kecil">${['','Baru','Trend 2026','Popular','Paling laku'].map((t,i)=>`<label class="spl rad"><input type="radio" name="nstag" value="${t}" ${i===0?'checked':''}><span>${t||'Tiada'}</span></label>`).join('')}</div>
+    <label class="fld">Lukisan asas ikut gaya<select id="nsb">${base.map(x=>`<option value="${x.id}" ${x.id===y.id?'selected':''}>${esc(x.n)}</option>`).join('')}</select></label>
+    <div class="acts"><button type="button" class="btn ghost" data-nstyx>Batal</button><button type="button" class="btn red" data-nstyok>Tambah gaya</button></div>
+    <p class="mut">Gaya baru mula dengan satu design ("Design 1"). Lepas tu tukar nama, tambah gambar, atau tekan "+ Design baru".</p></div>`}
+  else{
+  if(ci>=0)h+=`<div class="ed"><div class="ch"><h2>Gaya sendiri</h2><span class="fb">Gaya baru</span></div><div class="g2"><label class="fld">Nama gaya<input data-sp="customSty.${dcat}.${ci}.n" data-styn value="${esc(y.n)}"></label><label class="fld">Label kecil<select data-sp="customSty.${dcat}.${ci}.tag">${['','Baru','Trend 2026','Popular','Paling laku'].map(t=>`<option value="${t}" ${t===(y.tag||'')?'selected':''}>${t||'Tiada'}</option>`).join('')}</select></label></div><div class="acts"><button type="button" class="btn ghost" data-delsty="${ci}">Padam gaya ni</button></div></div>`;
+  h+=`<details class="gdesc"${draft.styleText[sk]?' open':''}><summary>Keterangan gaya ${esc(y.n)}</summary><label class="fld"><span class="sr">Keterangan gaya ${esc(y.n)}</span><textarea data-sp="styleText.${sk}" rows="2">${esc(draft.styleText[sk]||y.t0)}</textarea></label></details>
+  ${conn?'':`<div class="ed warnbox"><b>Upload belum boleh.</b> Sambung Google dulu, kemudian isi PIN pasukan. <button class="btn dark" data-stab="con">Pergi ke ${esc(TABS.find(t=>t[0]==='con')[1])}</button></div>`}
+  ${desOpen&&list.some(d=>d.key===desOpen)?`<button type="button" class="dback" data-dback>‹ Semua design ${esc(y.n)}</button>`:''}
+  ${desOpen&&list.some(d=>d.key===desOpen)?'':`<div class="dlist">${list.map(d=>{const path=`${sk}/${d.key}`,k=`exText.${path}`,media=withCoverD(path,G[path]||[]),hid=!!draft.hideTv[path];
+    const nv=d.custom?d.n0:(getPath(draft,k+'.n')||d.n0),tv=d.custom?d.t0:(getPath(draft,k+'.t')||d.t0),m0=media.find(x=>!x.v)||media[0];
+    return `<div class="drow dz2" data-drop="${esc(path)}" data-lbl="${esc(nv)}"><button type="button" class="dopen" data-dopen="${esc(d.key)}" aria-label="Ubah ${esc(nv)}"><span class="dth">${m0?`<img src="${esc(img(m0.id,240))}" alt="" loading="lazy">`:`<b>${esc((nv||'?').charAt(0))}</b>`}</span><span class="dtx"><b>${esc(nv)}${d.custom?' <em>Baru</em>':''}</b><small>${esc(tv||'')}${media.length?` · ${media.length} gambar`:''}</small></span></button><label class="tgl" title="Tunjuk di TV"><input type="checkbox" data-tv="${esc(path)}" ${hid?'':'checked'}><i aria-hidden="true"></i><span class="sr">Tunjuk ${esc(nv)} di TV</span></label><button type="button" class="dgo" data-dopen="${esc(d.key)}" aria-label="Ubah ${esc(nv)}">›</button></div>`}).join('')}</div>`}
+  ${list.filter(d=>d.key===desOpen).map(d=>{const path=`${sk}/${d.key}`,k=`exText.${path}`,media=withCoverD(path,G[path]||[]),hid=!!draft.hideTv[path];
    const nm=d.custom?`customEx.${sk}.${d.ci}.n`:`${k}.n`,tt=d.custom?`customEx.${sk}.${d.ci}.t`:`${k}.t`;
    const nv=d.custom?d.n0:(getPath(draft,k+'.n')||d.n0),tv=d.custom?d.t0:(getPath(draft,k+'.t')||d.t0);
    return `<div class="ed dz2" id="ed-${esc(d.key)}" data-drop="${esc(path)}" data-lbl="${esc(nv)}">
@@ -626,8 +655,8 @@ function setRender(){
     <div class="media">${media.map(m=>`<figure class="${(draft.cover[path]===m.id||(!draft.cover[path]&&m===media[0]))?'cov':''}"><img src="${esc(img(m.id,300))}" alt="" loading="lazy"${(()=>{const k=POS;POS=draft.pos||{};const a=posAttr(m.id);POS=k;return a})()}>${m.v?'<span class="vb">▶</span>':''}<button class="mc" data-cov="${esc(path)}|${esc(m.id)}" title="Jadikan gambar utama" aria-label="Jadikan gambar utama">★</button><button class="mx2" data-delm="${esc(m.id)}" title="Padam" aria-label="Padam">✕</button>${m.v?'':`<button class="mpos" data-mpos="${esc(m.id)}" aria-label="Laras kedudukan gambar">Laras</button>`}</figure>`).join('')}
      <button class="addm" data-upex="${esc(path)}" data-lbl="${esc(nv)}">${PLUS}<span>Gambar / video</span></button></div>
    </div>`}).join('')}
-  <button class="btn dark" data-addex="${sk}">+ Tambah design baru dalam ${esc(y.n)}</button>
-  <p class="mut">★ = gambar utama (keluar dalam karusel TV). PC: boleh drag gambar terus ke kotak design. Video maksimum 35MB. Tekan Simpan selepas ubah nama, keterangan atau ★.</p>`;
+  ${desOpen?'':`<button class="btn dark" data-addex="${sk}">+ Design baru dalam ${esc(y.n)}</button>`}
+  <p class="mut">★ = gambar utama (keluar dalam karusel TV). PC: boleh drag gambar terus ke kotak design. Video maksimum 35MB. Tekan Simpan selepas ubah nama, keterangan atau ★.</p>`}
  }
  if(stab==='han'){
   h+=`<p class="mut">Senarai handle dalam dropdown. Upload gambar handle sebenar supaya staff dan customer nampak.</p>${draft.handles.map((x,i)=>`<div class="ed hed"><span class="hi big">${hIcon(x,1)}</span><div class="g2">${inp(`handles.${i}.n`,'Nama')}${inp(`handles.${i}.t`,'Keterangan')}<label class="fld">Rupa<select data-sp="handles.${i}.k">${opt(HK,x.k)}</select></label><label class="fld">Warna<input type="color" data-sp="handles.${i}.c" value="${esc(x.c||'#3a3530')}"></label></div><div class="acts"><button class="btn ghost" data-uph="${i}">Upload gambar</button><button class="btn ghost" data-delh="${i}">Padam</button></div></div>`).join('')}<button class="btn ghost" data-addh>+ Tambah handle</button>`;
@@ -668,12 +697,16 @@ function setRender(){
    <p class="mut" style="margin:0;font-size:13px">Lagu terus main bila app (APK) dibuka di TV, dan ulang tanpa henti. ${DEV==='tv'?'':'Link YouTube tak boleh main senyap, jadi guna fail MP3 (maksimum 35MB). Tekan Simpan selepas upload.'}</p></div>`;
  }
  if(stab==='co')h+=`<div class="g2">${inp('company.nama','Nama syarikat')}${inp('company.tel','No telefon syarikat')}${inp('company.alamat','Alamat showroom')}${inp('company.kilang','Alamat kilang')}</div><p class="mut">Keluar dalam brochure.</p>`;
- if(stab==='con')h+=`<p class="mut">Bahagian ni disimpan dalam ${DEV==='tv'?'TV':'peranti'} ni sahaja.${DEV==='tv'?' Tambah material, gambar dan detail dibuat dari telefon, tablet atau web.':''}</p>${DEV==='tv'?'':`<div class="g2">${inp('local.sales.n','Nama sales (dalam brochure)')}${inp('local.sales.p','No telefon sales','01x-xxx xxxx')}</div>`}
+ if(stab==='con'){const noApi=!draft.local.api&&!D.CONFIG.api;h+=`<p class="mut">Bahagian ni disimpan dalam ${DEV==='tv'?'TV':'peranti'} ni sahaja.${DEV==='tv'?' Tambah material, gambar dan detail dibuat dari telefon, tablet atau web.':''}</p>
+  ${DEV==='tv'?'':`<p class="sgrp">Saya</p><div class="g2">${inp('local.sales.n','Nama sales (dalam brochure)')}${inp('local.sales.p','No telefon sales','01x-xxx xxxx')}</div>`}
+  <p class="sgrp">Peranti</p>
+  <label class="fld">Jenis peranti ni<select data-sp="local.tvMode">${opt([['auto','Kesan sendiri'],['on','TV showroom (main sahaja, sorok butang ubah)'],['off','Telefon / PC (boleh ubah)']],draft.local.tvMode||'auto')}</select></label>
+  <div class="acts" style="justify-content:flex-start"><button class="btn ghost" data-test>Uji sambungan</button></div><p class="mut" id="conmsg" role="status"></p>
+  <details class="adv"${noApi?' open':''}><summary>Lanjutan <span>URL Google, PIN pasukan, muat semula gambar, versi app</span></summary>
   <div class="g2">${inp('local.api','URL sambungan Google (Web App)','https://script.google.com/macros/s/.../exec')}${inp('local.pin','PIN pasukan','','password')}</div>
   <p class="devnow">Peranti ni dikesan sebagai <b>${DEV==='tv'?'TV':DEV==='phone'?'Telefon':'Web / tablet'}</b> · Versi app <b>${APPV}</b>${PRE.total?` · Gambar dalam peranti <b>${PRE.done}/${PRE.total}</b>`:''}</p>
-  <label class="fld">Jenis peranti ni<select data-sp="local.tvMode">${opt([['auto','Kesan sendiri'],['on','TV showroom (main sahaja, sorok butang ubah)'],['off','Telefon / PC (boleh ubah)']],draft.local.tvMode||'auto')}</select></label>
-  <div class="acts"><button class="btn ghost" data-test>Uji sambungan</button><button class="btn ghost" data-regal>Muat semula gambar</button></div><p class="mut" id="conmsg" role="status"></p>
-  ${(draft.local.api||D.CONFIG.api)?`<div class="ed share"><div><h2 style="margin:0 0 4px;font-size:16px">Sambung peranti lain</h2><p class="mut" style="margin:0">Scan QR ni dengan telefon atau tablet lain, dan dia terus tersambung. Untuk APK dan TV, tampal URL dalam ruang URL di atas. Cara paling mudah untuk semua peranti: masukkan URL dalam <code>data.js</code>.</p></div><div class="shq">${qrSvg(location.origin+location.pathname+'?sambung='+encodeURIComponent(draft.local.api||D.CONFIG.api))}</div></div>`:''}`;
+  <div class="acts" style="justify-content:flex-start"><button class="btn ghost" data-regal>Muat semula gambar</button></div>
+  ${(draft.local.api||D.CONFIG.api)?`<div class="ed share"><div><h2 style="margin:0 0 4px;font-size:16px">Sambung peranti lain</h2><p class="mut" style="margin:0">Scan QR ni dengan telefon atau tablet lain, dan dia terus tersambung. Untuk APK dan TV, tampal URL dalam ruang URL di atas. Cara paling mudah untuk semua peranti: masukkan URL dalam <code>data.js</code>.</p></div><div class="shq">${qrSvg(location.origin+location.pathname+'?sambung='+encodeURIComponent(draft.local.api||D.CONFIG.api))}</div></div>`:''}</details>`}
  $('setbody').innerHTML=h;markDirty();
  const me=$('setbody').querySelector('.mes');if(me){me.scrollTop=keepSc.top;const f=keepSc.sp&&me.querySelector(`[data-sp="${keepSc.sp}"]`);if(f)f.focus();else if(!keepSc.sp&&!me.contains(document.activeElement)){const x=$('setbody').querySelector('.medlg .mcl');if(x)x.focus()}}
 }
@@ -681,13 +714,13 @@ const musId=u=>{const m=/[?&]id=([\w-]{20,})|\/file\/d\/([\w-]{20,})/.exec(Strin
 async function saveSet(){
  const apiChanged=(LOCAL.api||'')!==(draft.local.api||''),devChanged=(LOCAL.tvMode||'auto')!==(draft.local.tvMode||'auto');setTimeout(tvClass,0);
  LOCAL=draft.local;ls.set('myr-local',LOCAL);if(apiChanged){SYNC.sig='';SYNC.at=0;setTimeout(pull,50)}
- const PREVTV=(SET&&SET.tv)||{};const shared={v:1,mats:draft.mats,avail:draft.avail,warna:draft.warna,handles:draft.handles,addons:draft.addons,company:draft.company,styleText:draft.styleText,exText:draft.exText,customEx:draft.customEx,hideTv:draft.hideTv,cover:draft.cover,exCfg:draft.exCfg,pos:draft.pos,tv:draft.tv};
+ const PREVTV=(SET&&SET.tv)||{};const shared={v:1,mats:draft.mats,avail:draft.avail,warna:draft.warna,handles:draft.handles,addons:draft.addons,company:draft.company,styleText:draft.styleText,exText:draft.exText,customEx:draft.customEx,customSty:draft.customSty,hideTv:draft.hideTv,cover:draft.cover,exCfg:draft.exCfg,pos:draft.pos,tv:draft.tv};
  for(const c of CATS)if(!shared.avail[c].length){toast(`Sekurang-kurangnya satu material untuk ${S[c].n}.`,3500);return}
  SET=shared;ls.set('myr-set',SET);apply();render();musicSync();try{if(window.MYRNK)MYRNK.refresh()}catch(er){}
  if(API()&&LOCAL.pin){$('setsave').disabled=true;const oldMus=musId((PREVTV||{}).music),newMus=musId(shared.tv&&shared.tv.music);try{await post('saveSettings',{settings:shared});
   /* lagu lama yang diganti: padam dari folder lagu dalam Drive (server hanya padam fail dalam folder katalog) */
   if(oldMus&&oldMus!==newMus)post('delete',{id:oldMus}).then(()=>toast('Lagu lama dipadam dari Google Drive.',3500)).catch(()=>{});SYNC.sig=JSON.stringify(shared);SYNC.state='ok';SYNC.at=Date.now();syncBadge();toast('Disimpan untuk semua staff.')}catch(er){toast('Disimpan dalam telefon ni. '+er.message,4500)}$('setsave').disabled=false}
- else toast(API()?'Disimpan dalam peranti ni SAHAJA. Masukkan PIN dalam Sambungan untuk kongsi dengan staff.':'Disimpan dalam peranti ni SAHAJA. Sambung Google dulu untuk kongsi.',5000);
+ else toast(API()?'Disimpan dalam peranti ni SAHAJA. Masukkan PIN dalam Settings → Peranti ini → Lanjutan untuk kongsi dengan staff.':'Disimpan dalam peranti ni SAHAJA. Sambung Google dulu untuk kongsi.',5000);
  DIRTY=false;closeSheets();
  if(devChanged){toast('Jenis peranti ditukar. Memuat semula…');setTimeout(()=>location.reload(),900)}
 }
@@ -729,6 +762,16 @@ $('setbody').addEventListener('click',async ev=>{const b=ev.target.closest('butt
  if(d.upex){pickUpload(d.upex,d.lbl);return}
  if(b.hasAttribute('data-upmus')){if(!canUpload())return;upTarget={path:'lagu',label:'lagu latar',after:id=>{draft.tv.music=vurl(id);draft.tv.musicOn=1;DIRTY=true;TV={...draft.tv};musicSync();setRender();toast('Lagu dimuat naik. Tekan Simpan supaya TV guna lagu ni.',5000)}};$('up').value='';$('up').accept='audio/*,.mp3';$('up').click();return}
  if(d.stab){stab=d.stab;setRender();return}
+ if(d.dcatp){dcat=d.dcatp;dsty=0;desOpen='';styForm=0;setRender();return}
+ if(d.dstyp!==undefined){dsty=+d.dstyp;desOpen='';styForm=0;setRender();return}
+ if(b.hasAttribute('data-addsty')){styForm=1;desOpen='';setRender();requestAnimationFrame(()=>{const n=$('nsn');if(n)n.focus()});return}
+ if(b.hasAttribute('data-nstyx')){styForm=0;setRender();return}
+ if(b.hasAttribute('data-nstyok')){const n=($('nsn').value||'').trim();if(!n){toast('Isi nama gaya dulu.');$('nsn').focus();return}
+  const tg=($('setbody').querySelector('input[name=nstag]:checked')||{}).value||'',L=draft.customSty[dcat]=draft.customSty[dcat]||[];
+  L.push({id:'g'+Date.now().toString(36),n,t:($('nst').value||'').trim(),tag:tg,base:$('nsb').value});applySty(draft.customSty);dsty=S[dcat].s.length-1;styForm=0;DIRTY=true;markDirty();setRender();toast('Gaya ditambah. Tekan Simpan supaya semua staff nampak.',4000);return}
+ if(d.delsty!==undefined){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tekan lagi untuk padam gaya';return}const L=draft.customSty[dcat]||[],x=L[+d.delsty];if(x){L.splice(+d.delsty,1);delete draft.customEx[`${dcat}/${x.id}`]}applySty(draft.customSty);dsty=0;desOpen='';DIRTY=true;markDirty();setRender();return}
+ if(d.dopen){desOpen=d.dopen;setRender();const bd=$('setbody');if(bd)bd.scrollTop=0;requestAnimationFrame(()=>{const f=$('setbody').querySelector('[data-dback]');if(f)f.focus({preventScroll:true})});return}
+ if(b.hasAttribute('data-dback')){const k=desOpen;desOpen='';setRender();requestAnimationFrame(()=>{const f=$('setbody').querySelector(`.dopen[data-dopen="${CSS.escape(k)}"]`);if(f){f.focus({preventScroll:true});f.scrollIntoView({block:'center'})}});return}
  if(d.cfm||d.cfh||d.cfr||d.tvr!==undefined){DIRTY=true;setTimeout(markDirty,0)}
  if(d.tvr!==undefined){draft.tv={...TVDEF};TV={...TVDEF};musicSync();setRender();return}
  if(d.cfr){delete draft.exCfg[d.cfr];setRender();return}
@@ -741,8 +784,8 @@ $('setbody').addEventListener('click',async ev=>{const b=ev.target.closest('butt
  if(d.cov||d.addex||d.delex||d.addmat||d.delmat||d.addh||d.delh!==undefined||d.addw||d.delw||d.adda||d.dela!==undefined||d.nowimg){DIRTY=true;setTimeout(markDirty,0)}
  if(d.cov){const[p,id]=d.cov.split('|');draft.cover[p]=id;setRender();toast('Gambar utama dipilih. Tekan Simpan.');return}
  if(d.delm){if(b.dataset.sure!=='1'){for(const x of $('setbody').querySelectorAll('[data-sure]'))x.dataset.sure='';b.dataset.sure='1';toast('Tekan ✕ sekali lagi untuk padam.');return}try{await post('delete',{id:d.delm});toast('Dipadam.');await loadGallery(true)}catch(er){toast(er.message,4000)}return}
- if(d.addex){const sk=d.addex;(draft.customEx[sk]=draft.customEx[sk]||[]).push({key:'d'+Date.now().toString(36),n:'Design baru',t:'',base:0});setRender();const ed=$('setbody').querySelectorAll('.dz2');const last=ed[ed.length-1];if(last){last.scrollIntoView({block:'center'});const i=last.querySelector('input[data-sp]');if(i){i.focus();i.select()}}return}
- if(d.delex){const[sk,i]=d.delex.split('|');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tekan lagi untuk padam';return}draft.customEx[sk].splice(+i,1);setRender();return}
+ if(d.addex){const sk=d.addex,nk='d'+Date.now().toString(36);(draft.customEx[sk]=draft.customEx[sk]||[]).push({key:nk,n:'Design baru',t:'',base:0});desOpen=nk;setRender();const ed=$('setbody').querySelectorAll('.dz2');const last=ed[ed.length-1];if(last){last.scrollIntoView({block:'center'});const i=last.querySelector('input[data-sp]');if(i){i.focus();i.select()}}return}
+ if(d.delex){const[sk,i]=d.delex.split('|');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tekan lagi untuk padam';return}draft.customEx[sk].splice(+i,1);desOpen='';setRender();return}
  if(d.upw){const[k,i]=d.upw.split('|');const w=draft.warna[k][+i];if(!canUpload())return;upTarget={path:`warna/${k}`,label:w.n,onFile:async f=>{const c=await avgColor(f);if(c)w.c=c},after:id=>{w.img=id;DIRTY=true;markDirty();setRender();toast('Gambar swatch dipasang. Tekan Simpan supaya material berubah.',4000)}};$('up').value='';$('up').click();return}
  if(d.nowimg){const[k,i]=d.nowimg.split('|');delete draft.warna[k][+i].img;setRender();return}
  if(d.addw){(draft.warna[d.addw]=draft.warna[d.addw]||[]).push({n:'Warna baru',c:'#cccccc'});wcur=draft.warna[d.addw].length-1;setRender();const f=$('setbody').querySelector(`[data-sp="warna.${d.addw}.${wcur}.n"]`);if(f){f.focus();f.select()}return}
@@ -764,7 +807,7 @@ $('setsave').addEventListener('click',saveSet);
 /* ---------- events utama ---------- */
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b||b.closest('.gal')||b.closest('#matdlg')||b.closest('#setdlg .setbody')||b.closest('#settabs'))return;const d=b.dataset;
- if(b.hasAttribute('data-close')){if(b.closest('#setdlg')&&DIRTY&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Buang perubahan?';toast('Ada perubahan belum disimpan. Tekan "Buang perubahan?" untuk tutup tanpa simpan, atau tekan Simpan.',5000);setTimeout(()=>{b.dataset.sure='';b.textContent='Tutup'},5000);return}if(b.closest('#setdlg')){TV={...TVDEF,...(SET.tv||{})};musicSync();DIRTY=false;b.dataset.sure='';b.textContent='Tutup'}closeSheets();return}
+ if(b.hasAttribute('data-close')){if(b.closest('#setdlg')&&DIRTY&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Buang perubahan?';toast('Ada perubahan belum disimpan. Tekan "Buang perubahan?" untuk tutup tanpa simpan, atau tekan Simpan.',5000);setTimeout(()=>{b.dataset.sure='';b.textContent='Tutup'},5000);return}if(b.closest('#setdlg')){TV={...TVDEF,...(SET.tv||{})};musicSync();applySty(SET.customSty);desOpen='';styForm=0;DIRTY=false;b.dataset.sure='';b.textContent='Tutup'}closeSheets();return}
  if(d.cat){st.cat=d.cat;st.s=0;st.e=0;st.mat=null;st.adds.clear();st.dd=false;render();window.scrollTo({top:0});return}
  if(d.s!==undefined){st.s=+d.s;st.e=0;st.mat=null;st.dd=false;render();return}
  if(d.e!==undefined){st.e=+d.e;render();return}
@@ -778,12 +821,14 @@ document.addEventListener('click',ev=>{
  if(b.hasAttribute('data-up')){const{y,e}=cur();pickUpload(pathEx(st.cat,y,e),e.n);return}
  if(b.hasAttribute('data-qr')){const{y,e}=cur(),u=viewUrl(st.cat,y,e);$('qrn').textContent=`${e.n} · ${y.n}`;$('qrbig').innerHTML=qrSvg(u);$('qrl').textContent=u;$('qrdlg').hidden=false;return}
  if(b.id==='qrcp'){try{navigator.clipboard.writeText($('qrl').textContent).then(()=>toast('Link disalin.'),()=>toast('Tak dapat salin. Tekan lama pada link.'))}catch(er){}return}
- if(b.hasAttribute('data-bro')){openBro();return}
+ if(d.stp){STP=d.stp;render();const o=$('opt');if(o){o.scrollTop=0;const t=o.querySelector(`[data-stp="${d.stp}"][role=tab]`);if(t){try{t.focus({preventScroll:true})}catch(er){}t.scrollIntoView({block:'nearest',inline:'center'})}}if(DEV==='phone'){const pv=document.querySelector('.stp');if(pv&&pv.getBoundingClientRect().top<0)pv.scrollIntoView({block:'start'})}return}
+ if(b.hasAttribute('data-bro')){if(DEV!=='tv'&&!b.closest('[data-st="b"]')&&STP!=='b'&&!(st.cust||'').trim()){STP='b';render();requestAnimationFrame(()=>{const c=$('cust');if(c)c.focus()});return}openBro();return}
  if(b.id==='bdl'){downloadBro();return}
  if(b.id==='bpr'){try{if(window.MYRAndroid)window.MYRAndroid.print('Brochure MYR');else window.print()}catch(er){}$('bmsg').textContent='Pilih "Save as PDF" untuk simpan PDF.';return}
+ if(b.hasAttribute('data-setbuang')){TV={...TVDEF,...(SET.tv||{})};musicSync();applySty(SET.customSty);styForm=0;openSet0();toast('Perubahan dibuang.');return}
  if(b.id==='set'){openSet();return}
  if(b.hasAttribute('data-gosync')){stab='con';openSet();return}
- if(b.hasAttribute('data-edit')){const{y,e}=cur();stab='des';dcat=st.cat;dsty=st.s;openSet();requestAnimationFrame(()=>{const el=document.getElementById('ed-'+e.key);if(el){el.scrollIntoView({block:'center'});el.classList.add('over');setTimeout(()=>el.classList.remove('over'),1400)}});return}
+ if(b.hasAttribute('data-edit')){const{y,e}=cur();stab='des';dcat=st.cat;dsty=st.s;desOpen=e.key;styForm=0;openSet();requestAnimationFrame(()=>{const el=document.getElementById('ed-'+e.key);if(el){el.scrollIntoView({block:'center'});el.classList.add('over');setTimeout(()=>el.classList.remove('over'),1400)}});return}
 });
 document.addEventListener('change',ev=>{const t=ev.target;if(t.closest('#setdlg'))return;
  if(t.dataset&&t.dataset.a){t.checked?st.adds.add(t.dataset.a):st.adds.delete(t.dataset.a);render()}
@@ -801,7 +846,7 @@ const cardPx=()=>DEV==='tv'?1000:Math.min(2400,Math.max(1000,Math.ceil(800*Math.
 async function keepAwake(){try{if('wakeLock' in navigator&&!SH.lock){SH.lock=await navigator.wakeLock.request('screen');SH.lock.addEventListener('release',()=>{SH.lock=null})}}catch(er){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
 /* buka design dari karusel ke skrin Ubah (phone dan web) */
-function nkOpen(c,si,ei,rep){const hs=rep?'replaceState':'pushState';st.cat=c;st.s=si;st.e=ei;st.mat=null;st.adds.clear();st.dd=false;render();
+function nkOpen(c,si,ei,rep){const hs=rep?'replaceState':'pushState';STP='m';st.cat=c;st.s=si;st.e=ei;st.mat=null;st.adds.clear();st.dd=false;render();
  SH.mode='cfg';SH.cfgT=Date.now();document.body.className='mode-cfg nk-cfg';window.scrollTo(0,0);try{history[hs]({cfg:1},'');SH.pushed=true}catch(er){SH.pushed=false}}
 function backToShow(fromPop){if(SH.mode!=='cfg')return;
  if(!fromPop&&SH.pushed){SH.pushed=false;try{history.back();return}catch(er){}}
@@ -813,7 +858,14 @@ addEventListener('pointerdown',()=>{if(SH.mode==='cfg')SH.cfgT=Date.now()},true)
 {let slT=0;setInterval(()=>{if(document.hidden||SH.mode!=='cfg')return;const now=Date.now();
  if(now-slT>=SLIDE()&&$('gal').hidden){slT=now;stepSlides(document.querySelector('.pv.gm'))}
  if(DEV!=='phone'&&now-SH.cfgT>180000&&$('setdlg').hidden&&$('brodlg').hidden&&$('matdlg').hidden)backToShow()},250)}
-addEventListener('scroll',()=>{const s=document.querySelector('.stage');if(s)s.classList.toggle('mini',innerWidth<1081&&scrollY>120)},{passive:true});
+addEventListener('scroll',()=>{const s=document.querySelector('.stage');if(!s)return;
+ /* Kecilkan gambar bila skrol ke bawah. Hanya jika halaman cukup panjang selepas mengecil,
+    kalau tidak ketinggian berubah -> skrol tersepit -> gambar membesar balik -> berulang (gegar). */
+ const m=s.classList.contains('mini');let on=m;
+ if(innerWidth>=1081)on=false;
+ else if(!m&&scrollY>120){const pv=s.querySelector('.pv');const d=pv?Math.max(0,pv.offsetHeight-innerHeight*.24):0;on=document.documentElement.scrollHeight-innerHeight-d>160}
+ else if(m&&scrollY<24)on=false;
+ if(on!==m)s.classList.toggle('mini',on)},{passive:true});
 $('kol').addEventListener('click',()=>backToShow(false));
 
 /* ---------- pasang app + auto kemas kini ---------- */
@@ -840,7 +892,7 @@ window.MYRApp={DEV,NK,S,CATS,get M(){return M},get SET(){return SET},get TV(){re
 if(VIEW){SH.mode='view';document.body.className='mode-view';$('view').hidden=false;renderView()}
 else if(VMATK){SH.mode='view';document.body.className='mode-view';$('view').hidden=false;if(window.MYRMaterial)renderMatPage();else addEventListener('DOMContentLoaded',renderMatPage,{once:true})} /* lib/material.js dimuat selepas app.js */
 else{load();render();musicSync();SH.mode='nk';document.body.className='mode-nk';keepAwake()}
-if(JUSTLINKED)setTimeout(()=>toast('Peranti ni dah disambung. Isi PIN dalam Settings → Sambungan untuk upload.',5000),800);
+if(JUSTLINKED)setTimeout(()=>toast('Peranti ni dah disambung. Isi PIN dalam Settings → Peranti ini → Lanjutan untuk upload.',5000),800);
 tvClass();syncBadge();pull();
 {let ht=0;const start=ev=>{if(!ev.target.closest('.logo,.shd .brand,.shd>a,.shd>b,.shd>div:first-child'))return;clearTimeout(ht);ht=setTimeout(()=>{stab='tv';openSet();toast('Settings dibuka. Tekan Tutup bila siap.',3500)},3000)};
  const stop=()=>clearTimeout(ht);addEventListener('pointerdown',start,true);addEventListener('pointerup',stop,true);addEventListener('pointercancel',stop,true);
