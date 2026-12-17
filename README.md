@@ -165,7 +165,7 @@ Butang **Material** ada di sebelah Kabinet dapur, Wardrobe dan Kabinet TV, di TV
 Web, tablet dan telefon (satu skrin, tak perlu scroll halaman):
 
 - Web / tablet melintang: model 3D di kiri; di kanan butang **Material** (tekan untuk senarai pilihan) dan maklumat dalam tab **Kelebihan · Lapisan · Warna**.
-- Telefon / tablet menegak: model 3D di atas, tab maklumat di tengah, butang **Material** di bawah (buka senarai dari bawah). Leret model 3D ke kiri/kanan untuk tukar material. Butang Back tutup senarai dulu.
+- Telefon / tablet menegak: model 3D di atas, tab maklumat di tengah, butang **Material** di bawah (buka senarai dari bawah). Seret model 3D untuk pusing, cubit (2 jari) untuk zum, ketik 2× untuk balik asal. Tukar material guna butang **Material**. Butang Back tutup senarai dulu.
 - TV kekal guna deretan kad material di bawah dan remote.
 
 Remote TV:
@@ -287,3 +287,4 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Pil gaya di karusel: pusing ikut jalan paling dekat (gaya sebelah pusing sikit sahaja), tiada lagi satu pusingan penuh.
 - Kanta cembung: luncuran lebih licin (tiada lukis semula peta setiap frame, guna transform sahaja), dan kini juga di paparan detail TV (kekal nampak, tak hilang bila idle).
 - Kanta cembung kini untuk semua fokus remote/keyboard di TV, web dan tablet: karusel, detail TV, configurator web, skrin Material (kad, lapisan, warna, profil), Settings dan dialog. Kaca fokus lama (.lz) kini hanya di telefon. Di karusel kanta hilang lepas 5 saat; di skrin lain kekal selagi guna remote/keyboard, hilang bila guna tetikus/sentuh. Kotak tulisan (input) guna kaca rata supaya tulisan tak herot.
+- **3D Material interaktif (17 Dis):** pilih warna atau profil → model rapat dan terus duduk di **tengah** (label sembunyi). Seret (jari/tetikus) = pusing model; cubit 2 jari atau roda tetikus = zum (0.7×–3×); ketik 2× / klik 2× = balik asal. Papan kekunci: `+` `-` zum, `0` asal, Shift + anak panah pusing. Lepas pengguna pusing/zum, model tunggu 12 saat (`USER_WAIT`) baru balik ke paparan pecah asal. Leret untuk tukar material di phone dibuang (guna butang Material). Kod: `UV` / `resetView` dalam lib/material.js, `VW` dalam lib/mat3d.js.

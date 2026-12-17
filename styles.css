@@ -1994,3 +1994,7 @@ body:not(.mode-nk) .nk{display:none!important}
 /* configurator dari karusel baru: butang Koleksi di phone */
 body.nk-cfg .kol{display:flex!important}
 @media (prefers-reduced-motion:reduce){.nkc,.nkdet .scrim,.nkp .fade{transition:none!important}}
+/* 3D Material: seret pusing, cubit zum (tak skrol halaman bila jari atas model) */
+html #matx .mxstage.mx3on,html:not(.tv) #matx .mxstage.mx3on,html:not(.tv) #matx .mxstage.mx3on.many{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+html #matx .mxstage.mx3on.mxgrab{cursor:grabbing}
+html #matx .mxstage.mx3on .mxtags{touch-action:manipulation}
