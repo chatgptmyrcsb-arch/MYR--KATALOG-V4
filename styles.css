@@ -1998,3 +1998,205 @@ body.nk-cfg .kol{display:flex!important}
 html #matx .mxstage.mx3on,html:not(.tv) #matx .mxstage.mx3on,html:not(.tv) #matx .mxstage.mx3on.many{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 html #matx .mxstage.mx3on.mxgrab{cursor:grabbing}
 html #matx .mxstage.mx3on .mxtags{touch-action:manipulation}
+/* label "Mod gambar" (3D tak jalan) */
+#matx .mxmode{position:absolute;left:12px;bottom:10px;z-index:5;padding:4px 10px;border-radius:999px;background:#000000b3;border:1px solid #ffffff26;color:#ffffffb3;font-size:12px;line-height:1.3;pointer-events:none;white-space:nowrap}
+html.tv #matx .mxmode{font-size:14px}
+/* TV: QR material dipindah ke bawah kanan supaya tak tutup menu atas (Kabinet TV / Material) */
+html.tv #matx .mxqr{top:auto;bottom:12px;right:16px}
+/* butang warna/profil yang difokus membesar ke bawah, tak tutup tajuk "Profil pintu" / "Contoh warna" */
+#matx .cols button.kf{transform-origin:50% 0}
+#matx .prof button.kf{transform:scale(1.1);transform-origin:50% 50%}
+/* mod pusing remote TV (tahan OK): bingkai halus di sekeliling ruang 3D */
+#matx .mxstage.mxview::after{content:'Mod pusing';position:absolute;left:12px;top:8px;padding:4px 12px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:700;pointer-events:none}
+#matx .mxstage.mxview{box-shadow:inset 0 0 0 2px #ffffff40;border-radius:18px}
+
+/* ===================== CADANGAN B (TV sahaja): Baris Berlabel =====================
+   Peraturan: FOKUS (tempat remote sekarang) = putih. DIPILIH (pilihan aktif) = merah.
+   Satu gaya cincin untuk semua butang TV; kanta kaca dimatikan di TV (app.js trip). */
+html.tv{--fk:#fff;--sel:#e11d2a}
+html.tv :is(button,a[href],summary,label,input,select,textarea,[role=tab],[role=option],[role=button]):focus-visible,
+html.tv :is(button,[role=option],[role=tab]).kf{outline:3px solid var(--fk)!important;outline-offset:3px!important}
+html.tv #lens{display:none!important}
+html.tv #matx.mxhead .kf{outline:none!important}
+html.tv #matx.mxhead .prof button.kf img,html.tv #matx.mxhead .prof button.kf i.slab,html.tv #matx.mxhead .cols button.kf i{box-shadow:none!important}
+html.tv #matx.mxhead .prof button.kf,html.tv #matx.mxhead .cols button.kf{transform:none!important}
+
+/* ---- Cadangan B langkah 2: Karusel TV ----
+   Atas ke bawah: Kategori (tab atas) → Kad design → Gaya. Fokus = latar putih tulisan hitam. Dipilih = tulisan putih + garis/titik merah.
+   Baris yang tak dipakai malap. */
+.nk.tv .nkttl{visibility:hidden}
+.nk.tv .nkdock{top:calc(2.6*var(--u));bottom:auto;background:transparent;box-shadow:none;padding:0;z-index:6}
+.nk.tv .nkdock .cats{gap:4px}
+.nk.tv .nkdock .cats button{background:transparent;color:#ffffffa6;font-weight:600;border-radius:12px;padding:10px 20px;min-height:0;position:relative;transition:background .15s,color .15s,opacity .2s}
+.nk.tv .nkdock .cats button[aria-current=true]{background:transparent;color:#fff;font-weight:800}
+.nk.tv .nkdock .cats button[aria-current=true]::after{content:'';position:absolute;left:20px;right:20px;bottom:2px;height:3px;border-radius:2px;background:var(--sel)}
+.nk.tv .nkdock .cats button.kf{background:#fff!important;color:#111!important;outline:0!important}
+.nk.tv .nkdock .cats button.kf::after{background:var(--sel)}
+.nk.tv .nksty{bottom:calc(5.2*var(--u));gap:8px}
+.nk.tv .nksty button{background:#1c1c20;box-shadow:inset 0 0 0 1px #ffffff1f;color:#ffffffb3;border-radius:12px;padding:9px 18px;min-height:0;position:relative;transition:background .15s,color .15s,transform .15s}
+.nk.tv .nksty button[aria-pressed=true]{background:#1c1c20;color:#fff;font-weight:800}
+.nk.tv .nksty button[aria-pressed=true]::after{content:'';position:absolute;left:50%;bottom:3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--sel)}
+.nk.tv .nksty button.kf{background:#fff!important;color:#111!important;outline:0!important;transform:scale(1.06)}
+.nk.tv .nkrl{position:absolute;margin:0;font-size:max(12px,calc(1.05*var(--u)));font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffffff8c;z-index:4;pointer-events:none}
+.nk.tv .nkrls{left:0;right:0;text-align:center;bottom:calc(6.7*var(--u) + 34px)}
+.nk.tv .nkrld{left:calc(3*var(--u));top:calc(13.5%)}
+.nk.tv .nkkeys{position:absolute;left:0;right:0;bottom:calc(1.2*var(--u));margin:0;display:flex;justify-content:center;gap:18px;font-size:max(12px,calc(1.05*var(--u)));color:#ffffffa6;z-index:4;pointer-events:none}
+.nk.tv .nkkeys kbd{font:inherit;font-weight:700;color:#fff;background:#ffffff26;border-radius:6px;padding:2px 8px;margin-right:6px}
+/* baris tak aktif malap */
+.nk.tv .nkdock,.nk.tv .nksty,.nk.tv .nkrls{transition:opacity .2s}
+.nk.tv:not([data-zone=dock]) .nkdock .cats button:not([aria-current=true]){opacity:.55}
+.nk.tv:not([data-zone=sty]) .nksty,.nk.tv:not([data-zone=sty]) .nkrls{opacity:.5}
+.nk.tv[data-zone=sty] .nkrls,.nk.tv[data-zone=dock] .nkrld{color:#fff}
+
+/* ---- Cadangan B langkah 3: Material TV (baris berlabel) ----
+   Dek kad bawah dibuang; panel kanan: Material → Profil pintu → Warna → Lapisan. ▲▼ baris, ◀▶ pilihan. */
+html.tv #matx #mx-rail,html.tv #matx #mx-cap{display:none!important}
+html.tv #matx footer{padding:4px 0 14px}
+html.tv #matx .info .mxplus{margin-top:8px;gap:4px}
+html.tv #matx .info .mxplus li{font-size:14px!important}
+html.tv #matx .info .bars{margin-top:10px}
+html.tv #matx .mxrows{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+html.tv #matx .mxrow{transition:opacity .2s}
+html.tv #matx .mxrow:not(.on){opacity:.45}
+html.tv #matx.mxhead .mxrow{opacity:.45}
+html.tv #matx .mxrow>p,html.tv #matx .mxrow .prof>p,html.tv #matx .mxrow .cols>p{margin:0 0 6px!important;font-size:12px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffffff8c}
+html.tv #matx .mxrow.on>p,html.tv #matx .mxrow.on .prof>p,html.tv #matx .mxrow.on .cols>p{color:#fff}
+html.tv #matx .mxrow>p small{font-weight:600;letter-spacing:0;text-transform:none;color:#ffffff73;margin-left:6px;font-size:12px}
+html.tv #matx .mxrow .prof,html.tv #matx .mxrow .cols{margin:0!important}
+html.tv #matx .mxchips{display:flex;gap:8px;overflow:hidden;padding:5px 4px;scroll-behavior:auto}
+html.tv #matx .mxchip{flex:none;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:12px;background:#1c1c20;box-shadow:inset 0 0 0 1px #ffffff1f;color:#ffffffb3;font-size:14px;position:relative;white-space:nowrap;transition:background .15s,color .15s,transform .15s}
+html.tv #matx .mxchip b{font-weight:600}
+html.tv #matx .mxchip em{font-style:normal;font-size:12px;font-weight:800;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f}
+html.tv #matx .mxchip .mxsw{width:26px;height:26px;border-radius:7px;overflow:hidden;position:relative;flex:none;display:block}
+html.tv #matx .mxchip .mxsw>span{position:absolute;inset:0}
+html.tv #matx .mxchip .mxsw .b{clip-path:polygon(100% 0,100% 100%,0 100%)}
+html.tv #matx .mxchip.sel{color:#fff}
+html.tv #matx .mxchip.sel b{font-weight:800}
+html.tv #matx .mxchip.sel::after{content:'';position:absolute;left:50%;bottom:2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--sel)}
+html.tv #matx .mxchip.kf{background:#fff!important;color:#111!important;outline:0!important;transform:scale(1.05)}
+html.tv #matx .mxchip.kf em{background:#0000001a}
+/* profil & warna: dipilih = cincin merah, fokus = cincin putih */
+html.tv #matx .mxrow .prof button.on img,html.tv #matx .mxrow .prof button.on i.slab{box-shadow:0 0 0 2px #000,0 0 0 4px var(--sel)!important}
+html.tv #matx .mxrow .cols button.on i{box-shadow:0 0 0 2px #000,0 0 0 4px var(--sel)!important}
+html.tv #matx .mxrow .prof button.kf,html.tv #matx .mxrow .cols button.kf{outline:0!important;transform:scale(1.08)!important}
+html.tv #matx .mxrow .prof button.kf img,html.tv #matx .mxrow .prof button.kf i.slab,html.tv #matx .mxrow .cols button.kf i{box-shadow:0 0 0 2px #000,0 0 0 5px #fff!important}
+html.tv #matx .mxrow .prof button.kf.on img,html.tv #matx .mxrow .cols button.kf.on i{box-shadow:0 0 0 2px #000,0 0 0 5px #fff,0 0 0 8px var(--sel)!important}
+html.tv #matx .mxrow .prof>p{margin-bottom:12px!important}
+/* TV skrin rendah (960x540 dsb): buang ayat tambahan supaya semua baris muat */
+@media (max-height:620px){html.tv #matx .info .mxplus,html.tv #matx .mxeye{display:none!important}html.tv #matx .mxrows{gap:6px;margin-top:8px}html.tv #matx .mxrow .prof>p{margin-bottom:8px!important}html.tv #matx .mxbrow{margin:4px 0}}
+/* B3b: bar atas Material TV = sama dengan karusel (logo, label, tab tengah garis merah) */
+#matx .mxrl{display:none}
+html.tv #matx{--u:min(1vw,1.78vh)}
+html.tv #matx header{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(2.2*var(--u)) calc(3*var(--u)) 0}
+html.tv #matx .mxlogo{grid-column:1;align-items:baseline;gap:6px}
+html.tv #matx .mxlogo b{font-size:max(20px,calc(2.6*var(--u)));letter-spacing:-.04em}
+html.tv #matx .mxlogo span{font-size:max(13px,calc(1.4*var(--u)))}
+html.tv #matx .mxrl{display:block;position:absolute;left:calc(3*var(--u));top:calc(100% + 4px);margin:0;font-size:max(12px,calc(1.05*var(--u)));font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffffff8c;pointer-events:none;white-space:nowrap}
+html.tv #matx.mxhead .mxrl{color:#fff}
+html.tv #matx .cats{grid-column:2;background:none!important;box-shadow:none!important;padding:0;gap:4px;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.tv #matx .cats button{background:transparent!important;color:#ffffffa6!important;font-weight:600;border-radius:12px!important;padding:10px 20px;position:relative;box-shadow:none!important;text-shadow:none!important;outline:0!important;transform:none!important}
+html.tv #matx .cats button[aria-pressed=true]{color:#fff!important;font-weight:800}
+html.tv #matx .cats button[aria-pressed=true]::after{content:'';position:absolute;left:20px;right:20px;bottom:2px;height:3px;border-radius:2px;background:var(--sel)}
+html.tv #matx .cats button:focus{background:#fff!important;color:#111!important}
+html.tv #matx .cats .new{display:none}
+html.tv #matx .mxlogo b{line-height:1.5}
+html.tv #matx .cats button{font-size:max(13px,calc(1.3*var(--u)))}
+html.tv #matx .cats button:focus{box-shadow:none!important}
+html.tv #matx .cats button::before{display:none!important}
+html.tv #matx header{position:static}
+html.tv #matx .tvpin{position:absolute!important;margin:0!important;z-index:6;grid-column:auto!important;grid-row:auto!important}
+html.tv #matx .cats.tvpin{width:max-content}
+html.tv #matx .cats button{gap:.27em}
+html.tv #matx .mxlogo b{padding-right:0}
+html.tv #matx .mxlogo b::after{content:'.';position:static;width:auto;height:auto;background:none;border-radius:0;color:var(--red)}
+/* ===== Cadangan B — web & telefon, langkah 1: karusel (fokus = putih, dipilih = merah) ===== */
+.nk:not(.tv){--fk:#fff;--sel:#e11d2a}
+/* web/tablet: dock bawah */
+.nk:not(.tv):not(.ph) .nkdock .cats button{position:relative;background:transparent;color:#ffffffa6;font-weight:600;transition:background .15s,color .15s}
+.nk:not(.tv):not(.ph) .nkdock .cats button:hover{background:#ffffff14;color:#fff}
+.nk:not(.tv):not(.ph) .nkdock .cats button[aria-current=true]{background:transparent;color:#fff;font-weight:800}
+.nk:not(.tv):not(.ph) .nkdock .cats button[aria-current=true]::after{content:'';position:absolute;left:calc(1.6*var(--u));right:calc(1.6*var(--u));bottom:5px;height:3px;border-radius:2px;background:var(--sel)}
+.nk:not(.tv):not(.ph) .nkdock .cats button:focus-visible{background:#fff;color:#111;outline:0}
+/* web/tablet: pil gaya */
+.nk:not(.tv) .nksty button{position:relative;transition:background .15s,color .15s}
+.nk:not(.tv) .nksty button:hover{color:#fff;box-shadow:inset 0 0 0 1px #ffffff40}
+.nk:not(.tv) .nksty button[aria-pressed=true]{background:rgba(30,31,35,.72);color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px #ffffff59}
+.nk:not(.tv) .nksty button[aria-pressed=true]::after,.nkchips button[aria-pressed=true]::after{content:'';position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--sel)}
+.nk:not(.tv) .nksty button.kf,.nk:not(.tv) .nksty button:focus-visible{background:#fff;color:#111;outline:0;box-shadow:none}
+/* telefon: tab bawah */
+.nk.ph .nkdock .cats button{position:relative}
+.nk.ph .nkdock .cats button[aria-current=true]{background:transparent;color:#fff;font-weight:700}
+.nk.ph .nkdock .cats button[aria-current=true]::after{content:'';position:absolute;left:50%;top:2px;width:18px;height:3px;margin-left:-9px;border-radius:2px;background:var(--sel)}
+.nk.ph .nkdock .cats button:focus-visible{background:#fff;color:#111;outline:0}
+/* telefon: cip gaya atas */
+.nkchips button{position:relative}
+.nkchips button[aria-pressed=true]{background:rgba(255,255,255,.08);color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px #ffffff59}
+.nkchips button:focus-visible{background:#fff;color:#111;outline:0;box-shadow:none}
+/* ===== Web & telefon langkah 2: susun atur karusel web = TV (tab atas, label bawah logo, label GAYA) ===== */
+.nkrl{display:none}
+.nk:not(.tv):not(.ph) .nkttl{visibility:hidden}
+.nk:not(.tv):not(.ph) .nkdock{top:calc(2.6*var(--u));bottom:auto;background:transparent;box-shadow:none;padding:0;z-index:6}
+.nk:not(.tv):not(.ph) .nkdock .cats{gap:4px}
+.nk:not(.tv):not(.ph) .nkdock .cats button{border-radius:12px;padding:10px 20px;min-height:0}
+.nk:not(.tv):not(.ph) .nkdock .cats button[aria-current=true]::after{left:20px;right:20px;bottom:2px}
+.nk:not(.tv):not(.ph) .nksty{bottom:calc(5.2*var(--u));gap:8px;max-width:min(92vw,1500px)}
+.nk:not(.tv):not(.ph) .nksty button{background:#1c1c20;box-shadow:inset 0 0 0 1px #ffffff1f;color:#ffffffb3;border-radius:12px;padding:9px 18px;min-height:0}
+.nk:not(.tv):not(.ph) .nksty button:hover{color:#fff;box-shadow:inset 0 0 0 1px #ffffff40}
+.nk:not(.tv):not(.ph) .nksty button[aria-pressed=true]{background:#1c1c20;color:#fff;font-weight:800;box-shadow:inset 0 0 0 1px #ffffff1f}
+.nk:not(.tv):not(.ph) .nksty button[aria-pressed=true]::after{width:6px;height:6px;margin-left:-3px}
+.nk:not(.tv):not(.ph) .nksty button.kf,.nk:not(.tv):not(.ph) .nksty button:focus-visible{background:#fff;color:#111;box-shadow:none}
+.nk:not(.tv):not(.ph) .nkrl{display:block;position:absolute;margin:0;font-size:max(12px,calc(1.05*var(--u)));font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffffff8c;z-index:4;pointer-events:none}
+.nk:not(.tv):not(.ph) .nkrl[hidden]{display:none}
+.nk:not(.tv):not(.ph) .nkrls{left:0;right:0;text-align:center;bottom:calc(6.7*var(--u) + 34px)}
+.nk:not(.tv):not(.ph) .nkrld{left:calc(3*var(--u));top:calc(13.5%);color:#fff}
+/* nombor 1/3: pindah ke sebelah label, tak bertindih dengan pil */
+.nk:not(.tv):not(.ph) .nkcount{bottom:calc(2.4*var(--u) - 4px);font-size:max(12px,calc(1.05*var(--u)))}
+/* skrin web sempit: QR kecil, teks QR disorok supaya tak langgar tab */
+@media (max-width:1180px){.nk:not(.tv):not(.ph) .nkqr span,.nk:not(.tv):not(.ph) .nkqr>div{display:none}}
+@media (max-width:900px){.nk:not(.tv):not(.ph) .nkqr{display:none}}
+/* ===== Web & telefon langkah 3: halaman Material (fokus putih, dipilih merah, tiada kaca) ===== */
+#matx{--sel:#e11d2a;--fk:#fff}
+html.mx-on:not(.tv) #lens{display:none!important}
+/* web: bar atas sama dengan karusel web/TV */
+html:not(.tv) #matx.mxtop{--u:min(1vw,1.78vh)}
+html:not(.tv) #matx.mxtop header{position:static;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(2.2*var(--u)) calc(3*var(--u)) 0}
+html:not(.tv) #matx.mxtop .mxlogo{align-items:baseline;gap:6px}
+html:not(.tv) #matx.mxtop .mxlogo b{font-size:max(20px,calc(2.6*var(--u)));letter-spacing:-.04em;line-height:1.5;padding-right:0}
+html:not(.tv) #matx.mxtop .mxlogo b::after{content:'.';position:static;width:auto;height:auto;background:none;border-radius:0;color:var(--red)}
+html:not(.tv) #matx.mxtop .mxlogo span{font-size:max(13px,calc(1.4*var(--u)))}
+html:not(.tv) #matx.mxtop .mxrl{display:block;position:absolute;left:calc(3*var(--u));margin:0;font-size:max(12px,calc(1.05*var(--u)));font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;pointer-events:none;white-space:nowrap}
+html:not(.tv) #matx.mxtop .tvpin{position:absolute!important;margin:0!important;z-index:6;grid-column:auto!important;grid-row:auto!important}
+html:not(.tv) #matx.mxtop .cats.tvpin{width:max-content}
+/* tab kategori (web & telefon): tiada kotak kaca */
+html:not(.tv) #matx .cats{background:none!important;box-shadow:none!important;padding:0;gap:4px;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:not(.tv) #matx .cats button{background:transparent!important;color:#ffffffa6!important;font-weight:600;border-radius:12px!important;position:relative;box-shadow:none!important;text-shadow:none!important;outline:0!important;transform:none!important;gap:.27em}
+html:not(.tv) #matx.mxtop .cats button{padding:10px 20px;height:auto;font-size:max(13px,calc(1.3*var(--u)))}
+html:not(.tv) #matx .cats button:hover{background:#ffffff14!important;color:#fff!important}
+html:not(.tv) #matx .cats button[aria-pressed=true]{color:#fff!important;font-weight:800}
+html:not(.tv) #matx .cats button[aria-pressed=true]::after{content:'';position:absolute;left:14px;right:14px;bottom:2px;height:3px;border-radius:2px;background:var(--sel)}
+html:not(.tv) #matx.mxtop .cats button[aria-pressed=true]::after{left:20px;right:20px}
+html:not(.tv) #matx .cats button:focus-visible,html:not(.tv) #matx .cats button.lz{background:#fff!important;color:#111!important}
+html:not(.tv) #matx .cats button::before{display:none!important}
+/* tab Kelebihan / Lapisan / Warna */
+html:not(.tv) #matx .mxtabs{background:none;padding:0;gap:4px;border-radius:0;box-shadow:inset 0 -1px 0 #ffffff1f}
+html:not(.tv) #matx .mxtabs button{border-radius:10px 10px 0 0;position:relative;color:#ffffffa6;padding:10px 0 12px;transition:background .15s,color .15s}
+html:not(.tv) #matx .mxtabs button:hover{color:#fff;background:#ffffff0d}
+html:not(.tv) #matx .mxtabs button[aria-selected=true]{background:none;color:#fff;font-weight:800}
+html:not(.tv) #matx .mxtabs button[aria-selected=true]::after{content:'';position:absolute;left:22%;right:22%;bottom:0;height:3px;border-radius:2px;background:var(--sel)}
+html:not(.tv) #matx .mxtabs button:focus-visible,html:not(.tv) #matx .mxtabs button.lz{background:#fff!important;color:#111!important;outline:0!important;box-shadow:none!important;text-shadow:none!important}
+/* profil & warna: dipilih = cincin merah, fokus = cincin putih */
+html:not(.tv) #matx .prof button.on img,html:not(.tv) #matx .prof button.on i.slab{outline:0;box-shadow:0 0 0 2px #000,0 0 0 4px var(--sel)}
+html:not(.tv) #matx .cols button.on i{box-shadow:0 0 0 2px #000,0 0 0 4px var(--sel)}
+html:not(.tv) #matx .prof button.kf,html:not(.tv) #matx .cols button.kf{transform:none}
+html:not(.tv) #matx .prof button.kf img,html:not(.tv) #matx .prof button.kf i.slab,html:not(.tv) #matx .prof button:focus-visible img,html:not(.tv) #matx .cols button.kf i,html:not(.tv) #matx .cols button:focus-visible i{outline:0;box-shadow:0 0 0 2px #000,0 0 0 5px #fff}
+html:not(.tv) #matx .prof button.kf.on img,html:not(.tv) #matx .cols button.kf.on i,html:not(.tv) #matx .prof button.on:focus-visible img,html:not(.tv) #matx .cols button.on:focus-visible i{box-shadow:0 0 0 2px #000,0 0 0 5px #fff,0 0 0 8px var(--sel)}
+/* butang lain dalam Material: fokus putih rata (bukan kaca) */
+html:not(.tv) #matx :is(.mxpick,.mxshare,.mxsbx button):focus-visible{outline:3px solid #fff!important;outline-offset:3px;box-shadow:none!important}
+/* ===== Web & telefon langkah 4: detail ===== */
+/* butang utama tak boleh lebih kecil dari tulisan; kalau tak muat, butang lain turun baris */
+.nk:not(.tv):not(.ph) .nkp .acts{gap:8px}
+.nk:not(.tv):not(.ph) .nkp .btn{font-size:max(13px,calc(1.2*var(--u)));padding:0 calc(1.2*var(--u))}
+.nk:not(.tv):not(.ph) .nkp .btn.p{flex:1 0 auto}
+.nk:not(.tv):not(.ph) .nkp .btn.ic{width:max(44px,calc(4*var(--u)));padding:0}
+.nk:not(.tv) .nkp .btn:focus-visible,.nk:not(.tv) .nkp .x:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:1180px){.nk:not(.tv):not(.ph) .nkp .acts{flex-wrap:wrap}.nk:not(.tv):not(.ph) .nkp .btn.p{flex:1 0 100%}.nk:not(.tv):not(.ph) .nkp .btn.g:not(.ic){flex:1}}

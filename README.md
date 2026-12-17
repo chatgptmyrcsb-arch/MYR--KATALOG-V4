@@ -288,3 +288,21 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Kanta cembung: luncuran lebih licin (tiada lukis semula peta setiap frame, guna transform sahaja), dan kini juga di paparan detail TV (kekal nampak, tak hilang bila idle).
 - Kanta cembung kini untuk semua fokus remote/keyboard di TV, web dan tablet: karusel, detail TV, configurator web, skrin Material (kad, lapisan, warna, profil), Settings dan dialog. Kaca fokus lama (.lz) kini hanya di telefon. Di karusel kanta hilang lepas 5 saat; di skrin lain kekal selagi guna remote/keyboard, hilang bila guna tetikus/sentuh. Kotak tulisan (input) guna kaca rata supaya tulisan tak herot.
 - **3D Material interaktif (17 Dis):** pilih warna atau profil → model rapat dan terus duduk di **tengah** (label sembunyi). Seret (jari/tetikus) = pusing model; cubit 2 jari atau roda tetikus = zum (0.7×–3×); ketik 2× / klik 2× = balik asal. Papan kekunci: `+` `-` zum, `0` asal, Shift + anak panah pusing. Lepas pengguna pusing/zum, model tunggu 12 saat (`USER_WAIT`) baru balik ke paparan pecah asal. Leret untuk tukar material di phone dibuang (guna butang Material). Kod: `UV` / `resetView` dalam lib/material.js, `VW` dalam lib/mat3d.js.
+- **TV 3D Material dibaiki (17 Dis):**
+  1. WebGL dibuka dengan tetapan ringan dulu di TV, dan cuba 3 tahap sebelum guna gambar (`mkR` dalam lib/mat3d.js).
+  2. Fail 3D gagal dimuat → mod gambar, kemudian cuba semula sendiri setiap 20 saat / bila internet kembali. `three.min.js` disimpan dalam simpanan `myr-lib` (tak dimuat turun semula setiap versi; tukar nama simpanan dalam sw.js kalau three.js dikemas kini).
+  3. Label kecil "Mod gambar" bila 3D tak jalan ("peranti ni tak sokong 3D" atau "cuba muat 3D semula…").
+  4. GPU TV hilang konteks: model dibina semula sendiri; kalau tak pulih dalam 4 saat, renderer dibuang dan dicuba semula.
+  5. TV: bayang biasa (lebih ringan), tiada bayang pada tetapan paling ringan.
+  6. Mod gambar kini tetap papar Contoh warna dan boleh dipilih guna remote (gambar tak bertukar warna).
+  7. Petunjuk remote bawah ikut apa yang ada untuk material tu. Mod gambar: OK di dek tunjuk lapisan.
+  8. QR Material di TV dipindah ke bawah kanan (tak tutup menu atas lagi).
+  9. Kanta fokus atas butang warna/profil guna kaca rata (nama tak herot); profil difokus membesar 1.1× sahaja.
+  10. **Tahan OK** di TV = Mod pusing: ◀ ▶ pusing, ▲ ▼ zum, OK / Back siap. Balik sendiri lepas 12 saat tiada tekan.
+
+## Cadangan B — fokus & pilihan sekata (TV, web, telefon)
+- Satu peraturan di semua peranti: **Fokus = putih** (latar putih tulisan hitam, atau cincin putih). **Dipilih = merah** (garis merah bawah tab, titik merah bawah pil, cincin merah pada profil/warna). Kesan kaca (kanta) tidak dipakai lagi di karusel dan halaman Material.
+- TV: karusel (tab kategori atas → kad → gaya), halaman Material jadi baris berlabel (Material, Profil pintu, Contoh warna, Lapisan; ▲▼ tukar baris, ◀▶ pilih). Bar atas Material ikut kedudukan karusel tepat.
+- Web/tablet (≥761px): susun atur karusel sama dengan TV — tab kategori di atas tengah, label di bawah logo ("KABINET DAPUR · 21 REKAAN · SEMUA GAYA"), label GAYA atas pil, nombor 1/21 di bawah pil. Anak panah: ▲ tab, ▼ gaya. Halaman Material guna bar atas yang sama, tab Kelebihan/Lapisan/Warna bergaris merah.
+- Telefon: tab bawah kekal (bar merah kecil atas ikon dipilih), cip gaya titik merah, tab Material atas bergaris merah.
+- Detail: butang "Ubah warna & material" tak lagi terkeluar tulisan di skrin sempit.

@@ -3,14 +3,14 @@
    muat turun versi baru di belakang tabir, dan app muat semula sendiri bila selamat. */
 const V='myr-v1';
 const FONT='myr-font';
-const SHELL=['./','index.html','styles.css','data.js','draw.js','app.js','lib/material.js','lib/baru.js','lib/qrcode.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
+const SHELL=['./','index.html','styles.css','data.js','draw.js','app.js','lib/material.js','lib/mat3d.js','lib/baru.js','lib/qrcode.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{
  /* cache:'reload' supaya tak ambil salinan lama dari cache browser */
  e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>fetch(new Request(bust(u),{cache:'reload'})).then(r=>{if(r.ok)return c.put(u,r)}).catch(()=>{})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
  /* buang simpanan versi lama; gambar dari simpanan lama dipindah ke 'myr-img' supaya tak perlu muat turun semula */
- e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==FONT&&x!=='myr-img').map(async x=>{
+ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==FONT&&x!=='myr-img'&&x!=='myr-lib').map(async x=>{
   if(x.endsWith('-img')){try{const o=await caches.open(x),n=await caches.open('myr-img');for(const q of await o.keys()){const h=await o.match(q);if(h)await n.put(q,h)}}catch(er){}}
   return caches.delete(x)}))).then(()=>self.clients.claim()));
 });
@@ -30,6 +30,9 @@ self.addEventListener('fetch',e=>{
  /* fon: jarang berubah, guna simpanan dulu */
  if(u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com'){
   e.respondWith(caches.open(FONT).then(c=>c.match(r).then(h=>h||fetch(r).then(res=>put(FONT,r,res)))));return}
+ /* fail 3D (three.js, 600KB): jarang berubah, simpan berasingan supaya tak dimuat turun semula setiap versi baru */
+ if(u.origin===location.origin&&/\/lib\/three\.min\.js$/.test(u.pathname)){
+  e.respondWith(caches.open('myr-lib').then(c=>c.match(r,{ignoreSearch:true}).then(h=>h||fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}))));return}
  if(u.origin!==location.origin)return;
  /* halaman utama (termasuk ?view=… dan pautan sambung): sentiasa index.html dari simpanan */
  if(r.mode==='navigate'){

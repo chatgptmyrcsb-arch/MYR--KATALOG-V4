@@ -892,7 +892,7 @@ if('serviceWorker' in navigator)try{const had=!!navigator.serviceWorker.controll
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const cx=Math.min(Math.max(i,R),w-R),dx=(i-cx)/R,dy=(j-h/2)/R,r=Math.min(1,Math.hypot(dx,dy)),e=r*r*r,nx=(i-w/2)/(w/2),ny=(j-h/2)/(h/2);
    const ox=-(nx*.22+dx*e*.38),oy=-(ny*.22+dy*e*.38),q=(j*w+i)*4;d.data[q]=128+Math.max(-127,Math.min(127,ox*127));d.data[q+1]=128+Math.max(-127,Math.min(127,oy*127));d.data[q+2]=128;d.data[q+3]=255}
   x.putImageData(d,0,0);return cache[k]=c.toDataURL()}
- function rectOf(el){if(!el||!el.isConnected)return null;const t=el,card=false;const r=t.getBoundingClientRect();if(!r.width||!r.height)return null;return {x:r.left,y:r.top,w:r.width,h:r.height,card,fl:t.matches('input,textarea,select')}}
+ function rectOf(el){if(!el||!el.isConnected)return null;const t=el,card=false;const r=t.getBoundingClientRect();if(!r.width||!r.height)return null;return {x:r.left,y:r.top,w:r.width,h:r.height,card,fl:t.matches('input,textarea,select,#matx .cols button,#matx .prof button')}}
  function put(r,mv){const pad=r.card?0:5,W=Math.round(r.w+pad*2),H=Math.round(r.h+pad*2);L.classList.toggle('mv',!!mv);L.style.width=W+'px';L.style.height=H+'px';L.style.transform=`translate(${(r.x-pad).toFixed(1)}px,${(r.y-pad).toFixed(1)}px)`;
   const flat=H>80||!!r.fl; /* kanta besar (dari/ke kad): kaca biasa tanpa bengkok, elak herot */L.classList.toggle('flat',flat);if(!flat){const k=W+'x'+H;if(mapI._k!==k){mapI._k=k;mapI.setAttribute('width',W);mapI.setAttribute('height',H);dm.setAttribute('scale',Math.round(H*.55));
    /* semasa meluncur: regang peta sedia ada (murah). Peta tepat dilukis sekali bila sampai — elak tersentak di TV */
@@ -901,7 +901,8 @@ if('serviceWorker' in navigator)try{const had=!!navigator.serviceWorker.controll
  function base(to){const W=Math.round(to.w+10),H=Math.round(to.h+10);put({...to,card:false},true);L.style.transformOrigin='0 0';return {W,H}}
  function putMv(r,b){L.style.transform=`translate(${(r.x-5).toFixed(1)}px,${(r.y-5).toFixed(1)}px) scale(${((r.w+10)/b.W).toFixed(4)},${((r.h+10)/b.H).toFixed(4)})`}
  function arrive(to){cur=to}
- function trip(el,red){init();const to=rectOf(el);if(!to)return;tgt=el;cancelAnimationFrame(raf);
+ function trip(el,red){if(DEV==='tv'){hide();return} /* TV: cadangan B — tiada kanta, guna cincin putih (styles.css hujung) */
+  init();const to=rectOf(el);if(!to)return;tgt=el;cancelAnimationFrame(raf);
   const from=cur&&L.classList.contains('on')||cur&&cur.card?cur:to;L.classList.add('on');
   if(reduce.matches||from===to){put(to);arrive(to,red);return}
   const t0=performance.now(),D=480,ease=t=>1-Math.pow(1-t,4); /* lembut, tanpa lantunan */
