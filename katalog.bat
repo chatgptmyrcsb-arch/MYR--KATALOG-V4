@@ -1,12 +1,20 @@
 @echo off
+rem Jalan dari salinan dalam TEMP: git boleh ubah katalog.bat semasa hantar (pull/rebase),
+rem dan cmd baca fail .bat baris demi baris dari cakera. Salinan elak arahan jadi rosak.
+if /i not "%~1"=="--run" (
+  copy /y "%~f0" "%TEMP%\katalog-myr-run.bat" >nul
+  call "%TEMP%\katalog-myr-run.bat" --run "%~dp0."
+  exit /b
+)
 chcp 65001 >nul
 setlocal EnableExtensions EnableDelayedExpansion
-cd /d "%~dp0"
+cd /d "%~2"
 title Katalog MYR - Hantar update
 
 echo ==============================================
 echo    KATALOG MYR  -  Hantar update ke GitHub
 echo ==============================================
+echo Folder: %CD%
 echo.
 
 rem ---- Git dah dipasang? ----
@@ -60,6 +68,8 @@ for /f "tokens=1,2 delims=/" %%a in ("!path2!") do (
 )
 
 rem ---- Ambil keadaan terkini dari GitHub ----
+git rebase --abort >nul 2>nul
+git merge --abort >nul 2>nul
 echo Menyemak GitHub ^(mungkin minta log masuk kali pertama^) ...
 git fetch origin main >nul 2>nul
 if errorlevel 1 (
@@ -104,10 +114,27 @@ if errorlevel 1 (
   git add -A >nul 2>nul
   git commit -m "!msg!" >nul 2>nul
 )
+echo.
+echo Menghantar ke https://github.com/!user!/!repo! ...
 git push -u origin main
 if errorlevel 1 (
   echo.
   echo Hantar GAGAL. Semak internet atau log masuk GitHub, kemudian cuba lagi.
+  pause
+  exit /b 1
+)
+
+rem ---- pastikan GitHub betul-betul dapat commit ni ----
+set "lokal="
+set "gh="
+for /f "delims=" %%h in ('git rev-parse --short HEAD 2^>nul') do set "lokal=%%h"
+for /f "tokens=1" %%h in ('git ls-remote origin refs/heads/main 2^>nul') do set "gh=%%h"
+if defined gh set "gh=!gh:~0,7!"
+echo.
+echo Folder ni : !lokal!   ^|   GitHub : !gh!
+if not "!lokal!"=="!gh!" (
+  echo.
+  echo GitHub BELUM dapat versi folder ni. Screenshot tetingkap ni dan hantar pada Claude.
   pause
   exit /b 1
 )
