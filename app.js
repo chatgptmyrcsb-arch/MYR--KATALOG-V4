@@ -44,7 +44,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='17 Dis · Settings → Media, video & lagu dibaiki';
+const APPV='19 Dis · Lawatan kilang & showroom 360° (TV)';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -529,7 +529,7 @@ window.addEventListener('keydown',ev=>{if(ev.key==='Escape'||ev.key==='GoBack'||
 /* TV lambat (Mi Box dll): keydown Back sampai dulu dan dah tutup sesuatu, MYRBack sampai lewat. Token sekali guna, tahan 4 saat, supaya satu tekan = satu langkah sahaja */
 let BKX=0;
 window.MYRBack=function(){
- if(window.MYRKilang&&MYRKilang.isOpen()){MYRKilang.close();return true}
+ if(window.MYRKilang&&MYRKilang.isOpen()){(MYRKilang.back||MYRKilang.close)();return true}
  if(BK.open&&Date.now()-BK.t<4000){BK.t=0;BK.open=false;return true}
  if(window.MYRMaterial&&MYRMaterial.back&&MYRMaterial.back())return true;
  if(!$('matdlg').hidden){closeMatSheet(true);return true}

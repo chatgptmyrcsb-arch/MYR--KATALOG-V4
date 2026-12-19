@@ -313,3 +313,15 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - **Phone – Material**: jalur material di atas bar bawah; tekan 3D → 3D besar, yang lain turun; tarik/tekan pemegang putih untuk kembali.
 - **Konfigurator**: langkah bertab (Gaya, Design, Material, Warna, Handle, Profil, Aksesori, Brochure) + bar "Seterusnya ›" di bawah.
 - **Settings**: tab bergaris merah, bar "Simpan / Buang" muncul bila ada perubahan, senarai Design ringkas, **+ Gaya** untuk tambah gaya baru, tab **Peranti ini** (URL/PIN dalam "Lanjutan").
+
+
+## Lawatan kilang 360° dalam app (Disember 2026)
+- Tab "Kilang 360°" kini buka paparan 360° sendiri (tak lagi iframe). Versi TV siap dulu.
+- Skrin 1: senarai 8 bahagian (◀ ▶ pilih, OK mula berjalan). Skrin 2: pandangan orang pertama
+  (◀ ▶ pusing, ▲ maju, ▼ undur, OK info, Back senarai). Panduan butang menyala bila ditekan dan hilang sendiri lepas 4 saat. Peta dibuang (boleh hidupkan semula: map:1 dalam TOURS, lib/kilang.js).
+- Tak disentuh 30 saat: lawatan main sendiri.
+- Gambar 360° sebenar kilang dah dimasukkan: kilang/1.jpg … 8.jpg (jalur 4096x1024) + gambar kecil t1…t8.jpg. Cara tukar: kilang/BACA-SAYA.txt.
+- Teks stesen: senarai STN_K / STN_S dalam lib/kilang.js.
+- Tiada WebGL: guna gambar rata yang bergerak.
+- Tab "Showroom 360°" (Disember 2026): 19 ruang showroom, gambar dalam showroom/ (lihat showroom/BACA-SAYA.txt).
+  Guna paparan dan butang yang sama macam kilang, tanpa peta. Nama ruang: senarai STN_S dalam lib/kilang.js.

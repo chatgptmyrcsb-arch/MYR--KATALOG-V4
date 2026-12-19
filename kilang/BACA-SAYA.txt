@@ -1,23 +1,19 @@
 GAMBAR 360° LAWATAN KILANG
 ==========================
-Letak gambar panorama 360° di folder ni, nama ikut nombor bahagian:
+Folder ni dah ada 8 panorama kilang (1.jpg … 8.jpg) dan gambar kecil kad (t1.jpg … t8.jpg).
 
-  1.jpg  Gambaran keseluruhan
-  2.jpg  Pejabat admin
-  3.jpg  Pejabat design
-  4.jpg  Potong & tekan
-  5.jpg  Mortiser, tenoner & edging
-  6.jpg  Sanding
-  7.jpg  Sembur & kemasan
-  8.jpg  Pemasangan
+  1  Gambaran keseluruhan       5  Mortiser, tenoner & edging
+  2  Pejabat admin              6  Sanding
+  3  Pejabat design             7  Sembur & kemasan
+  4  Potong & tekan             8  Pemasangan
 
-Syarat gambar:
-- Jenis "equirectangular" (360 x 180), nisbah 2:1, contoh 4096 x 2048.
-- Saiz fail bawah 2 MB setiap satu (simpan sebagai JPG kualiti 80).
-- Pastikan anda pemilik gambar atau ada kebenaran pembuat lawatan asal.
+Nak tukar gambar? Ganti fail dengan nama yang sama.
+- Panorama penuh 2:1 (cth 4096 x 2048) = boleh tengok atas-bawah penuh.
+- Panorama jalur 4:1 (cth 4096 x 1024) = 360° keliling, atas-bawah terhad (macam sekarang).
+- Lebar paling besar 4096 piksel, JPG kualiti 80, bawah 2 MB setiap satu.
+- tN.jpg = gambar kecil kad, 400 x 200.
+Fail yang tiada akan diganti dengan "Gambar contoh".
+Lepas tukar, jalankan katalog.bat seperti biasa.
 
-Selagi fail belum ada, app tunjuk "Gambar contoh".
-Lepas letak fail, jalankan katalog.bat seperti biasa.
-
-Kedudukan stesen di peta bulat dan nama/penerangan boleh diubah dalam
+Nama, penerangan, kedudukan di peta dan arah mula setiap bahagian:
 lib/kilang.js (senarai STN di bahagian atas fail).

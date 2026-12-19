@@ -1,0 +1,8 @@
+GAMBAR 360° SHOWROOM
+====================
+19 panorama showroom (1.jpg … 19.jpg) dan gambar kecil kad (t1.jpg … t19.jpg).
+Susunan ikut nombor folder asal (01 Luar bangunan … 19 Tall unit oven).
+
+Nak tukar gambar? Ganti fail dengan nama yang sama (lebar paling besar 4096, JPG kualiti 80).
+Nama dan penerangan setiap ruang: lib/kilang.js, senarai STN_S.
+Lepas tukar, jalankan katalog.bat seperti biasa.
