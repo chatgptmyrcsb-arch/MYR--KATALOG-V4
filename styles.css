@@ -2642,3 +2642,19 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:2.2e
 .vrsw button:focus,.vrsw button:focus-visible{outline:none;background:#fff;color:#111}
 .vrx.tv .vrsw button{min-height:52px;font-size:19px;padding:0 26px}
 @media(max-width:760px){.vrt span{display:none}.vrx.ph [data-vrfull]{display:none}.vrsw button{min-height:38px;padding:0 14px;font-size:14px}}
+.vrbg2{opacity:0}
+/* dialog keluar app (Back di karusel) */
+.exdlg{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:#000b;padding:16px}
+.exdlg[hidden]{display:none}
+.exbox{width:min(520px,100%);background:var(--card);border:1px solid var(--line);border-radius:var(--rd-l);padding:28px;text-align:center;box-shadow:0 24px 60px #000c}
+.exbox h2{margin:0 0 8px;font-size:24px}
+.exbox p{margin:0 0 24px;color:var(--mut);font-size:15px;line-height:1.5}
+.exacts{display:flex;gap:12px;justify-content:center}
+.exb{flex:1;max-width:200px;height:52px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:700;font-size:16px}
+.exb.red{background:var(--red);color:#fff}
+.exb:focus{outline:4px solid #fff;outline-offset:3px}
+html.tv .exbox{zoom:1.35}
+/* FPS: skrin bersih semasa bergerak */
+.vrwt,.vrpill,.vrpad,.vrdrag,.vrnote,.vrwbtn{transition:opacity .3s}
+.vrx.moving .vrwt,.vrx.moving .vrpill,.vrx.moving .vrpad,.vrx.moving .vrdrag,.vrx.moving .vrnote,.vrx.moving .vrwbtn{opacity:0}
+.vrx.moving .vrmob{opacity:.55}

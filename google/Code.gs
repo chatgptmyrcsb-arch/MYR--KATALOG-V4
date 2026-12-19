@@ -42,6 +42,7 @@ function doGet(e) {
     if (a === 'settings') return out_({ ok: true, settings: readSettings_() });
     if (a === 'gallery') return out_({ ok: true, gallery: gallery_(e.parameter.fresh === '1') });
     if (a === 'ping') return out_({ ok: true });
+    if (a === 'lagu') return out_(lagu_(e.parameter.id));
     return out_({ ok: false, error: 'action' });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -180,7 +181,7 @@ function media_() {
     while (it.hasNext()) {
       const f = it.next();
       const mime = f.getMimeType();
-      if (!/^(video|audio)\//.test(mime) && !/\.(mp3|mp4|mov|m4a|webm)$/i.test(f.getName())) continue;
+      if (!/^(video|audio)\//.test(mime) && !/\.(mp3|mp4|mov|m4a|webm|aac|wav|ogg|oga|opus|flac)$/i.test(f.getName())) continue;
       out.push({ id: f.getId(), n: f.getName(), path: path, size: f.getSize(), mime: mime, t: f.getDateCreated().getTime() });
     }
     const sub = folder.getFolders();
@@ -215,6 +216,21 @@ function gallery_(fresh) {
   const txt = JSON.stringify(out);
   if (txt.length < 90000) cache.put('gal', txt, 300);
   return out;
+}
+
+/**
+ * Lagu latar untuk TV: hantar fail lagu (base64) bila TV tak dapat main terus dari link Drive.
+ * Hanya fail audio dalam folder "MYR Katalog Gambar" (bukan fail lain dalam Drive).
+ */
+function lagu_(id) {
+  let f;
+  try { f = DriveApp.getFileById(String(id || '')); } catch (x) { return { ok: false, error: 'tiada' }; }
+  const n = f.getName(), mime = f.getMimeType();
+  if (!/^audio\//.test(mime) && !/\.(mp3|m4a|aac|wav|ogg|oga|opus|flac)$/i.test(n)) return { ok: false, error: 'bukan lagu' };
+  if (!isInside_(f)) return { ok: false, error: 'luar folder' };
+  if (f.getSize() > 36 * 1024 * 1024) return { ok: false, error: 'besar' };
+  const m = /^audio\//.test(mime) ? mime : 'audio/mpeg';
+  return { ok: true, mime: m, b64: Utilities.base64Encode(f.getBlob().getBytes()) };
 }
 
 function out_(o) {

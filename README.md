@@ -331,3 +331,10 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - 360 View (Disember 2026): bar atas ada satu tab "360 View"; pilih Kilang / Showroom dalam bar tajuk (TV: tekan ▲).
 - Baiki: workflow GitHub Pages kini salin folder kilang/ dan showroom/ (sebelum ni gambar 360 tak sampai ke laman web).
 - Baiki: gambar kad yang gagal dimuat kini tukar ke gambar contoh (tak lagi kosong).
+
+## Kemas kini 19 Dis 2026: Back, keluar app, lagu
+
+- **Back remote**: setiap tekan = satu langkah ke belakang (detail → karusel, 360 jalan → senarai → karusel). Di karusel, Back buka dialog **"Keluar dari Katalog MYR?"** (Tidak / Keluar). Fokus mula di **Tidak**, jadi tak terkeluar tak sengaja.
+- **Home di TV**: app tutup terus (buka semula mula dari karusel). Perlu APK baru (dibina sendiri lepas push).
+- **Lagu latar**: sokong MP3, M4A, AAC, WAV, OGG, OPUS, FLAC. WMA / AMR ditolak dengan pesanan "tukar ke MP3". Kalau link Drive tak main, TV cuba link kedua, kemudian ambil fail melalui Code.gs dan simpan satu salinan dalam TV. Perlu deploy semula Code.gs sekali (lihat PASANG-GOOGLE.md).
+- **360 gaya FPS**: tahan ▲ terus jalan stesen demi stesen, tahan ◀ ▶ pusing licin, pandangan lebar paras mata, goyang langkah lebih jelas, skrin bersih semasa bergerak. Tak tekan: zoom out sikit dan pusing perlahan. Phone: tahan butang ›. Web: tahan kekunci anak panah.

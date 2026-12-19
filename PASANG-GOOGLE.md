@@ -75,3 +75,12 @@ Biasanya fail yang dipadam masuk **Trash** Google Drive dan hilang sendiri selep
 2. Ulang langkah 3 di atas (Deploy versi baru). Google mungkin minta kebenaran sekali lagi: tekan **Allow**.
 
 Tab Media akan tunjuk "ruang terus kosong" bila ini sudah aktif.
+
+## Kemas kini 19 Dis 2026: lagu latar lebih stabil (sekali sahaja)
+
+`Code.gs` ada tindakan baru `lagu`: bila TV tak dapat main lagu terus dari link Google Drive, TV ambil fail lagu melalui sambungan ni dan simpan satu salinan dalam TV (lagu terus main walaupun Drive lambat).
+
+1. Buka Apps Script, padam semua kod lama, tampal `google/Code.gs` yang baru, tekan **Save**.
+2. **Deploy → Manage deployments →** ikon pensel → **Version: New version → Deploy**. URL kekal sama, tak perlu tukar apa-apa dalam app.
+
+Format lagu yang disokong: MP3, M4A, AAC, WAV, OGG, OPUS, FLAC (had 35MB). WMA dan AMR tak boleh dimainkan di TV: tukar ke MP3 atau M4A dulu.

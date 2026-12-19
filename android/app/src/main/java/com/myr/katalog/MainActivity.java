@@ -36,6 +36,9 @@ public class MainActivity extends Activity {
     private static final int PICK = 41;
     private WebView web;
     private ValueCallback<Uri[]> pending;
+    private boolean isTv = false;
+    /** true semasa app sendiri buka skrin lain (pilih fail, link luar): bukan tekan Home */
+    private boolean launching = false;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -62,6 +65,7 @@ public class MainActivity extends Activity {
         } catch (Exception e) {
             // anggap bukan TV
         }
+        isTv = tv;
         s.setUserAgentString(s.getUserAgentString() + " MYRKatalogApp" + (tv ? " MYRTV" : ""));
 
         web.addJavascriptInterface(new Bridge(), "MYRAndroid");
@@ -74,6 +78,7 @@ public class MainActivity extends Activity {
                 if (!r.isForMainFrame()) return false;
                 if (u.startsWith(BuildConfig.APP_URL) || u.startsWith("file:///android_asset/")) return false;
                 try {
+                    launching = true;
                     startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl()));
                 } catch (Exception e) {
                     // tiada app untuk buka link ni
@@ -101,8 +106,18 @@ public class MainActivity extends Activity {
                     for (String one : t.split(",")) {
                         String x = one.trim().toLowerCase();
                         if (x.isEmpty()) continue;
-                        if (x.equals(".mp3")) x = "audio/mpeg";
-                        else if (x.startsWith(".")) continue;
+                        if (x.startsWith(".")) {
+                            // sambungan fail → jenis (lagu: mp3, m4a, aac, wav, ogg, opus, flac)
+                            switch (x) {
+                                case ".mp3": x = "audio/mpeg"; break;
+                                case ".m4a": case ".mp4a": x = "audio/mp4"; break;
+                                case ".aac": x = "audio/aac"; break;
+                                case ".wav": x = "audio/wav"; break;
+                                case ".ogg": case ".oga": case ".opus": x = "audio/ogg"; break;
+                                case ".flac": x = "audio/flac"; break;
+                                default: continue;
+                            }
+                        }
                         if (x.startsWith("audio/")) audio = true;
                         if (!types.contains(x)) types.add(x);
                     }
@@ -112,6 +127,7 @@ public class MainActivity extends Activity {
                 if (types.size() > 1) i.putExtra(Intent.EXTRA_MIME_TYPES, types.toArray(new String[0]));
                 i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, !audio);
                 try {
+                    launching = true;
                     startActivityForResult(Intent.createChooser(i, audio ? "Pilih lagu" : "Pilih gambar / video"), PICK);
                 } catch (Exception e) {
                     pending = null;
@@ -160,6 +176,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        launching = false;
         if (web != null) {
             web.onResume();
             web.evaluateJavascript("window.MYRLife&&MYRLife(true)", null);
@@ -180,6 +197,13 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         web.saveState(out);
+    }
+
+    /** TV: tekan Home = keluar app terus (buka semula mula dari karusel). */
+    @Override
+    protected void onUserLeaveHint() {
+        super.onUserLeaveHint();
+        if (isTv && !launching) finish();
     }
 
     @Override
@@ -264,6 +288,12 @@ public class MainActivity extends Activity {
                     toast("Cetak tak dapat di peranti ni");
                 }
             });
+        }
+
+        /** Butang "Keluar" dalam dialog web (Back di karusel). */
+        @JavascriptInterface
+        public void exit() {
+            runOnUiThread(MainActivity.this::finish);
         }
 
         @JavascriptInterface

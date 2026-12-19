@@ -10,7 +10,7 @@ self.addEventListener('install',e=>{
 });
 self.addEventListener('activate',e=>{
  /* buang simpanan versi lama; gambar dari simpanan lama dipindah ke 'myr-img' supaya tak perlu muat turun semula */
- e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==FONT&&x!=='myr-img'&&x!=='myr-lib').map(async x=>{
+ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==FONT&&x!=='myr-img'&&x!=='myr-lib'&&x!=='myr-lagu').map(async x=>{
   if(x.endsWith('-img')){try{const o=await caches.open(x),n=await caches.open('myr-img');for(const q of await o.keys()){const h=await o.match(q);if(h)await n.put(q,h)}}catch(er){}}
   return caches.delete(x)}))).then(()=>self.clients.claim()));
 });

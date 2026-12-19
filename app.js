@@ -44,7 +44,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='19 Dis · 360 View (Kilang & Showroom), gambar 360 dibaiki';
+const APPV='19 Dis · 360 gaya FPS, Back tanya sebelum keluar, lagu M4A/WAV/OGG/FLAC';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -252,14 +252,33 @@ function musicSync(){
  {const m=/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=)([\w-]{20,})/.exec(want)||/docs\.google\.com\/[^#]*[?&]id=([\w-]{20,})/.exec(want);if(m)want=`https://drive.usercontent.google.com/download?id=${encodeURIComponent(m[1])}&export=download&confirm=t`} /* link kongsi Google Drive → link terus fail */ /* link YouTube tak boleh main tanpa player di skrin: guna fail MP3 */
  const box=$('music');box.hidden=true;
  if(want===MUS.src){musicVol();return}
- MUS.src=want;box.innerHTML='';if(!want)return;
- box.innerHTML=`<audio src="${esc(want)}" autoplay loop preload="auto"></audio>`;musicVol();
- const a=box.querySelector('audio');const p=a.play();if(p&&p.catch)p.catch(()=>{});
- /* fail besar di Drive (>25MB) kadang dapat halaman amaran, bukan lagu: cuba link kedua, kemudian beritahu */
- const alt=want.includes('drive.usercontent.google.com')?want.replace('https://drive.usercontent.google.com/download','https://drive.google.com/uc'):'';
- a.addEventListener('error',()=>{if(alt&&a.src!==alt){a.src=alt;const q=a.play();if(q&&q.catch)q.catch(()=>{});return}
-  toast('Lagu tak dapat dimainkan. Di Google Drive, kongsi fail lagu sebagai "Sesiapa yang ada pautan", atau guna fail MP3 lebih kecil.',9000)});
+ MUS.src=want;MUS.n=(MUS.n||0)+1;const run=MUS.n;box.innerHTML='';if(!want)return;
+ const did=(/[?&]id=([\w-]{20,})/.exec(want)||[])[1]||'';
+ box.innerHTML=`<audio autoplay loop preload="auto"></audio>`;const a=box.querySelector('audio');musicVol();
+ const play=src=>{if(run!==MUS.n)return;a.src=src;const p=a.play();if(p&&p.catch)p.catch(()=>{})};
+ if(!did){a.addEventListener('error',()=>{if(run===MUS.n)toast('Lagu tak dapat dimainkan. Semak link lagu dalam Settings → Paparan TV.',8000)});play(want);return}
+ /* lagu dari Google Drive: 1) salinan dalam TV  2) link terus Drive  3) link kedua  4) ambil melalui sambungan Google (Code.gs), simpan dalam TV */
+ const alt=want.replace('https://drive.usercontent.google.com/download','https://drive.google.com/uc');
+ let step=0,ok=0;
+ const viaApi=async()=>{const u=await laguApi(did);if(run!==MUS.n)return;if(u){step=9;play(u);return}
+  toast(`Lagu tak dapat dimainkan${a.error?` (kod ${a.error.code})`:''}. Lagu asal (lagu.mp3) dimainkan dulu. Cuba: Settings → Media → Cuba lagu tu; kalau rosak, upload semula sebagai MP3 / M4A.`,10000);step=9;play('lagu.mp3')};
+ const next=()=>{if(run!==MUS.n||ok)return;step++;if(step===1)play(alt);else if(step===2)viaApi()};
+ a.addEventListener('error',()=>{if(step<9)next()});
+ a.addEventListener('playing',()=>{if(ok)return;ok=1;if(step<9)setTimeout(()=>laguApi(did,1),20000)},{once:false});
+ /* Drive diam (tiada error, tiada bunyi) lebih 25 saat → anggap gagal */
+ setTimeout(()=>{if(run===MUS.n&&!ok&&a.readyState<3&&step<9)next()},25000);
+ laguCached(did).then(u=>{if(run!==MUS.n)return;if(u){step=9;ok=1;play(u)}else play(want)});
 }
+/* salinan lagu dalam TV (Cache Storage): main laju, tak bergantung pada Drive. Simpan satu lagu sahaja. */
+const LCACHE='myr-lagu',lkey=id=>`/lagu-cache/${id}`;
+async function laguCached(id){try{if(!('caches' in window))return '';const c=await caches.open(LCACHE),r=await c.match(lkey(id));if(!r)return '';return URL.createObjectURL(await r.blob())}catch(er){return ''}}
+async function laguApi(id,bg){try{if(!API()||!('caches' in window)&&bg)return '';const c='caches' in window?await caches.open(LCACHE):null;
+  if(c&&bg&&await c.match(lkey(id)))return '';
+  const r=await fetch(API()+'?action=lagu&id='+encodeURIComponent(id),{cache:'no-store'}),j=await r.json();if(!j.ok||!j.b64)return '';
+  const bin=atob(j.b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const blob=new Blob([u8],{type:j.mime||'audio/mpeg'});
+  if(c){for(const k of await c.keys())await c.delete(k);await c.put(lkey(id),new Response(blob,{headers:{'content-type':blob.type}}))}
+  return bg?'':URL.createObjectURL(blob)}catch(er){return ''}}
 /* browser boleh sekat bunyi sebelum ada sentuhan: sentuhan / butang remote pertama mulakan lagu */
 function musicKick(){if(DEV!=='tv'||!MUS.src)return;const a=$('music').querySelector('audio');if(a&&a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}}
 addEventListener('pointerdown',musicKick,true);addEventListener('keydown',musicKick,true);
@@ -388,6 +407,9 @@ async function toB64(file){
 let upTarget=null;
 async function avgColor(f){try{const b=await createImageBitmap(f);const cv=document.createElement('canvas');cv.width=cv.height=16;const x=cv.getContext('2d');x.drawImage(b,0,0,16,16);const p=x.getImageData(0,0,16,16).data;let r=0,g=0,bl=0;for(let i=0;i<p.length;i+=4){r+=p[i];g+=p[i+1];bl+=p[i+2]}const n=p.length/4,h=v=>Math.round(v/n).toString(16).padStart(2,'0');return '#'+h(r)+h(g)+h(bl)}catch(er){return null}}
 const VMAX=35*1024*1024;
+/* jenis fail lagu ikut sambungan: telefon kadang beri jenis kosong / salah, Drive perlu jenis betul supaya TV boleh main */
+const AUMIME={mp3:'audio/mpeg',m4a:'audio/mp4',mp4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg',oga:'audio/ogg',opus:'audio/ogg',flac:'audio/flac',weba:'audio/webm'};
+const audMime=f=>{const x=(f.name.match(/\.([a-z0-9]+)$/i)||[])[1];return AUMIME[(x||'').toLowerCase()]||(/^audio\//.test(f.type)?f.type:'audio/mpeg')};
 /* cuba buka video / lagu: 'ok' boleh main, 'bad' rosak / format tak disokong, 'slow' tak sempat disemak */
 function playCheck(src,aud,ms){return new Promise(res=>{const m=document.createElement(aud?'audio':'video');let done=0;
  const end=r=>{if(done)return;done=1;clearTimeout(t);m.removeAttribute('src');try{m.load()}catch(er){}res(r)};
@@ -401,7 +423,8 @@ function pickUpload(path,label,after){
  upTarget={path,label,after};$('up').value='';$('up').click();
 }
 async function uploadFiles(files,t){
- const AUX=/\.(mp3|m4a|aac|wav|ogg|oga|opus)$/i,VXT=/\.(mp4|mov|m4v|webm|3gp)$/i,all=files.length;
+ const AUX=/\.(mp3|m4a|mp4a|aac|wav|ogg|oga|opus|flac|weba)$/i,VXT=/\.(mp4|mov|m4v|webm|3gp)$/i,NOAU=/\.(wma|amr|aiff?|ape|mid|midi|ra)$/i,all=files.length;
+ const no=files.filter(f=>NOAU.test(f.name));if(no.length){toast(`${no.map(f=>f.name).join(', ')}: format ni tak boleh dimainkan di TV / browser. Tukar ke MP3 atau M4A dulu (guna mana-mana app converter), kemudian upload semula.`,10000);files=files.filter(f=>!NOAU.test(f.name))}
  files=files.filter(f=>/^(image|video|audio)\//.test(f.type)||AUX.test(f.name)||VXT.test(f.name));
  if(!t)return;if(files.length<all)toast(`${all-files.length} fail bukan gambar, video atau lagu, jadi tidak dimuat naik.`,6000);if(!files.length)return;
  let ok=0,last=null,skip=0,slow=0;const bad=[];
@@ -417,7 +440,7 @@ async function uploadFiles(files,t){
    const d=new Date(),stamp=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}${String(d.getSeconds()).padStart(2,'0')}-${i+1}`;
    const ext=vid?((f.name.match(/\.[a-z0-9]+$/i)||[aud?'.mp3':'.mp4'])[0].toLowerCase()):'.jpg';
    const data=vid?await readB64(f):await toB64(f);
-   const j=await post('upload',{path:t.path,name:stamp+ext,mime:vid?(f.type||(aud?(/\.m4a$/i.test(f.name)?'audio/mp4':'audio/mpeg'):'video/mp4')):'image/jpeg',data});
+   const j=await post('upload',{path:t.path,name:stamp+ext,mime:vid?(aud?audMime(f):(f.type||'video/mp4')):'image/jpeg',data});
    if(vid){toast(`Menyemak ${aud?'lagu':'video'} boleh dimainkan…`,0);const r=await playCheckRemote(j.id,aud);
     /* rosak dalam peranti ni juga → padam. Kalau main dalam peranti tapi Drive belum hantar → simpan, semak kemudian di Media */
     if(r==='bad'&&!localOk){bad.push(f.name);try{await post('delete',{id:j.id})}catch(er){}continue}
@@ -523,23 +546,51 @@ $('gdel').addEventListener('click',async()=>{const p=gl[gi()];if(!p)return;const
 let SKIPPOP=0;
 window.addEventListener('popstate',()=>{if(SKIPPOP>0){SKIPPOP--;return}if(!$('matdlg').hidden){closeMatSheet(true);return}if(!$('gal').hidden){closeGal(true);return}if(typeof SH!=='undefined'&&SH.mode==='cfg')backToShow(true)});
 /* Butang Back remote (APK): MainActivity tanya MYRBack dulu. true = app dah tutup sesuatu, false = boleh keluar app */
-const anyOpen=()=>{try{const mx=document.getElementById('matx');return (mx&&!mx.hidden)||!$('matdlg').hidden||!$('gal').hidden||!$('setdlg').hidden||!$('brodlg').hidden||!$('qrdlg').hidden||SH.mode==='cfg'}catch(er){return false}};
-let BK={t:0,open:false};
-window.addEventListener('keydown',ev=>{if(ev.key==='Escape'||ev.key==='GoBack'||ev.key==='BrowserBack')BK={t:Date.now(),open:anyOpen()}},true);
+/* Gambaran keadaan skrin: berubah bila apa-apa dibuka / ditutup. Untuk tahu sama ada keydown Back dah buat kerja */
+const bkSig=()=>{try{const q=id=>{const e=document.getElementById(id);return e&&!e.hidden?1:0},d=document.getElementById('nkdet'),vx=document.getElementById('vrx'),nr=document.getElementById('nk');
+ return [d&&d.classList.contains('on')?1:0,(document.getElementById('nkp')||{}).childElementCount||0,q('matx'),q('matdlg'),q('gal'),q('setdlg'),q('brodlg'),q('qrdlg'),q('exdlg'),typeof SH!=='undefined'?SH.mode:'',window.MYRKilang&&MYRKilang.isOpen()?'v'+(vx&&vx.classList.contains('walk')?'w':''):'',nr&&nr.dataset.zone||''].join('|')}catch(er){return String(Math.random())}};
+let BK={t:0,s:''};
+window.MYRBackMark=()=>{BK={t:Date.now(),s:bkSig()}};
 /* TV lambat (Mi Box dll): keydown Back sampai dulu dan dah tutup sesuatu, MYRBack sampai lewat. Token sekali guna, tahan 4 saat, supaya satu tekan = satu langkah sahaja */
-let BKX=0;
-window.MYRBack=function(){
+/* ---------- keluar app: hanya dari karusel, selepas tanya ---------- */
+let EXOK=0;
+function exitAsk(){let d=$('exdlg');
+ if(!d){d=document.createElement('div');d.id='exdlg';d.className='exdlg';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','exh');
+  d.innerHTML=`<div class="exbox"><h2 id="exh">Keluar dari Katalog MYR?</h2><p>Tekan <b>Keluar</b> untuk tutup app, atau <b>Tidak</b> untuk terus melihat katalog.</p><div class="exacts"><button type="button" class="exb" data-exno>Tidak</button><button type="button" class="exb red" data-exyes>Keluar</button></div></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev.target===d||b&&b.hasAttribute('data-exno'))exitClose();else if(b&&b.hasAttribute('data-exyes'))exitGo()});
+}
+ EXOK=0;d.hidden=false;if(!d.contains(document.activeElement))EXF=document.activeElement;requestAnimationFrame(()=>{const n=d.querySelector('[data-exno]');if(n)n.focus()})}
+let EXF=null;
+/* kekunci semasa dialog keluar terbuka: dipanggil dari index.html sebelum modul lain (karusel / 360) */
+window.MYRExitKey=ev=>{const d=$('exdlg');if(!d||d.hidden)return false;const bs=[...d.querySelectorAll('button')],i=bs.indexOf(document.activeElement),k=ev.key,c=ev.keyCode;
+ if(k==='ArrowLeft'||k==='ArrowRight'||c===21||c===22)bs[(i<0?0:i+(k==='ArrowRight'||c===22?1:-1)+bs.length)%bs.length].focus();
+ else if(k==='Enter'||k===' '||c===23||c===66)(bs[i]||bs[0]).click();
+ else if(k==='Escape'||k==='GoBack'||k==='BrowserBack'||c===4||c===27)exitClose();
+ return true};
+function exitClose(){const d=$('exdlg');if(!d||d.hidden)return;d.hidden=true;EXOK=0;if(EXF&&EXF.isConnected)try{EXF.focus({preventScroll:true})}catch(er){}}
+function exitGo(){try{if(window.MYRAndroid&&MYRAndroid.exit){MYRAndroid.exit();return}}catch(er){}
+ /* APK lama tiada butang keluar: Back seterusnya keluar */
+ EXOK=Date.now();const d=$('exdlg');if(d)d.hidden=true;toast('Tekan Back sekali lagi untuk keluar.',4000)}
+function backStep(){
+ const ex=$('exdlg');if(ex&&!ex.hidden){exitClose();return true}
  if(window.MYRKilang&&MYRKilang.isOpen()){(MYRKilang.back||MYRKilang.close)();return true}
- if(BK.open&&Date.now()-BK.t<4000){BK.t=0;BK.open=false;return true}
  if(window.MYRMaterial&&MYRMaterial.back&&MYRMaterial.back())return true;
  if(!$('matdlg').hidden){closeMatSheet(true);return true}
  if(!$('gal').hidden){closeGal(true);return true}
  if(!$('setdlg').hidden||!$('brodlg').hidden||!$('qrdlg').hidden){closeSheets();return true}
  if(window.MYRNK&&SH.mode==='nk'&&MYRNK.back())return true;
  if(SH.mode==='cfg'){backToShow(true);return true}
- /* skrin utama: tekan Back dua kali untuk keluar app, elak terkeluar tak sengaja */
- if(Date.now()-BKX<3000){BKX=0;return false}
- BKX=Date.now();toast('Tekan Back sekali lagi untuk keluar.',3000);return true};
+ return false}
+window.MYRBack=function(){
+ try{
+  /* keydown Back dah tutup sesuatu → jangan buat langkah kedua */
+  if(BK.t&&Date.now()-BK.t<4000){const was=BK.s;BK={t:0,s:''};if(was!==bkSig())return true}
+  if(EXOK&&Date.now()-EXOK<8000){EXOK=0;return false}
+  if(backStep())return true;
+  /* skrin utama (karusel): tanya dulu, jangan terus keluar */
+  exitAsk();return true
+ }catch(er){try{closeSheets()}catch(e2){}return true}};
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'||ev.key==='BrowserBack'||ev.key==='GoBack'){if(!$('matdlg').hidden)closeMatSheet();else if(!$('gal').hidden)closeGal();else if(!$('setdlg').hidden&&openMat){const id=openMat;openMat='';setRender();const r=$('setbody').querySelector(`[data-om="${id}"]`);if(r)r.focus()}else if(!$('setdlg').hidden||!$('brodlg').hidden||!$('qrdlg').hidden)closeSheets();else if(SH.mode==='cfg')backToShow(false)}if($('gal').hidden)return;if(ev.key==='ArrowLeft')stepG(-1);if(ev.key==='ArrowRight')stepG(1)});
 
 /* ---------- Settings ---------- */
@@ -797,7 +848,7 @@ function setRender(){
    <div class="acts" style="justify-content:flex-start"><button class="btn dark" data-qrall>Tunjuk QR semua katalog</button></div></div>
    <div class="ed"><div class="ch"><h2>Lagu latar</h2><span class="mut">Main di TV sahaja, tiada apa keluar di skrin</span></div>
    <label class="ad"><input type="checkbox" data-spb="tv.musicOn" ${v.musicOn?'checked':''}><span>Main lagu di TV showroom</span></label>
-   ${DEV==='tv'?`<p class="mut" style="margin:0;font-size:13px">Tukar atau upload lagu dari telefon / web (Settings → Paparan TV).</p>`:`<div class="acts" style="justify-content:flex-start"><button class="btn dark" data-upmus>Upload lagu MP3</button><span class="mut" style="font-size:13px">${/drive\.(usercontent\.)?google/.test(v.music||'')?'Lagu sekarang: fail di Google Drive, folder <b>MYR Katalog Gambar → lagu</b>. Upload lagu baru = lagu lama dipadam sendiri lepas tekan Simpan.':(v.music||'')==='lagu.mp3'?'Guna fail lagu.mp3 dalam folder app.':'Guna link di bawah.'}</span></div>
+   ${DEV==='tv'?`<p class="mut" style="margin:0;font-size:13px">Tukar atau upload lagu dari telefon / web (Settings → Paparan TV).</p>`:`<div class="acts" style="justify-content:flex-start"><button class="btn dark" data-upmus>Upload lagu</button><span class="mut" style="font-size:13px">${/drive\.(usercontent\.)?google/.test(v.music||'')?'MP3, M4A, AAC, WAV, OGG, OPUS atau FLAC (had 35MB). Lagu sekarang: fail di Google Drive, folder <b>MYR Katalog Gambar → lagu</b>. Upload lagu baru = lagu lama dipadam sendiri lepas tekan Simpan.':(v.music||'')==='lagu.mp3'?'Guna fail lagu.mp3 dalam folder app.':'Guna link di bawah.'}</span></div>
    <label class="fld">Atau link fail MP3<input data-sp="tv.music" value="${esc(v.music||'')}" placeholder="lagu.mp3 atau https://.../lagu.mp3" inputmode="url" autocomplete="off"></label>`}
    ${sl('vol','Kuat bunyi',0,100,5,'%','Telefon dan web tak main lagu.')}
    <p class="mut" style="margin:0;font-size:13px">Lagu terus main bila app (APK) dibuka di TV, dan ulang tanpa henti. ${DEV==='tv'?'':'Link YouTube tak boleh main senyap, jadi guna fail MP3 (maksimum 35MB). Tekan Simpan selepas upload.'}</p></div>`;
@@ -873,7 +924,7 @@ $('setbody').addEventListener('click',async ev=>{const b=ev.target.closest('butt
  if(d.delh!==undefined){draft.handles.splice(+d.delh,1);setRender();return}
  if(d.uph!==undefined){const h=draft.handles[+d.uph];pickUpload(`handle/${h.id}`,h.n,id=>{h.img=id;setRender()});return}
  if(d.upex){pickUpload(d.upex,d.lbl);return}
- if(b.hasAttribute('data-upmus')){if(!canUpload())return;upTarget={path:'lagu',label:'lagu latar',after:id=>{draft.tv.music=vurl(id);draft.tv.musicOn=1;DIRTY=true;TV={...draft.tv};musicSync();setRender();toast('Lagu dimuat naik. Tekan Simpan supaya TV guna lagu ni.',5000)}};$('up').value='';$('up').accept='audio/*,.mp3';$('up').click();return}
+ if(b.hasAttribute('data-upmus')){if(!canUpload())return;upTarget={path:'lagu',label:'lagu latar',after:id=>{draft.tv.music=vurl(id);draft.tv.musicOn=1;DIRTY=true;TV={...draft.tv};musicSync();setRender();toast('Lagu dimuat naik. Tekan Simpan supaya TV guna lagu ni.',5000)}};$('up').value='';$('up').accept='audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac';$('up').click();return}
  if(d.stab){stab=d.stab;setRender();return}
  if(d.dcatp){dcat=d.dcatp;dsty=0;desOpen='';styForm=0;setRender();return}
  if(d.dstyp!==undefined){dsty=+d.dstyp;desOpen='';styForm=0;setRender();return}
