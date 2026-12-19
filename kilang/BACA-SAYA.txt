@@ -1,0 +1,23 @@
+GAMBAR 360° LAWATAN KILANG
+==========================
+Letak gambar panorama 360° di folder ni, nama ikut nombor bahagian:
+
+  1.jpg  Gambaran keseluruhan
+  2.jpg  Pejabat admin
+  3.jpg  Pejabat design
+  4.jpg  Potong & tekan
+  5.jpg  Mortiser, tenoner & edging
+  6.jpg  Sanding
+  7.jpg  Sembur & kemasan
+  8.jpg  Pemasangan
+
+Syarat gambar:
+- Jenis "equirectangular" (360 x 180), nisbah 2:1, contoh 4096 x 2048.
+- Saiz fail bawah 2 MB setiap satu (simpan sebagai JPG kualiti 80).
+- Pastikan anda pemilik gambar atau ada kebenaran pembuat lawatan asal.
+
+Selagi fail belum ada, app tunjuk "Gambar contoh".
+Lepas letak fail, jalankan katalog.bat seperti biasa.
+
+Kedudukan stesen di peta bulat dan nama/penerangan boleh diubah dalam
+lib/kilang.js (senarai STN di bahagian atas fail).
