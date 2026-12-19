@@ -92,10 +92,25 @@ public class MainActivity extends Activity {
                 pending = cb;
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("image/*");
-                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                // ikut jenis yang web minta (gambar / video / lagu), bukan gambar sahaja
+                java.util.ArrayList<String> types = new java.util.ArrayList<>();
+                boolean audio = false;
+                for (String t : p.getAcceptTypes()) {
+                    for (String one : t.split(",")) {
+                        String x = one.trim().toLowerCase();
+                        if (x.isEmpty()) continue;
+                        if (x.equals(".mp3")) x = "audio/mpeg";
+                        else if (x.startsWith(".")) continue;
+                        if (x.startsWith("audio/")) audio = true;
+                        if (!types.contains(x)) types.add(x);
+                    }
+                }
+                if (types.isEmpty()) types.add("image/*");
+                i.setType(types.size() == 1 ? types.get(0) : "*/*");
+                if (types.size() > 1) i.putExtra(Intent.EXTRA_MIME_TYPES, types.toArray(new String[0]));
+                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, !audio);
                 try {
-                    startActivityForResult(Intent.createChooser(i, "Pilih gambar"), PICK);
+                    startActivityForResult(Intent.createChooser(i, audio ? "Pilih lagu" : "Pilih gambar / video"), PICK);
                 } catch (Exception e) {
                     pending = null;
                     cb.onReceiveValue(null);

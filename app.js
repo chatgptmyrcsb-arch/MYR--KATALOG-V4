@@ -393,7 +393,7 @@ function playCheck(src,aud,ms){return new Promise(res=>{const m=document.createE
  const end=r=>{if(done)return;done=1;clearTimeout(t);m.removeAttribute('src');try{m.load()}catch(er){}res(r)};
  const t=setTimeout(()=>end('slow'),ms||30000);m.muted=true;m.preload='metadata';
  m.addEventListener('loadedmetadata',()=>end(aud||m.videoWidth>0?'ok':'bad'));m.addEventListener('error',()=>end('bad'));m.src=src})}
-async function playCheckRemote(id,aud){let r=await playCheck(vurl(id),aud);if(r==='bad'){await new Promise(x=>setTimeout(x,4000));r=await playCheck(vurl(id),aud)}return r}
+async function playCheckRemote(id,aud){let r='bad';for(const w of [0,5000,12000]){if(w)await new Promise(x=>setTimeout(x,w));r=await playCheck(vurl(id),aud,30000);if(r==='ok')return r}return r}
 const readB64=f=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(f)});
 function canUpload(){if(!API()||!LOCAL.pin){toast(!API()?'Upload perlukan sambungan Google. Isi dalam Settings → Peranti ini → Lanjutan.':'Masukkan PIN pasukan dalam Settings → Peranti ini → Lanjutan.',4200);return false}return true}
 function pickUpload(path,label,after){
@@ -401,28 +401,32 @@ function pickUpload(path,label,after){
  upTarget={path,label,after};$('up').value='';$('up').click();
 }
 async function uploadFiles(files,t){
- files=files.filter(f=>/^(image|video|audio)\//.test(f.type)||/\.mp3$/i.test(f.name));if(!files.length||!t)return;
+ const AUX=/\.(mp3|m4a|aac|wav|ogg|oga|opus)$/i,VXT=/\.(mp4|mov|m4v|webm|3gp)$/i,all=files.length;
+ files=files.filter(f=>/^(image|video|audio)\//.test(f.type)||AUX.test(f.name)||VXT.test(f.name));
+ if(!t)return;if(files.length<all)toast(`${all-files.length} fail bukan gambar, video atau lagu, jadi tidak dimuat naik.`,6000);if(!files.length)return;
  let ok=0,last=null,skip=0,slow=0;const bad=[];
  for(const [i,f] of files.entries()){
-  const aud=f.type.startsWith('audio/')||/\.mp3$/i.test(f.name),vid=aud||f.type.startsWith('video/');
+  const aud=f.type.startsWith('audio/')||AUX.test(f.name),vid=aud||f.type.startsWith('video/')||VXT.test(f.name);
   if(vid&&f.size>VMAX){skip++;continue}
+  let localOk=false;
   if(vid){const u=URL.createObjectURL(f),r=await playCheck(u,aud,15000);URL.revokeObjectURL(u);
-   if(r==='bad'){bad.push(f.name);continue}}
+   if(r==='bad'){bad.push(f.name);continue}localOk=r==='ok'}
   if(t.onFile&&!vid)await t.onFile(f);
   toast(`Upload ${i+1}/${files.length}${aud?' (lagu, mungkin lambat)':vid?' (video, mungkin lambat)':''}…`,0);
   try{
    const d=new Date(),stamp=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}${String(d.getSeconds()).padStart(2,'0')}-${i+1}`;
    const ext=vid?((f.name.match(/\.[a-z0-9]+$/i)||[aud?'.mp3':'.mp4'])[0].toLowerCase()):'.jpg';
    const data=vid?await readB64(f):await toB64(f);
-   const j=await post('upload',{path:t.path,name:stamp+ext,mime:vid?(f.type||(aud?'audio/mpeg':'video/mp4')):'image/jpeg',data});
+   const j=await post('upload',{path:t.path,name:stamp+ext,mime:vid?(f.type||(aud?(/\.m4a$/i.test(f.name)?'audio/mp4':'audio/mpeg'):'video/mp4')):'image/jpeg',data});
    if(vid){toast(`Menyemak ${aud?'lagu':'video'} boleh dimainkan…`,0);const r=await playCheckRemote(j.id,aud);
-    if(r==='bad'){bad.push(f.name);try{await post('delete',{id:j.id})}catch(er){}continue}
-    if(r==='slow')slow++}
+    /* rosak dalam peranti ni juga → padam. Kalau main dalam peranti tapi Drive belum hantar → simpan, semak kemudian di Media */
+    if(r==='bad'&&!localOk){bad.push(f.name);try{await post('delete',{id:j.id})}catch(er){}continue}
+    if(r!=='ok')slow++}
    ok++;last=j.id;
   }catch(er){toast(er.message,4500);return}
  }
  if(bad.length)toast(`${ok?`${ok} fail masuk ke ${t.label}. `:''}${bad.length} fail tak boleh dimainkan dan tidak disimpan dalam Drive: ${bad.join(', ')}. Export semula sebagai MP4 (H.264) atau MP3, kemudian upload lagi.`,12000);
- else toast(`${ok} fail masuk ke ${t.label}.${skip?` ${skip} terlalu besar (had 35MB), tidak dimuat naik.`:''}${slow?' Internet perlahan, semakan tak sempat habis: semak di Settings → Media.':''}`,skip||slow?7000:4000);
+ else toast(`${ok} fail masuk ke ${t.label}.${skip?` ${skip} terlalu besar (had 35MB), tidak dimuat naik.`:''}${slow?' Drive belum dapat main fail ni lagi (biasanya beberapa minit untuk fail baru). Fail disimpan; semak kemudian di Settings → Media.':''}`,skip||slow?7000:4000);
  if(t.after&&last)t.after(last);await loadGallery(true);if(MED.list)MED.list=null;
 }
 $('up').addEventListener('change',ev=>{const t=upTarget;ev.target.accept='image/*,video/*';uploadFiles([...ev.target.files],t)});
@@ -792,7 +796,7 @@ function setRender(){
    <div class="acts" style="justify-content:flex-start"><button class="btn dark" data-qrall>Tunjuk QR semua katalog</button></div></div>
    <div class="ed"><div class="ch"><h2>Lagu latar</h2><span class="mut">Main di TV sahaja, tiada apa keluar di skrin</span></div>
    <label class="ad"><input type="checkbox" data-spb="tv.musicOn" ${v.musicOn?'checked':''}><span>Main lagu di TV showroom</span></label>
-   ${DEV==='tv'?`<p class="mut" style="margin:0;font-size:13px">Tukar atau upload lagu dari telefon / web (Settings → Paparan TV).</p>`:`<div class="acts" style="justify-content:flex-start"><button class="btn dark" data-upmus>Upload lagu MP3</button><span class="mut" style="font-size:13px">${/drive\.google/.test(v.music||'')?'Lagu sekarang: fail di Google Drive, folder <b>MYR Katalog Gambar → lagu</b>. Upload lagu baru = lagu lama dipadam sendiri lepas tekan Simpan.':(v.music||'')==='lagu.mp3'?'Guna fail lagu.mp3 dalam folder app.':'Guna link di bawah.'}</span></div>
+   ${DEV==='tv'?`<p class="mut" style="margin:0;font-size:13px">Tukar atau upload lagu dari telefon / web (Settings → Paparan TV).</p>`:`<div class="acts" style="justify-content:flex-start"><button class="btn dark" data-upmus>Upload lagu MP3</button><span class="mut" style="font-size:13px">${/drive\.(usercontent\.)?google/.test(v.music||'')?'Lagu sekarang: fail di Google Drive, folder <b>MYR Katalog Gambar → lagu</b>. Upload lagu baru = lagu lama dipadam sendiri lepas tekan Simpan.':(v.music||'')==='lagu.mp3'?'Guna fail lagu.mp3 dalam folder app.':'Guna link di bawah.'}</span></div>
    <label class="fld">Atau link fail MP3<input data-sp="tv.music" value="${esc(v.music||'')}" placeholder="lagu.mp3 atau https://.../lagu.mp3" inputmode="url" autocomplete="off"></label>`}
    ${sl('vol','Kuat bunyi',0,100,5,'%','Telefon dan web tak main lagu.')}
    <p class="mut" style="margin:0;font-size:13px">Lagu terus main bila app (APK) dibuka di TV, dan ulang tanpa henti. ${DEV==='tv'?'':'Link YouTube tak boleh main senyap, jadi guna fail MP3 (maksimum 35MB). Tekan Simpan selepas upload.'}</p></div>`;
