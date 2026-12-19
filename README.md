@@ -338,3 +338,5 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - **Home di TV**: app tutup terus (buka semula mula dari karusel). Perlu APK baru (dibina sendiri lepas push).
 - **Lagu latar**: sokong MP3, M4A, AAC, WAV, OGG, OPUS, FLAC. WMA / AMR ditolak dengan pesanan "tukar ke MP3". Kalau link Drive tak main, TV cuba link kedua, kemudian ambil fail melalui Code.gs dan simpan satu salinan dalam TV. Perlu deploy semula Code.gs sekali (lihat PASANG-GOOGLE.md).
 - **360 gaya FPS**: tahan ▲ terus jalan stesen demi stesen, tahan ◀ ▶ pusing licin, pandangan lebar paras mata, goyang langkah lebih jelas, skrin bersih semasa bergerak. Tak tekan: zoom out sikit dan pusing perlahan. Phone: tahan butang ›. Web: tahan kekunci anak panah.
+- **360 toleh kepala**: tekan ◀ / ▶ sekali = kepala menoleh (~40°); tekan lagi arah sama = badan ikut pusing (langkah + bunyi tapak); arah bertentangan = pandang depan semula.
+- **Nama ruang macam game**: tiada tulisan tetap semasa berjalan. Nama ruang keluar besar di atas bila sampai tempat baru, hilang sendiri lepas ~3 saat.

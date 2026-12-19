@@ -2658,3 +2658,12 @@ html.tv .exbox{zoom:1.35}
 .vrwt,.vrpill,.vrpad,.vrdrag,.vrnote,.vrwbtn{transition:opacity .3s}
 .vrx.moving .vrwt,.vrx.moving .vrpill,.vrx.moving .vrpad,.vrx.moving .vrdrag,.vrx.moving .vrnote,.vrx.moving .vrwbtn{opacity:0}
 .vrx.moving .vrmob{opacity:.55}
+/* 360: tiada tulisan tetap semasa berjalan; nama ruang keluar di atas bila sampai (macam game) */
+.vrx .vrwt,.vrx .vrpill{display:none}
+.vrarea{position:absolute;left:0;right:0;top:9%;text-align:center;pointer-events:none;opacity:0;transform:translateY(-10px);transition:opacity .6s,transform .6s;text-shadow:0 2px 14px #000,0 0 3px #000}
+.vrarea.on{opacity:1;transform:none}
+.vrarea small{display:block;color:var(--redt);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:14px;margin-bottom:4px}
+.vrarea b{display:block;font-size:42px;font-weight:800;letter-spacing:.01em;line-height:1.1;padding:0 16px}
+.vrarea b::after{content:"";display:block;width:64px;height:3px;margin:12px auto 0;background:var(--red);border-radius:2px}
+.vrx.tv .vrarea small{font-size:18px}.vrx.tv .vrarea b{font-size:60px}
+@media (max-width:700px){.vrarea{top:12%}.vrarea small{font-size:12px}.vrarea b{font-size:28px}}
