@@ -70,6 +70,8 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 String u = r.getUrl().toString();
+                // iframe (cth lawatan kilang 360°) kekal dalam app; hanya halaman utama ke luar dibuka di browser
+                if (!r.isForMainFrame()) return false;
                 if (u.startsWith(BuildConfig.APP_URL) || u.startsWith("file:///android_asset/")) return false;
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl()));
