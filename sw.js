@@ -3,7 +3,7 @@
    muat turun versi baru di belakang tabir, dan app muat semula sendiri bila selamat. */
 const V='myr-v1';
 const FONT='myr-font';
-const SHELL=['./','index.html','styles.css','data.js','draw.js','app.js','lib/material.js','lib/mat3d.js','lib/baru.js','lib/kilang.js','lib/qrcode.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
+const SHELL=['./','index.html','styles.css','data.js','draw.js','app.js','lib/material.js','lib/mat3d.js','lib/baru.js','lib/qrcode.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{
  /* cache:'reload' supaya tak ambil salinan lama dari cache browser */
  e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>fetch(new Request(bust(u),{cache:'reload'})).then(r=>{if(r.ok)return c.put(u,r)}).catch(()=>{})))).then(()=>self.skipWaiting()));

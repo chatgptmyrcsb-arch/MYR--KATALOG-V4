@@ -79,7 +79,7 @@ const ADDON=[
 ];
 
 /* ===== SYARIKAT (untuk brochure) — tukar alamat penuh di sini ===== */
-const COMPANY={nama:'MYR Furniture',alamat:'Showroom Lundang, Kota Bharu, Kelantan',kilang:'Kilang: Wakaf Bharu, Kg Delima',tel:'',vr:'https://timbereality.my/vr/myrfurniture_factory/'};
+const COMPANY={nama:'MYR Furniture',alamat:'Showroom Lundang, Kota Bharu, Kelantan',kilang:'Kilang: Wakaf Bharu, Kg Delima',tel:''};
 
 /* ===== SAMBUNGAN =====
    api: URL Web App Google Apps Script (lihat PASANG-GOOGLE.md). Kosong = mod tanpa sambungan. */
