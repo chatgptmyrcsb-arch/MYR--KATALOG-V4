@@ -2609,3 +2609,28 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:2.2e
 .vrpad{transition:opacity .5s}
 .vrx.quiet .vrpad{opacity:0}
 .vrx.quiet .vrpad .vrk{pointer-events:none}
+/* ===== lawatan 360: phone & web ===== */
+.vrwbtn{position:absolute;right:16px;top:max(14px,env(safe-area-inset-top));display:flex;gap:8px}
+.vrx.walk .vrw .vrwbtn button{pointer-events:auto}
+.vrbx{width:44px;padding:0;font-size:18px}
+.vrx.tv .vrwbtn,.vrx.tv .vrdrag,.vrmob{display:none}
+.vrdrag{position:absolute;left:50%;top:58%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:#000000a6;border:1px solid #ffffff2e;font-size:14px;font-weight:600;white-space:nowrap;transition:opacity .5s}
+.vrx.quiet .vrdrag{opacity:0}
+.vrx.web .vrnote{top:76px}
+@media(min-width:1000px){.vrx.web .vrcards:not(.many){overflow:visible}.vrx.web .vrcards:not(.many) .vrcard{flex:1 1 0}}
+.vrx.web .vrcards.many{scroll-behavior:smooth}
+/* phone: bar bawah 3 butang besar (sebelum · info · seterusnya), pusing dengan seret */
+.vrx.ph .vrpad{display:none}
+.vrx.ph .vrmob{position:absolute;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 52px 1fr;gap:8px}
+.vrx.ph .vrm{width:auto;height:52px;border-radius:16px;font:600 15px/1.2 Inter,system-ui,sans-serif;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.vrx.ph .vrm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vrx.ph .vrk-down.vrm{justify-content:flex-start}.vrx.ph .vrk-up.vrm{justify-content:flex-end;background:var(--red);border-color:var(--red)}
+.vrx.ph .vrmi{border-radius:50%;width:52px;font:italic 800 20px/1 Georgia,serif}
+.vrx.ph .vrk.vrm.on{background:#fff;color:#111}
+.vrx.ph .vrwt{max-width:calc(100% - 150px)}
+.vrx.ph .vrnote{bottom:calc(80px + env(safe-area-inset-bottom))}
+.vrx.ph .vrdrag{top:auto;bottom:calc(84px + env(safe-area-inset-bottom));font-size:13px}
+.vrx.ph .vrmob .vrm{grid-area:auto;justify-self:stretch}
+.vrx.ph .vrmob .vrmi{justify-self:center}
+.vrwbtn .vrb span{display:inline}
+.vrx.noteon .vrdrag{display:none}

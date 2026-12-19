@@ -325,3 +325,6 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Tiada WebGL: guna gambar rata yang bergerak.
 - Tab "Showroom 360°" (Disember 2026): 19 ruang showroom, gambar dalam showroom/ (lihat showroom/BACA-SAYA.txt).
   Guna paparan dan butang yang sama macam kilang, tanpa peta. Nama ruang: senarai STN_S dalam lib/kilang.js.
+- Phone & web (Disember 2026): skrin berjalan ada butang "‹ Senarai" dan "✕" di atas. Phone: bar bawah besar
+  (‹ sebelum · i · seterusnya ›), seret untuk pusing. Web: semua 8 kad kelihatan, petunjuk tetikus (Klik/Seret/Esc),
+  gerak tetikus munculkan semula panduan, roda tetikus skrol kad showroom.
