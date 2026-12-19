@@ -328,3 +328,6 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Phone & web (Disember 2026): skrin berjalan ada butang "‹ Senarai" dan "✕" di atas. Phone: bar bawah besar
   (‹ sebelum · i · seterusnya ›), seret untuk pusing. Web: semua 8 kad kelihatan, petunjuk tetikus (Klik/Seret/Esc),
   gerak tetikus munculkan semula panduan, roda tetikus skrol kad showroom.
+- 360 View (Disember 2026): bar atas ada satu tab "360 View"; pilih Kilang / Showroom dalam bar tajuk (TV: tekan ▲).
+- Baiki: workflow GitHub Pages kini salin folder kilang/ dan showroom/ (sebelum ni gambar 360 tak sampai ke laman web).
+- Baiki: gambar kad yang gagal dimuat kini tukar ke gambar contoh (tak lagi kosong).

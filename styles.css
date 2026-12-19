@@ -2634,3 +2634,11 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:2.2e
 .vrx.ph .vrmob .vrmi{justify-self:center}
 .vrwbtn .vrb span{display:inline}
 .vrx.noteon .vrdrag{display:none}
+/* 360 View: pilih Kilang / Showroom dalam bar tajuk */
+.vrsw{display:flex;gap:4px;padding:4px;border-radius:999px;background:#0000008c;border:1px solid #ffffff2e}
+.vrsw[hidden]{display:none}
+.vrsw button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#ffffffb3;font:inherit;font-size:15px;font-weight:700}
+.vrsw button[aria-selected=true]{background:var(--red);color:#fff}
+.vrsw button:focus,.vrsw button:focus-visible{outline:none;background:#fff;color:#111}
+.vrx.tv .vrsw button{min-height:52px;font-size:19px;padding:0 26px}
+@media(max-width:760px){.vrt span{display:none}.vrx.ph [data-vrfull]{display:none}.vrsw button{min-height:38px;padding:0 14px;font-size:14px}}
