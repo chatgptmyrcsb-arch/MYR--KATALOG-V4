@@ -511,8 +511,15 @@ function broHTML(){
  <div class="dis">Lukisan ialah gambaran susun atur, bukan lukisan kerja.${st.priceOn?' Harga tertakluk kepada ukuran tapak dan sebut harga rasmi.':''}</div>
 </div>`;
 }
-function openBro(){$('bro').innerHTML=broHTML();$('bmsg').textContent='';$('brodlg').hidden=false;document.body.style.overflow='hidden'}
-function closeSheets(){for(const id of ['brodlg','setdlg','qrdlg'])$(id).hidden=true;document.body.style.overflow=''}
+function openBro(){$('bro').innerHTML=broHTML();$('bmsg').textContent='';$('brodlg').hidden=false;document.body.style.overflow='hidden';sheetFocus('brodlg')}
+let sheetBack=null;
+/* buka sheet: ingat butang yang buka, bawa fokus ke dalam (papan kekunci & remote) */
+function sheetFocus(id){const d=$(id);if(!d||d.hidden)return;if(!sheetBack||!sheetBack.isConnected||d.contains(sheetBack))sheetBack=d.contains(document.activeElement)?sheetBack:document.activeElement;
+ setTimeout(()=>{if(d.hidden||d.contains(document.activeElement))return;const f=d.querySelector('[data-close]');f&&f.focus({preventScroll:true})},0)}
+function closeSheets(){let was=false;for(const id of ['brodlg','setdlg','qrdlg']){if(!$(id).hidden)was=true;$(id).hidden=true}document.body.style.overflow='';
+ if(was&&sheetBack&&sheetBack.isConnected){try{sheetBack.focus({preventScroll:true})}catch(e){}}sheetBack=null}
+/* Esc / Back: Settings ikut jalan butang Tutup (amaran perubahan belum disimpan + pulihkan pratonton), bukan terus buang */
+function closeSheetsSafe(){const s=$('setdlg');if(!s.hidden){const b=s.querySelector('.sethd [data-close]');if(b){b.click();return}}closeSheets()}
 async function downloadBro(){
  const{e}=cur(),d=new Date();
  const fn=`Brochure MYR - ${(st.cust||e.n).replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'Design'} - ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.html`;
@@ -579,7 +586,7 @@ function backStep(){
  if(window.MYRMaterial&&MYRMaterial.back&&MYRMaterial.back())return true;
  if(!$('matdlg').hidden){closeMatSheet(true);return true}
  if(!$('gal').hidden){closeGal(true);return true}
- if(!$('setdlg').hidden||!$('brodlg').hidden||!$('qrdlg').hidden){closeSheets();return true}
+ if(!$('setdlg').hidden||!$('brodlg').hidden||!$('qrdlg').hidden){closeSheetsSafe();return true}
  if(window.MYRNK&&SH.mode==='nk'&&MYRNK.back())return true;
  if(SH.mode==='cfg'){backToShow(true);return true}
  return false}
@@ -592,7 +599,11 @@ window.MYRBack=function(){
   /* skrin utama (karusel): tanya dulu, jangan terus keluar */
   exitAsk();return true
  }catch(er){try{closeSheets()}catch(e2){}return true}};
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'||ev.key==='BrowserBack'||ev.key==='GoBack'){if(!$('matdlg').hidden)closeMatSheet();else if(!$('gal').hidden)closeGal();else if(!$('setdlg').hidden&&openMat){const id=openMat;openMat='';setRender();const r=$('setbody').querySelector(`[data-om="${id}"]`);if(r)r.focus()}else if(!$('setdlg').hidden||!$('brodlg').hidden||!$('qrdlg').hidden)closeSheets();else if(SH.mode==='cfg')backToShow(false)}if($('gal').hidden)return;if(ev.key==='ArrowLeft')stepG(-1);if(ev.key==='ArrowRight')stepG(1)});
+/* Tab kekal dalam sheet yang terbuka (paling atas) */
+document.addEventListener('keydown',ev=>{if(ev.key!=='Tab')return;const d=[...document.querySelectorAll('.sheet:not([hidden])')].pop();if(!d)return;
+ const f=[...d.querySelectorAll('button,a[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
+ const j=f.indexOf(document.activeElement);if(j<0||(ev.shiftKey&&j===0)||(!ev.shiftKey&&j===f.length-1)){f[ev.shiftKey?f.length-1:0].focus();ev.preventDefault()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'||ev.key==='BrowserBack'||ev.key==='GoBack'){if(!$('matdlg').hidden)closeMatSheet();else if(!$('gal').hidden)closeGal();else if(!$('setdlg').hidden&&openMat){const id=openMat;openMat='';setRender();const r=$('setbody').querySelector(`[data-om="${id}"]`);if(r)r.focus()}else if(!$('setdlg').hidden||!$('brodlg').hidden||!$('qrdlg').hidden)closeSheetsSafe();else if(SH.mode==='cfg')backToShow(false)}if($('gal').hidden)return;if(ev.key==='ArrowLeft')stepG(-1);if(ev.key==='ArrowRight')stepG(1)});
 
 /* ---------- Settings ---------- */
 const RUPA=[['flat','Rata (laminate)'],['gloss','Rata berkilat'],['shkpaint','Shaker bercat'],['shk','Shaker kayu'],['glass','Kaca frame aluminium'],['alu','Aluminium rata'],['alushk','Aluminium Shaker']];
@@ -733,7 +744,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function openSet0(){
  DIRTY=false;
  draft={mats:clone(M),avail:Object.fromEntries(CATS.map(c=>[c,AVAIL[c]?[...AVAIL[c]]:Object.keys(M)])),warna:clone(WARNA),handles:clone(HANDLE),addons:clone(ADDON),company:clone(COMPANY),styleText:clone(SET.styleText||{}),exText:clone(SET.exText||{}),customEx:clone(SET.customEx||{}),customSty:clone(SET.customSty||{}),customOpt:clone(SET.customOpt||{}),hideTv:clone(SET.hideTv||{}),cover:clone(SET.cover||{}),exCfg:clone(SET.exCfg||{}),pos:clone(SET.pos||{}),tv:{...TV},local:clone(LOCAL)};
- $('setdlg').hidden=false;document.body.style.overflow='hidden';setRender();
+ $('setdlg').hidden=false;document.body.style.overflow='hidden';setRender();sheetFocus('setdlg');
 }
 const opt=(list,v)=>list.map(([k,n])=>`<option value="${k}" ${k===v?'selected':''}>${n}</option>`).join('');
 function setPath(o,path,val){const ks=path.split('.');let x=o;for(let i=0;i<ks.length-1;i++){const k=ks[i];if(x[k]==null)x[k]=/^\d+$/.test(ks[i+1])?[]:{};x=x[k]}x[ks[ks.length-1]]=val}
@@ -997,7 +1008,7 @@ document.addEventListener('click',ev=>{
  if(d.p){st.prof=d.p;st.pv='l';st.pvAuto=false;render();return}
  if(b.hasAttribute('data-gal')){const{y,e}=cur(),p=phEx(st.cat,y,e);if(p.length)openGal(p,e.n,0,pathEx(st.cat,y,e));else toast(API()?'Belum ada gambar. Tekan + untuk upload.':'Belum ada gambar. Sambung Google dalam Settings untuk upload.',3500);return}
  if(b.hasAttribute('data-up')){const{y,e}=cur();pickUpload(pathEx(st.cat,y,e),e.n);return}
- if(b.hasAttribute('data-qr')){const{y,e}=cur(),u=viewUrl(st.cat,y,e);$('qrn').textContent=`${e.n} · ${y.n}`;$('qrbig').innerHTML=qrSvg(u);$('qrl').textContent=u;$('qrdlg').hidden=false;return}
+ if(b.hasAttribute('data-qr')){const{y,e}=cur(),u=viewUrl(st.cat,y,e);$('qrn').textContent=`${e.n} · ${y.n}`;$('qrbig').innerHTML=qrSvg(u);$('qrl').textContent=u;$('qrdlg').hidden=false;sheetFocus('qrdlg');return}
  if(b.id==='qrcp'){try{navigator.clipboard.writeText($('qrl').textContent).then(()=>toast('Link disalin.'),()=>toast('Tak dapat salin. Tekan lama pada link.'))}catch(er){}return}
  if(d.stp){STP=d.stp;render();const o=$('opt');if(o){o.scrollTop=0;const t=o.querySelector(`[data-stp="${d.stp}"][role=tab]`);if(t){try{t.focus({preventScroll:true})}catch(er){}t.scrollIntoView({block:'nearest',inline:'center'})}}if(DEV==='phone'){const pv=document.querySelector('.stp');if(pv&&pv.getBoundingClientRect().top<0)pv.scrollIntoView({block:'start'})}return}
  if(b.hasAttribute('data-bro')){if(DEV!=='tv'&&!b.closest('[data-st="b"]')&&STP!=='b'&&!(st.cust||'').trim()){STP='b';render();requestAnimationFrame(()=>{const c=$('cust');if(c)c.focus()});return}openBro();return}
