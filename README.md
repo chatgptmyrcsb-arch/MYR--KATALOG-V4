@@ -340,3 +340,19 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - **360 gaya FPS**: tahan ▲ terus jalan stesen demi stesen, tahan ◀ ▶ pusing licin, pandangan lebar paras mata, goyang langkah lebih jelas, skrin bersih semasa bergerak. Tak tekan: zoom out sikit dan pusing perlahan. Phone: tahan butang ›. Web: tahan kekunci anak panah.
 - **360 toleh kepala**: tekan ◀ / ▶ sekali = kepala menoleh (~40°); tekan lagi arah sama = badan ikut pusing (langkah + bunyi tapak); arah bertentangan = pandang depan semula.
 - **Nama ruang macam game**: tiada tulisan tetap semasa berjalan. Nama ruang keluar besar di atas bila sampai tempat baru, hilang sendiri lepas ~3 saat.
+
+## Kemas kini 20 Dis 2026: tema karusel, kad besar, lokasi & tahun siap
+
+- **Settings → Paparan TV → Tema karusel**
+  - **Asal (kad):** kad bergerak kiri kanan.
+    - **Saiz kad Biasa / Besar.** Besar = kad melintang dengan maklumat di tepi gambar (gaya, nama, semua material sesuai, lokasi · tahun siap), dan pill gaya jadi kecil.
+    - Gelangsar **Saiz kad besar** (60–100%) untuk kecilkan kad kalau terlalu besar.
+  - **Banner besar:** gambar penuh skrin bergerak perlahan, label *Siap tahun · gaya · lokasi*, nama besar, *Material sesuai*, dan butang **Lihat detail**.
+    - Lihat detail membuka halaman design yang sama (gambar, Lapisan material, Lihat 3D).
+    - ◀ ▶ tukar design, OK buka detail, ▲ kategori, ▼ gaya, Back kembali.
+  - Pilihan tema untuk TV dan web. Telefon kekal tema asal.
+  - Masa berhenti setiap design dan masa tukar gambar dalam satu design **sama untuk kedua-dua tema**.
+  - Simpan = semua TV dapat tema yang sama.
+- **Settings → Design → (buka design):** kotak berasingan **Lokasi rumah pelanggan** dan **Tahun siap**, dan **Tag lain** (pilihan).
+  - Kosongkan kalau tiada; bahagian itu tak keluar.
+  - Lokasi dan tahun keluar di kad, banner, detail, halaman design dan brochure.

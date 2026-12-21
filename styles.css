@@ -2667,3 +2667,59 @@ html.tv .exbox{zoom:1.35}
 .vrarea b::after{content:"";display:block;width:64px;height:3px;margin:12px auto 0;background:var(--red);border-radius:2px}
 .vrx.tv .vrarea small{font-size:18px}.vrx.tv .vrarea b{font-size:60px}
 @media (max-width:700px){.vrarea{top:12%}.vrarea small{font-size:12px}.vrarea b{font-size:28px}}
+
+/* ===== Saiz kad Besar (tema asal, Settings → Paparan TV): kad melintang, maklumat di tepi gambar, pill gaya kecil ===== */
+.nkms{display:none}
+.nk.big .nkc{display:grid;grid-template-columns:62% 38%;height:calc(var(--cw)*.5);border-radius:calc(var(--cw)*.03)}
+.nk.big .nkc .im{aspect-ratio:auto;height:100%}
+.nk.big .nkc .tx{align-content:center;padding:calc(var(--cw)*.035) calc(var(--cw)*.032);gap:calc(var(--cw)*.012);background:linear-gradient(180deg,#1c1d21,#141518)}
+.nk.big .nkc .tx b{font-size:calc(var(--cw)*.036);white-space:normal;line-height:1.12}
+.nk.big .nkc .s{font-size:calc(var(--cw)*.02);color:#ff5a64;font-weight:800;letter-spacing:.12em;text-transform:uppercase;order:-1}
+.nk.big .nkc .nkm{display:none}
+.nk.big .nkc .nkms{display:block;font-size:calc(var(--cw)*.019);line-height:1.4;color:var(--ink2,#d7d8db)}
+.nk.big .nkc .nkms small{display:block;font-size:.78em;color:var(--mut,#8b8d93);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.nk.big .nkc .nkj{font-size:calc(var(--cw)*.019);white-space:normal;align-items:flex-start;line-height:1.3;overflow:visible}
+.nk.big .nkc .nkj svg{width:1.15em;height:1.15em;flex:none;margin-top:.1em}
+.nk.big .nkc .tx>*{opacity:0;transform:translateX(16px);transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1)}
+.nk.big .nkc.on .tx>*{opacity:1;transform:none}
+.nk.big .nkc.on .tx>:nth-child(2){transition-delay:.08s}.nk.big .nkc.on .tx>:nth-child(3){transition-delay:.16s}.nk.big .nkc.on .tx>:nth-child(4){transition-delay:.24s}
+.nk.big .nksty{bottom:calc(4.2*var(--u));gap:6px}
+.nk.big .nksty button{padding:5px 12px;font-size:max(11px,calc(.95*var(--u)));border-radius:9px}
+.nk.tv.big .nkkeys{font-size:max(11px,calc(.9*var(--u)));bottom:calc(.8*var(--u))}
+
+/* ===== Tema Banner besar: gambar penuh skrin bergerak perlahan, nama besar, butang Lihat detail ===== */
+.nkhb{display:none}
+.nk.hb .nkhb{display:block;position:absolute;inset:0;overflow:hidden;background:#000;z-index:1}
+.nk.hb .nkbg,.nk.hb .nkdeck,.nk.hb .nkrl{opacity:0;pointer-events:none}
+.nk.hb .nkcount{opacity:0}
+.nk.hb .nkhb::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,#000c 0%,#0000 22%),linear-gradient(90deg,#000d 0%,#0008 38%,#0000 62%),linear-gradient(0deg,#000e 0%,#0000 38%)}
+.hbs,.hbsl,.hbk{position:absolute;inset:0}
+.hbsl{opacity:0;transform:translateX(3%);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.16,1,.3,1)}
+.hbsl.bk{transform:translateX(-3%)}
+.hbsl.on{opacity:1;transform:none}
+.hbsl.old{opacity:0;transform:translateX(-3%)}.hbsl.bk.old{transform:translateX(3%)}
+.hbk img,.hbk svg{width:100%;height:100%;object-fit:cover;display:block}
+.hbsl.on .hbk{animation:hbkb 14s ease-in-out forwards}
+.hbsl.alt.on .hbk{animation-name:hbkb2}
+@keyframes hbkb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1%)}}
+@keyframes hbkb2{from{transform:scale(1.14) translate(2%,1%)}to{transform:scale(1.02)}}
+.hbi{position:absolute;left:6%;bottom:27%;width:60%;z-index:3;color:#fff}
+.hbl{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:800;font-size:max(12px,1.1vw);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1vw}
+.hbl em{font-style:normal;background:#e11d2a;padding:.35em .8em;border-radius:6px;letter-spacing:.08em}
+.hbt{font-weight:800;font-size:max(32px,5.2vw);line-height:1;letter-spacing:-.025em;text-shadow:0 6px 40px #000a}
+.hbd{font-weight:500;font-size:max(14px,1.4vw);line-height:1.5;color:#e4e5e8;margin:1.1vw 0 1.7vw;max-width:44vw}
+.nk .hbgo{display:inline-flex;align-items:center;gap:.6em;height:max(44px,4.4vw);padding:0 2.2vw;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:max(15px,1.4vw);background:#fff;color:#000;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.nk .hbgo svg{width:1.25em;height:1.25em}
+.nk.hb:not([data-zone=sty]):not([data-zone=dock]) .hbgo{transform:scale(1.06);box-shadow:0 0 0 4px #ffffff40}
+.hbx>*{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .9s cubic-bezier(.16,1,.3,1)}
+.hbx.in>*{opacity:1;transform:none}
+.hbx.in>:nth-child(2){transition-delay:.09s}.hbx.in>:nth-child(3){transition-delay:.18s}.hbx.in>:nth-child(4){transition-delay:.27s}
+.nk .hbar{position:absolute;top:44%;width:max(40px,4.2vw);height:max(40px,4.2vw);border-radius:50%;border:0;background:#0006;display:grid;place-items:center;color:#fff;font-size:max(22px,2.3vw);line-height:1;z-index:3;box-shadow:inset 0 0 0 1px #ffffff33;cursor:pointer}
+.nk .nk .hbar.l{left:2%}.nk .hbar.r{right:2%}
+.nk .hbdt{position:absolute;left:0;right:0;bottom:22%;display:flex;justify-content:center;gap:8px;z-index:3}
+.nk .hbdt i{width:8px;height:8px;border-radius:5px;background:#ffffff4d;transition:width .5s cubic-bezier(.16,1,.3,1),background .5s}
+.nk .hbdt i.on{width:46px;background:#fff}
+.nk.hb .nksty button:not([aria-pressed=true]):not(.kf){background:#00000080}
+@media (prefers-reduced-motion:reduce){.hbsl.on .hbk{animation:none}.hbsl,.hbx>*{transition:none}}
+.nk .hbdt b{font-weight:700;font-size:max(12px,1vw);color:#fff;background:#0007;padding:4px 12px;border-radius:99px;letter-spacing:.06em}
+.nk .hbgo:hover{transform:scale(1.04)}
