@@ -556,7 +556,7 @@ window.addEventListener('popstate',()=>{if(SKIPPOP>0){SKIPPOP--;return}if(!$('ma
 /* Butang Back remote (APK): MainActivity tanya MYRBack dulu. true = app dah tutup sesuatu, false = boleh keluar app */
 /* Gambaran keadaan skrin: berubah bila apa-apa dibuka / ditutup. Untuk tahu sama ada keydown Back dah buat kerja */
 const bkSig=()=>{try{const q=id=>{const e=document.getElementById(id);return e&&!e.hidden?1:0},d=document.getElementById('nkdet'),vx=document.getElementById('vrx'),nr=document.getElementById('nk');
- return [d&&d.classList.contains('on')?1:0,(document.getElementById('nkp')||{}).childElementCount||0,q('matx'),q('matdlg'),q('gal'),q('setdlg'),q('brodlg'),q('qrdlg'),q('exdlg'),typeof SH!=='undefined'?SH.mode:'',window.MYRKilang&&MYRKilang.isOpen()?'v'+(vx&&vx.classList.contains('walk')?'w':''):'',nr&&nr.dataset.zone||''].join('|')}catch(er){return String(Math.random())}};
+ return [d&&d.classList.contains('on')?1:0,(document.getElementById('nkp')||{}).childElementCount||0,q('matx'),q('matdlg'),q('gal'),q('setdlg'),q('brodlg'),q('qrdlg'),q('exdlg'),typeof SH!=='undefined'?SH.mode:'',window.MYRKilang&&MYRKilang.isOpen()?'v'+(vx&&vx.classList.contains('walk')?'w':''):'',nr&&nr.dataset.zone||'',(document.getElementById('rvo')||{}).className||''].join('|')}catch(er){return String(Math.random())}};
 let BK={t:0,s:''};
 window.MYRBackMark=()=>{BK={t:Date.now(),s:bkSig()}};
 /* TV lambat (Mi Box dll): keydown Back sampai dulu dan dah tutup sesuatu, MYRBack sampai lewat. Token sekali guna, tahan 4 saat, supaya satu tekan = satu langkah sahaja */
@@ -582,6 +582,7 @@ function exitGo(){try{if(window.MYRAndroid&&MYRAndroid.exit){MYRAndroid.exit();r
  EXOK=Date.now();const d=$('exdlg');if(d)d.hidden=true;toast('Tekan Back sekali lagi untuk keluar.',4000)}
 function backStep(){
  const ex=$('exdlg');if(ex&&!ex.hidden){exitClose();return true}
+ if(window.MYRReview&&MYRReview.isOpen()){MYRReview.close();return true}
  if(window.MYRKilang&&MYRKilang.isOpen()){(MYRKilang.back||MYRKilang.close)();return true}
  if(window.MYRMaterial&&MYRMaterial.back&&MYRMaterial.back())return true;
  if(!$('matdlg').hidden){closeMatSheet(true);return true}
