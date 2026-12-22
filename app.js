@@ -44,7 +44,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='20 Dis · Tema karusel (Asal / Banner besar), saiz kad besar, lokasi & tahun siap design';
+const APPV='22 Dis · Swipe dan tekan phone dibetulkan, Google Review tiada di phone';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -552,7 +552,7 @@ $('gx').addEventListener('click',()=>closeGal());$('gnext').addEventListener('cl
 $('pic').addEventListener('click',ev=>{if(DEV==='tv'||ev.target.closest('button,a,.pvt,.fl'))return;if(ev.target.closest('.pv.gm'))openGalSet()});$('gp').addEventListener('click',()=>stepG(-1));$('gnx').addEventListener('click',()=>stepG(1));
 $('gdel').addEventListener('click',async()=>{const p=gl[gi()];if(!p)return;const b=$('gdel');if(b.dataset.sure!==p.id){b.dataset.sure=p.id;toast('Tekan sekali lagi untuk padam gambar ni.');return}b.dataset.sure='';try{await post('delete',{id:p.id});toast('Dipadam.');closeGal();await loadGallery(true)}catch(er){toast(er.message,4000)}});
 let SKIPPOP=0;
-window.addEventListener('popstate',()=>{if(SKIPPOP>0){SKIPPOP--;return}if(!$('matdlg').hidden){closeMatSheet(true);return}if(!$('gal').hidden){closeGal(true);return}if(typeof SH!=='undefined'&&SH.mode==='cfg')backToShow(true)});
+window.addEventListener('popstate',ev=>{/* dah dikendali di sini: jangan biar panel karusel tutup sekali */const done=()=>ev.stopImmediatePropagation();if(SKIPPOP>0){SKIPPOP--;done();return}if(!$('matdlg').hidden){closeMatSheet(true);done();return}if(!$('gal').hidden){closeGal(true);done();return}if(typeof SH!=='undefined'&&SH.mode==='cfg')backToShow(true)});
 /* Butang Back remote (APK): MainActivity tanya MYRBack dulu. true = app dah tutup sesuatu, false = boleh keluar app */
 /* Gambaran keadaan skrin: berubah bila apa-apa dibuka / ditutup. Untuk tahu sama ada keydown Back dah buat kerja */
 const bkSig=()=>{try{const q=id=>{const e=document.getElementById(id);return e&&!e.hidden?1:0},d=document.getElementById('nkdet'),vx=document.getElementById('vrx'),nr=document.getElementById('nk');
@@ -1077,11 +1077,20 @@ setInterval(async()=>{if(NEWVER&&safeReload())return location.reload();if(!VER||
 
 document.addEventListener('error',ev=>{const t=ev.target;if(t&&t.tagName==='IMG')t.style.visibility='hidden'},true);
 addEventListener('load',()=>setTimeout(showInst,0));
-window.MYRApp={DEV,NK,S,CATS,get M(){return M},get SET(){return SET},get TV(){return TV},get COMPANY(){return COMPANY},phEx,img,vurl,matsFor,palFor,swStyle,art,esc,pathEx,viewUrl,qrSvg,toast,open:nkOpen,
+/* galeri penuh dari panel karusel (phone). galPop: true kalau Back tu untuk galeri */
+const galPop=()=>{if(SKIPPOP>0){SKIPPOP--;return true}if(!$('gal').hidden){closeGal(true);return true}return false};
+/* skrin Ubah: tinggi gambar yang melekat di atas, supaya bar langkah berhenti di bawahnya (bukan di belakang gambar) */
+const stgH=new ResizeObserver(en=>{for(const x of en)document.documentElement.style.setProperty('--stgh',Math.round(x.target.offsetHeight)+'px')});
+new MutationObserver(()=>{const s=$('pic').querySelector('.stage');if(s&&s!==stgH.el){stgH.disconnect();stgH.el=s;stgH.observe(s)}}).observe($('pic'),{childList:true,subtree:true});
+/* skrin Ubah: swipe gambar = gambar seterusnya / sebelum */
+{let t0=null;$('pic').addEventListener('touchstart',e=>{t0=e.touches.length===1&&!e.target.closest('button')?e.touches[0]:null},{passive:true});
+ $('pic').addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],dx=t.clientX-t0.clientX,dy=t.clientY-t0.clientY;t0=null;if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy))return;
+  const L=[...$('pic').querySelectorAll('.slides img')];if(L.length<2)return;const i=Math.max(0,L.findIndex(x=>x.classList.contains('on'))),n=L[(i+(dx<0?1:-1)+L.length)%L.length];L[i].classList.remove('on');n.loading='eager';n.classList.add('on')},{passive:true})}
+window.MYRApp={gal:openGal,galPop,DEV,NK,S,CATS,get M(){return M},get SET(){return SET},get TV(){return TV},get COMPANY(){return COMPANY},phEx,img,vurl,matsFor,palFor,swStyle,art,esc,pathEx,viewUrl,qrSvg,toast,open:nkOpen,
  share:(c,y,e)=>{const u=viewUrl(c,y,e);if(navigator.share){navigator.share({title:`${e.n} · ${COMPANY.nama}`,url:u}).catch(()=>{});return}const ok=()=>toast('Link disalin. Tampal dalam WhatsApp untuk hantar kepada customer.',4000);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,()=>prompt('Salin link ni:',u));else prompt('Salin link ni:',u)}};
 if(VIEW){SH.mode='view';document.body.className='mode-view';$('view').hidden=false;renderView()}
 else if(VMATK){SH.mode='view';document.body.className='mode-view';$('view').hidden=false;if(window.MYRMaterial)renderMatPage();else addEventListener('DOMContentLoaded',renderMatPage,{once:true})} /* lib/material.js dimuat selepas app.js */
-else{load();render();musicSync();SH.mode='nk';document.body.className='mode-nk';keepAwake()}
+else{load();render();setTimeout(musicSync,2500)/* lagu tunggu sekejap: biar karusel dan gambar muat dulu */;SH.mode='nk';document.body.className='mode-nk';keepAwake()}
 if(JUSTLINKED)setTimeout(()=>toast('Peranti ni dah disambung. Isi PIN dalam Settings → Peranti ini → Lanjutan untuk upload.',5000),800);
 tvClass();syncBadge();pull();
 {let ht=0;const start=ev=>{if(!ev.target.closest('.logo,.shd .brand,.shd>a,.shd>b,.shd>div:first-child'))return;clearTimeout(ht);ht=setTimeout(()=>{stab='tv';openSet();toast('Settings dibuka. Tekan Tutup bila siap.',3500)},3000)};

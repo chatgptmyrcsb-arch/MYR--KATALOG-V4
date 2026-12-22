@@ -2723,3 +2723,15 @@ html.tv .exbox{zoom:1.35}
 @media (prefers-reduced-motion:reduce){.hbsl.on .hbk{animation:none}.hbsl,.hbx>*{transition:none}}
 .nk .hbdt b{font-weight:700;font-size:max(12px,1vw);color:#fff;background:#0007;padding:4px 12px;border-radius:99px;letter-spacing:.06em}
 .nk .hbgo:hover{transform:scale(1.04)}
+
+/* ===== 22 Dis: sentuhan phone & tablet ===== */
+/* Ubah: bar langkah berhenti di bawah gambar yang melekat (dulu masuk belakang gambar, tak boleh ditekan) */
+@media(max-width:1080px){html:not(.tv) body.nk-cfg .stp{top:var(--stgh,0px)}html:not(.tv) body.nk-cfg .pic .stage{touch-action:pan-y}}
+/* kawasan tekan lebih besar, rupa tak berubah */
+.nkchips{top:calc(124px + env(safe-area-inset-top,0px));padding-top:4px}
+.nkchips button::before{content:"";position:absolute;inset:-4px}
+html:not(.tv) .pvt button{position:relative}
+html:not(.tv) .pvt button::after{content:"";position:absolute;inset:-7px 0}
+html:not(.tv) #matx .tag{position:relative}
+html:not(.tv) #matx .tag::after{content:"";position:absolute;inset:-12px 0}
+html:not(.tv) #matx .mxtabs button::before{content:"";position:absolute;inset:-4px 0}

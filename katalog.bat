@@ -84,8 +84,11 @@ git merge-base HEAD origin/main >nul 2>nul
 if errorlevel 1 git reset --soft origin/main >nul 2>nul
 
 rem ---- Simpan dan hantar ----
-rem nota update dibuat sendiri (tarikh & masa), tak perlu taip apa-apa
-set "msg=Update %date% %time:~0,5%"
+rem ---- Nota update: diambil terus dari versi app (APPV dalam app.js), tak perlu taip ----
+set "msg="
+for /f "tokens=2 delims='" %%v in ('findstr /c:"const APPV=" app.js') do if not defined msg set "msg=%%v"
+if "!msg!"=="" set "msg=Update %date% %time:~0,5%"
+echo Nota update: !msg!
 rem hujung baris tetap LF (ikut .gitattributes), senyapkan amaran LF/CRLF
 git config core.autocrlf false >nul 2>nul
 git add --renormalize . >nul 2>nul
@@ -98,7 +101,8 @@ if errorlevel 1 (
   if "!ahead!"=="0" (
     echo.
     echo Tiada perubahan baru dalam folder ni. Tak ada apa nak dihantar.
-    pause
+    echo Tetingkap ni tutup sendiri dalam 8 saat.
+    timeout /t 8 >nul
     exit /b 0
   )
 )
@@ -146,5 +150,6 @@ echo ==============================================
 echo  Web    : https://!user!.github.io/!repo!/
 echo  Status : https://github.com/!user!/!repo!/actions
 echo.
-pause
+echo  Tetingkap ni tutup sendiri dalam 8 saat.
+timeout /t 8 >nul
 exit /b 0

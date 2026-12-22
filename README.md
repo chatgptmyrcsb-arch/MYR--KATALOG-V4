@@ -356,3 +356,27 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - **Settings → Design → (buka design):** kotak berasingan **Lokasi rumah pelanggan** dan **Tahun siap**, dan **Tag lain** (pilihan).
   - Kosongkan kalau tiada; bahagian itu tak keluar.
   - Lokasi dan tahun keluar di kad, banner, detail, halaman design dan brochure.
+
+## Kemas kini 22 Dis 2026: lebih ringan, lebih laju buka, lencana Google
+
+- **Lebih ringan (terutama TV box):** animasi Google Review dulu berjalan tanpa henti di semua kad (89 animasi serentak). Sekarang:
+  - kad ulasan hanya beranimasi bila ia di tengah;
+  - gelombang dikurangkan dari 5 ke 3;
+  - di TV: tiada gelombang, bintang tak berpusing, tiada kabur kaca dan gumpalan warna dalam paparan QR besar. Tinggal satu kilauan perlahan pada lencana.
+- **Lebih laju buka:**
+  - gambar kad dimuat turun hanya untuk kad yang dekat dengan tengah (±3), bukan semua 20+ gambar sekali gus;
+  - paparan QR Google Review dibina hanya bila mula-mula dibuka;
+  - QR atas kanan dilukis sejurus lepas skrin keluar;
+  - lagu TV mula 2.5 saat lepas app buka, supaya karusel dan gambar muat dulu.
+- **Lencana "Nilaikan kami di Google":**
+  - TV: lebih kecil (176×50) dan duduk rapat bawah logo;
+  - web dan tablet: sentiasa 12px bawah baris "Kabinet dapur · 21 rekaan", tak lagi tindih;
+  - phone: tiada lencana dan tiada kad Google Review.
+- **katalog.bat:** nota update diambil terus dari versi app (APPV dalam app.js), dan tetingkap tutup sendiri 8 saat lepas berjaya.
+- **Bug gesek kad (phone & tablet) dibetulkan:** sejak 20 Dis, gesek atas kad karusel tak bertukar langsung (kod baru langkau gesek bila jari atas butang, sedangkan setiap kad ialah butang). Sekarang hanya butang lain (anak panah banner) dilangkau; kad boleh digesek dan ditekan macam biasa, termasuk kad Google Review.
+- **Sentuhan phone & tablet:**
+  - Ubah: bar langkah (1 Gaya, 2 Design…) kini melekat di bawah gambar bila skrol. Dulu ia masuk belakang gambar dan tak boleh ditekan;
+  - Ubah: swipe gambar = gambar seterusnya / sebelum;
+  - panel design (phone): tekan gambar = buka gambar penuh. ✕ atau Back balik ke panel;
+  - Material: swipe maklumat = tukar tab Kelebihan / Lapisan / Warna;
+  - kawasan tekan baris gaya, label lapisan 3D, tab Material dan butang Gambar / Lukisan dibesarkan (rupa sama).
