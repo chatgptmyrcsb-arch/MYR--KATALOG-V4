@@ -3,10 +3,22 @@
    muat turun versi baru di belakang tabir, dan app muat semula sendiri bila selamat. */
 const V='myr-v1';
 const FONT='myr-font';
-const SHELL=['./','index.html','styles.css','data.js','draw.js','app.js','lib/material.js','lib/mat3d.js','lib/baru.js','lib/review.js','lib/kilang.js','lib/qrcode.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
+/* saiz setiap fail (bait, selepas nyahmampat): GitHub isi sendiri setiap kali katalog diterbitkan. Kalau null, app tunjuk bilangan fail sahaja */
+const SAIZ=null;
+const SHELL=['./','index.html','styles.css','data.js','draw.js','app.js','lib/material.js','lib/mat3d.js','lib/baru.js','lib/review.js','lib/kilang.js','lib/qrcode.js','lib/gerak.js','lib/muat.js','lib/tetapan.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{
- /* cache:'reload' supaya tak ambil salinan lama dari cache browser */
- e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>fetch(new Request(bust(u),{cache:'reload'})).then(r=>{if(r.ok)return c.put(u,r)}).catch(()=>{})))).then(()=>self.skipWaiting()));
+ /* cache:'reload' supaya tak ambil salinan lama dari cache browser. Kemajuan sebenar dihantar ke app (lib/muat.js).
+    Kalau satu fail gagal, pemasangan dibatalkan: versi lama yang lengkap terus dipakai, tiada fail bercampur. */
+ const N=SHELL.length,S=SAIZ&&SHELL.every(u=>SAIZ[u]>0)?SHELL.reduce((a,u)=>a+SAIZ[u],0):0,dp={};let n=0,akhir=0;
+ const hantar=async(st,paksa)=>{const t=Date.now();if(!paksa&&t-akhir<150)return;akhir=t;const d=Math.min(S,Object.values(dp).reduce((a,b)=>a+b,0)),m={t:'kini',st,d,s:S,n,N};
+  for(const c of await self.clients.matchAll({includeUncontrolled:true,type:'window'}))c.postMessage(m)};
+ const satu=async(c,u)=>{const r=await fetch(new Request(bust(u),{cache:'reload'}));if(!r.ok)throw new Error(u+' '+r.status);
+  let b;if(r.body&&r.body.getReader){const rd=r.body.getReader(),L=[];dp[u]=0;for(;;){const x=await rd.read();if(x.done)break;L.push(x.value);dp[u]+=x.value.length;hantar('muat')}b=new Blob(L)}else b=await r.blob();
+  await c.put(u,new Response(b,{headers:{'content-type':r.headers.get('content-type')||'application/octet-stream'}}));n++;hantar('muat')};
+ e.waitUntil((async()=>{await hantar('muat',1);const c=await caches.open(V);
+  const h=await Promise.allSettled(SHELL.map(u=>satu(c,u).catch(()=>new Promise(k=>setTimeout(k,2000)).then(()=>satu(c,u)))));
+  const x=h.find(r=>r.status==='rejected');if(x){await hantar('gagal',1);await caches.delete(V);throw x.reason}
+  await hantar('siap',1);await self.skipWaiting()})());
 });
 self.addEventListener('activate',e=>{
  /* buang simpanan versi lama; gambar dari simpanan lama dipindah ke 'myr-img' supaya tak perlu muat turun semula */

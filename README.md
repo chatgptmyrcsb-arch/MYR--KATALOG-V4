@@ -57,8 +57,8 @@ Satu karusel sahaja untuk TV, web, tablet dan phone (`lib/baru.js`). Karusel 3D 
 
 - Tekan kad: kad membesar jadi panel gambar, kotak material dan graf.
 - **QR atas kanan:** ikut design (atau material) yang di tengah. Customer yang imbas hanya dapat design tu (halaman `?lihat`), bukan semua katalog.
-- **QR semua katalog** disorok: Settings (PIN) → Paparan TV → **Tunjuk QR semua katalog**. Tekan Back atau Tutup untuk sorok semula.
-- **Video:** upload video di Settings → Design → **Gambar / video** (had 35MB). Kad yang ada video dapat tanda **▶ Video**. Dalam panel, video duduk selepas gambar; ia main sendiri tanpa bunyi bila dileret ke situ, dan tekan video untuk buka/tutup bunyi. Video baru mungkin perlu beberapa minit sebelum Google Drive siap buat gambar kecilnya. Phone/web: butang **Ubah warna & material** buka configurator; butang Koleksi atau Back balik ke karusel.
+- **QR semua katalog** disorok: Settings (PIN) → Paparan TV → **Tunjuk QR**. Tekan Back atau Tutup untuk sorok semula.
+- **Video:** upload video di Settings → Gambar & design → **+ Gambar** (had 35MB). Kad yang ada video dapat tanda **▶ Video**. Dalam panel, video duduk selepas gambar; ia main sendiri tanpa bunyi bila dileret ke situ, dan tekan video untuk buka/tutup bunyi. Video baru mungkin perlu beberapa minit sebelum Google Drive siap buat gambar kecilnya. Phone/web: butang **Ubah warna & material** buka configurator; butang Koleksi atau Back balik ke karusel.
 - **Phone:** leret kad kiri/kanan, tekan kad untuk gambar penuh, bar bawah untuk Dapur, Wardrobe, TV dan Material. Butang ⚙ untuk Settings.
 - **TV / web:** ◀ ▶ tukar design, OK buka, ▼ sekali ke baris gaya, ▼ lagi ke bar kategori, ▲ naik balik, Back tutup.
 - **Gerak sendiri:** gambar dalam kad tengah bertukar ikut "Tukar gambar setiap" (semua peranti). Di TV dan web, kalau tiada orang guna 15 saat, kad bergerak ke design seterusnya ikut "Masa berhenti setiap design". Kalau "Tunggu semua gambar" hidup, kad tunggu semua gambarnya habis ditunjuk dulu.
@@ -73,17 +73,17 @@ Satu karusel sahaja untuk TV, web, tablet dan phone (`lib/baru.js`). Karusel 3D 
 
 ## Paparan ikut peranti (auto)
 
-App kesan sendiri jenis peranti. Boleh paksa dalam Settings → Sambungan → "Jenis peranti ni".
+App kesan sendiri jenis peranti. Boleh paksa dalam Settings → Lanjutan → "Jenis peranti".
 
 | Peranti | Apa keluar |
 |---|---|
-| **TV** | Karusel + QR dengan arahan scan. Tekan gambar: kiri kabinet, kanan keterangan (spesifikasi, kelebihan material, QR). Tekan ▶ atau butang **Ubah warna & material** untuk tukar material, warna dan handle; gambar kiri berubah terus. Back atau **Siap** balik ke keterangan, dan QR bawa pilihan tu ke telefon customer. Pilihan reset bila tukar design, balik ke koleksi atau 90 saat tiada orang guna. Tiada brochure PDF di TV. Settings cuma ada Paparan TV dan Sambungan. Lagu latar main di TV sahaja. |
+| **TV** | Karusel + QR dengan arahan scan. Tekan gambar: kiri kabinet, kanan keterangan (spesifikasi, kelebihan material, QR). Tekan ▶ atau butang **Ubah warna & material** untuk tukar material, warna dan handle; gambar kiri berubah terus. Back atau **Siap** balik ke keterangan, dan QR bawa pilihan tu ke telefon customer. Pilihan reset bila tukar design, balik ke koleksi atau 90 saat tiada orang guna. Tiada brochure PDF di TV. Remote TV tidak boleh buka Settings. Tekan lama logo MYR 3 saat (tetikus atau skrin sentuh) untuk Sambungan Google, App dan Lanjutan sahaja. Semua setting lain ikut phone dan web. Lagu latar main di TV sahaja. |
 | **Phone** | Terus buka katalog (tiada karusel). Tekan material: helaian detail besar keluar dari bawah. |
 | **Web (PC / tablet)** | Karusel sebagai pintu masuk, kemudian katalog dua lajur. Tekan material: panel detail besar di tengah. |
 
-Dalam Settings → Material (phone dan web), tekan nama material untuk buka editor besar di depan.
+Dalam Settings → Material & warna, tekan nama material untuk ubah material dan warnanya sekali.
 
-**Lagu latar (TV sahaja, bunyi sahaja):** Settings → Paparan TV → Lagu latar → **Upload lagu MP3**, kemudian Simpan. Atau letak fail bernama `lagu.mp3` dalam folder app dan hantar dengan `katalog.bat`. Lagu terus main bila app APK dibuka di TV dan ulang tanpa henti. Tiada apa keluar di skrin. Link YouTube tak boleh main senyap, jadi guna MP3.
+**Lagu latar (TV sahaja, bunyi sahaja):** Settings → Muzik → **Upload lagu baru**. Atau letak fail bernama `lagu.mp3` dalam folder app dan hantar dengan `katalog.bat`. Lagu terus main bila app APK dibuka di TV dan ulang tanpa henti. Tiada apa keluar di skrin. Link YouTube tak boleh main senyap, jadi guna MP3.
 
 ## Cara app kenal TV
 
@@ -92,11 +92,11 @@ Dalam Settings → Material (phone dan web), tekan nama material untuk buka edit
 3. **Nama TV atau TV box:** app kenal terus Android TV, Google TV, Samsung (Tizen), LG (webOS), Sony BRAVIA, Sharp AQUOS, Panasonic VIERA, Hisense VIDAA, Xiaomi Mi Box / Mi TV / TV stick, Chromecast, Fire TV, Astro Ulti Box, unifi TV, Coocaa, Skyworth, Changhong, Devant, dan TV box Android biasa (X96, H96, T95, MXQ, TX3).
 4. **Jenama TV popular** (Toshiba, TCL, Philips, Haier, Sharp, Panasonic, Hisense, Sony, Samsung, LG, Xiaomi, Realme, Acer, Polytron, Prism, Nokia, Pensonic, Akira, iSonic): dikira TV bila skrin besar melintang dan bukan tablet.
 5. **Lain-lain:** Android tanpa "Mobile" dan tanpa skrin sentuh.
-6. **Paksa sendiri (paling pasti):** Settings → Sambungan → **Jenis peranti ni** → *TV showroom*, kemudian Simpan. Disimpan dalam TV tu sahaja.
+6. **Paksa sendiri (paling pasti):** Settings → Lanjutan → **Jenis peranti** → *TV showroom*. Disimpan dalam TV tu sahaja.
 
 ## Mod paparan showroom (TV)
 
-TV guna karusel yang sama (lihat bahagian Karusel). Kalau tiada orang guna selama 15 saat, karusel bergerak sendiri. Masa berhenti dan tukar gambar diubah dalam Settings → Paparan TV → **Karusel bergerak sendiri**. Configurator yang dibiar 3 minit (bukan phone) kembali ke karusel.
+TV guna karusel yang sama (lihat bahagian Karusel). Kalau tiada orang guna selama 15 saat, karusel bergerak sendiri. Masa berhenti dan tukar gambar diubah dalam Settings → Paparan TV → **Laju karusel**. Configurator yang dibiar 3 minit (bukan phone) kembali ke karusel.
 
 Cara pasang di TV showroom:
 
@@ -105,29 +105,36 @@ Cara pasang di TV showroom:
 
 ## Settings (ikon gear, kanan atas)
 
-Settings dikongsi dengan semua staff. Nak simpan kena ada PIN pasukan.
+Settings dikongsi dengan semua staff. Perlu PIN pasukan. **Tiada butang Simpan:** setiap perubahan disimpan sendiri lebih kurang satu saat selepas berhenti menaip. Baris di atas tunjuk "Menyimpan…" atau "Sudah simpan 14:24".
 
-| Tab | Guna untuk |
+| Kumpulan | Guna untuk |
 |---|---|
-| Material | Tick material yang ada untuk Dapur / Wardrobe / TV. Ubah nama, kelebihan, spesifikasi, markah. Tambah material baru. |
-| Design | Ubah nama dan keterangan. Upload gambar dan video terus dalam kad design (PC boleh drag), pilih ★ gambar utama, padam ✕. Tambah design baru sendiri. Pilih design mana keluar di TV. |
-| Handle | Tambah, ubah atau padam handle. Upload gambar handle sebenar. |
-| Warna | Tambah atau buang warna dalam setiap palet. |
-| Item tambahan | Tambah item dan pilih kategori yang boleh pilih item tu. |
-| Syarikat | Nama, alamat, telefon syarikat untuk brochure. |
-| Sambungan | Nama dan telefon sales, URL Google, PIN (disimpan dalam telefon ni sahaja). |
+| **Gambar & design** | Kad bergambar setiap design. Tekan kad untuk ubah: gambar dan nama di atas, lokasi, tahun, tag dan material dalam **Butiran lagi**. Tekan satu gambar untuk jadikan gambar utama, laras atau padam. Tambah design dan gaya baru. |
+| **Material & warna** | Material (dengan warnanya sekali), Handle, dan Item tambahan. |
+| **Paparan TV** | Tema dan laju karusel, saiz kad, QR semua katalog. |
+| **Muzik** | Lagu latar TV, kuat bunyi. |
+| **Brochure** | Nama dan telefon sales (peranti ini sahaja), maklumat syarikat (semua staff). |
+| **Sambungan Google** | PIN pasukan, uji sambungan, QR untuk sambung peranti lain. |
+| **App & kemas kini** | Versi, semak kemas kini, gambar dalam peranti. |
+| **Lanjutan** | Bersihkan Drive (video dan lagu lama), jenis peranti, URL Google, link lawatan 360°, tetapan karusel asal. |
+
+- **Carian:** tekan ikon kanta pembesar, taip contoh `lagu`, `pin` atau nama design.
+- **Internet putus:** perubahan disimpan dalam peranti dan dihantar sendiri bila internet ada, walaupun app sudah ditutup.
+- **Dua staff serentak:** perubahan digabung. Kalau dua orang ubah tempat yang sama, app tanya guna yang mana.
+- **Padam:** app tunjuk apa yang akan dipadam dan tanya dulu.
 
 ## Gambar dan video
 
 - Butang ✎ sebelah nama design (skrin utama) terus buka kad design tu dalam Settings.
-- Dalam kad design: tekan **+ Gambar / video**, atau drag fail dari PC ke dalam kad.
-- ★ = gambar utama. Gambar atau video ★ yang keluar dalam karusel TV.
+- Dalam kad design: tekan **+ Gambar**, atau drag fail dari PC ke dalam kad.
+- **Peratus upload:** panel di bawah tunjuk peratus dan MB sebenar setiap fail. Boleh tutup Settings semasa upload berjalan. Kalau putus, tekan **Cuba lagi**; ia sambung dari bahagian yang sudah sampai. Perlu `Code.gs` 22 Dis 2026 (lihat PASANG-GOOGLE.md); dengan kod lama, app tunjuk bilangan fail sahaja.
+- Gambar bertanda **Utama** keluar dahulu dalam karusel TV. Tukar: tekan gambar → **Jadikan gambar utama**.
 - Video maksimum 35MB. Video yang dihantar melalui WhatsApp biasanya dah cukup kecil. Video main sendiri tanpa bunyi bila kad dia di tengah karusel.
-- **+ Tambah design baru**: untuk projek sebenar yang tak ada dalam senarai. Pilih "Lukisan ikut design" untuk lukisan dan material asas.
+- **+ Design baru**: untuk projek sebenar yang tak ada dalam senarai. Pilih "Lukisan ikut design" untuk lukisan dan material asas.
 
 ## Tag projek dan QR untuk customer
 
-- **Tag projek:** Settings → Design → "Tag projek", asingkan dengan koma, contoh `Siap Jan 2026, Pasir Mas, Shaker Ply`. Tag keluar atas kad TV, bawah nama design, dalam brochure dan halaman customer.
+- **Tag projek:** Settings → Gambar & design → buka design → Butiran lagi → **Tag lain**, asingkan dengan koma, contoh `Siap Jan 2026, Pasir Mas, Shaker Ply`. Tag keluar atas kad TV, bawah nama design, dalam brochure dan halaman customer.
 - **QR di TV:** penjuru kanan bawah karusel tunjuk QR design yang di tengah. Customer scan, dan terus buka halaman design tu di telefon dia.
 - **QR dalam configurator:** butang QR atas gambar. Tunjuk kat customer untuk scan, atau salin link dan hantar.
 - **QR dalam brochure:** keluar sekali di bawah.
@@ -136,7 +143,7 @@ Settings dikongsi dengan semua staff. Nak simpan kena ada PIN pasukan.
 
 ## Swatch warna sebenar
 
-Settings → Warna. Tekan petak warna untuk upload gambar swatch dari buku sampel. Warna asas dikira sendiri dari gambar tu, dan pintu dalam lukisan dibalut dengan corak gambar tu. Isi **Kod** kalau nak kod pembekal keluar dalam brochure.
+Settings → Material & warna → pilih material → tekan satu warna → **Upload gambar swatch** (dari buku sampel). Warna asas dikira sendiri dari gambar tu, dan pintu dalam lukisan dibalut dengan corak gambar tu. Isi **Kod** kalau nak kod pembekal keluar dalam brochure.
 
 ## Brochure
 
@@ -183,10 +190,10 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 
 - Dalam ruang Material, tekan **Kongsi** (phone, tablet, web). Pilih WhatsApp, atau link disalin kalau menu kongsi tiada.
 - Di TV, kod QR ada di penjuru kanan atas ruang Material. Customer imbas dengan phone.
-- Link nampak macam `…/?material=mel`. Nama dan nombor sales (dari Settings → Sales) ikut sekali, untuk butang WhatsApp.
+- Link nampak macam `…/?material=mel`. Nama dan nombor sales (dari Settings → Brochure) ikut sekali, untuk butang WhatsApp.
 - Halaman tu cuma keterangan: kelebihan, bar penilaian, lapisan, profil pintu, contoh warna dan material lain. Tiada 3D, tiada harga.
 - Dari halaman design customer (`?lihat=…`), tekan material, kemudian **Baca keterangan penuh**.
-- Teks kelebihan boleh diubah di Settings → Material. Kalau teks lama masih keluar, semak di situ.
+- Teks kelebihan boleh diubah di Settings → Material & warna. Kalau teks lama masih keluar, semak di situ.
 
 ## Fail dalam repo
 
@@ -194,6 +201,9 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 |---|---|
 | `index.html`, `styles.css`, `app.js` | Rupa dan fungsi app |
 | `data.js` | Nilai asal: gaya, design, material, warna, handle, item. Juga `CONFIG.api` (URL Google). |
+| `lib/tetapan.js` | Settings, simpan sendiri, upload, Bersihkan Drive |
+| `lib/muat.js` | Peratus muat turun (360, 3D) dan kad kemas kini app |
+| `lib/gerak.js` | Animasi ringan (sentuhan, garis, fokus) |
 | `lib/qrcode.js` | Library QR (MIT) |
 | `lib/material.js` | Tab Material: data material dan paparan lapisan |
 | `draw.js` | Lukisan kabinet yang berubah ikut material, warna dan handle |
@@ -217,7 +227,7 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Shaker Aluminium: 4 batang bingkai aluminium potong serong, siku L dengan skru di 4 bucu, jalur getah EPDM, panel tengah ACP beralur, dan engsel.
 - Dek kad besar bila sedang pilih (anak panah kiri/kanan, tetikus di atas dek). Tekan OK atau klik kad: dek turun dan mengecil supaya model 3D jadi tumpuan.
 - Fokus semua butang (menu atas, configurator, detail TV, Settings, Material) guna gaya "kanta kaca cecair": butang membesar macam di bawah kanta cembung. Saiz ikut butang: kecil lebih besar, kad besar sikit sahaja. Kodnya di hujung app.js (kelas .lz).
-- Settings di TV ringkas: Paparan TV (masa karusel, tukar gambar, lagu on/off, kuat bunyi) dan Sambungan (URL, PIN, jenis peranti). Tambah material, gambar, detail, upload lagu dan nama sales hanya dari telefon, tablet atau web.
+- Settings di TV: Sambungan Google, App dan Lanjutan sahaja (tekan lama logo). Tambah material, gambar, detail, upload lagu dan nama sales hanya dari telefon, tablet atau web.
 - Kalau tiada sentuhan/butang: 4 saat model pecah semula (explode), kemudian 6 saat (bar merah pada kad) baru gerak ke material seterusnya, dan berulang setiap 6 saat. Masa diubah di `AUTO_WAIT` dan `AUTO_EACH`.
 - Dek material kini kipas melengkung: kad potret bergambar penuh, kad tengah ada kanta kaca. Kad berjarak (tidak bertindih), lengkung landai; jarak dan lengkung dalam `place()` lib/material.js (R, TH, push), saiz kad `--cw` dalam styles.css.
 
@@ -227,8 +237,7 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Panel QR (kanan bawah) dan panel material guna gaya kaca cembung. QR dikira sejurus selepas kad berhenti, dan disimpan, supaya pusingan lebih ringan.
 
 ### Settings
-- Tab disusun: Design, Material, Warna, Handle, Item tambahan | Syarikat, Paparan TV | Sambungan.
-- Pil status di atas menunjukkan keadaan sambungan; butang "Isi PIN"/"Sambung" terus ke ruangan yang perlu diisi. Tab tidak keluar dari tetingkap Settings.
+- Susunan sekarang: lihat bahagian **Settings (ikon gear, kanan atas)** di atas.
 
 ### Laju buka (semua platform)
 - `sw.js` hidang app terus dari simpanan peranti (tidak tunggu internet). Buka kali kedua dan seterusnya: lebih kurang 0.1 saat.
@@ -254,7 +263,7 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Settings > Warna direka semula: palet sebagai tab (dengan titik warna + bilangan), grid petak warna besar, tekan satu warna untuk ubah nama/kod/warna/corak kayu/gambar swatch dalam panel bawah; padam minta pengesahan.
 - Material > Ubah: "Warna yang ada untuk material ni" — cip tekan buka/tutup setiap warna palet. Dipakai di konfigurator, TV dan 3D. Shaker Aluminium asal: tiada woodgrain.
 - 3D Material: gambar swatch yang di-upload dalam Settings > Warna dibalut terus ke permukaan model 3D (warna asas dipakai sementara gambar dimuat atau jika gagal).
-- Tab **Settings** (ikon gear) di bar kategori atas selepas Material — telefon, tablet dan web sahaja (TV tak berubah: tekan lama logo / M×3). Peranti tanpa PIN: dialog "Masuk Settings" minta PIN pasukan, disemak dengan Google (action `check`). PIN betul disimpan dalam peranti, lepas tu terus masuk tanpa PIN. Semua jalan masuk Settings (gear, sync, pensel ubah) melalui pintu PIN yang sama.
+- Tab **Settings** (ikon gear) di bar kategori atas selepas Material — telefon, tablet dan web sahaja (TV: tekan lama logo sahaja). Peranti tanpa PIN: dialog "Masuk Settings" minta PIN pasukan, disemak dengan Google (action `check`). PIN betul disimpan dalam peranti, lepas tu terus masuk tanpa PIN. Semua jalan masuk Settings (gear, sync, pensel ubah) melalui pintu PIN yang sama.
 - Gambar karusel lebih tajam: saiz gambar Drive ikut saiz kad sebenar × ketumpatan skrin (1000–2400 px, dulu tetap 1000).
 - Settings → Design → gambar → **Laras**: seret untuk pilih bahagian gambar, zum 100–250%, atau "Tunjuk penuh (tak potong)". Bingkai sama bentuk dengan kad karusel. Disimpan dalam `pos` (dikongsi dengan semua peranti) dan dipakai di karusel, TV dan konfigurator.
 - Material asal kini ada **Kaca 3G**, **Kaca 4G** dan **Kaca 5G** berasingan dalam Settings → Material (dulu satu "Kaca 3G / 4G / 5G"). Kalau staff dah buat material sendiri dengan nama sama (cth. Kaca 4G), yang asal tak ditambah supaya tiada dua.
@@ -380,3 +389,14 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
   - panel design (phone): tekan gambar = buka gambar penuh. ✕ atau Back balik ke panel;
   - Material: swipe maklumat = tukar tab Kelebihan / Lapisan / Warna;
   - kawasan tekan baris gaya, label lapisan 3D, tab Material dan butang Gambar / Lukisan dibesarkan (rupa sama).
+
+## Kemas kini 22 Dis 2026 (2): Settings baru, peratus sebenar, animasi lebih ringan
+
+- **Settings disusun semula** kepada 8 kumpulan dengan carian. Tiada fungsi dibuang; tab lama Media kini di Lanjutan → **Bersihkan Drive**, tab Peranti ini kini di Sambungan Google dan Lanjutan.
+- **Simpan sendiri** dan gabung perubahan dua staff (`lib/tetapan.js`). Perubahan yang belum sampai disimpan dalam peranti (`myr-draf`).
+- **Lagu:** lagu lama yang diupload hanya dipadam selepas lagu baru siap disimpan. "Tetapan karusel asal" tidak menyentuh lagu.
+- **Bersihkan Drive:** hanya cadang padam fail yang tidak digunakan. Fail yang gagal dimainkan atau semasa tiada internet tidak dicadang.
+- **Peratus sebenar:** upload (bait yang Google sudah terima), muat turun 360 dan 3D (nombor besar di tengah), dan kemas kini app (kad kecil di bawah; di TV, di sudut kanan). Kalau saiz tidak diketahui, app tunjuk bilangan fail. Lagu latar main sambil dimuat turun, jadi tiada peratus.
+- **Kemas kini app lebih selamat:** kalau internet putus separuh jalan, versi lama yang lengkap terus dipakai. Saiz fail ditulis oleh `.github/workflows/pages.yml` setiap kali diterbitkan.
+- **Notis lagu TV:** keluar hanya bila lagu asal memang sedang main sebagai ganti, sekali sahaja untuk setiap lagu.
+- **Animasi:** 14 animasi diringankan (guna `transform` dan `opacity` sahaja), supaya lebih lancar di TV box, tablet dan phone lama.

@@ -52,9 +52,10 @@ addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='GoBack'||e.
 
 <div class="sheet set" id="setdlg" role="dialog" aria-modal="true" aria-labelledby="sett" hidden>
  <div class="setwrap">
-  <div class="sethd"><h2 id="sett">Settings</h2><span class="setst" id="setst" role="status"></span><button class="btn ghost" data-close>Tutup</button><button class="btn dark" id="setsave">Simpan</button></div>
-  <nav class="settabs" id="settabs"></nav>
-  <div class="setbody" id="setbody"></div>
+  <div class="sethd"><button type="button" class="sib" id="setbk" aria-label="Kembali" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="sett">Settings</h2><button type="button" class="sib" id="setcr" aria-label="Cari dalam Settings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="sib" data-setx data-close aria-label="Tutup Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="scx" id="setcx" hidden><input id="setq" type="search" placeholder="Contoh: lagu" aria-label="Cari dalam Settings" autocomplete="off" enterkeyhint="search"></div>
+  <div class="sst" id="setst" role="status"></div>
+  <div class="sbd"><nav class="snv" id="settabs" aria-label="Bahagian Settings"></nav><div class="setbody" id="setbody"></div></div>
  </div>
 </div>
 
@@ -91,11 +92,14 @@ addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='GoBack'||e.
 </div>
 
 <script src="lib/qrcode.js"></script>
+<script src="lib/gerak.js"></script>
 <script src="data.js"></script>
 <script src="draw.js"></script>
 <section class="matx" id="matx" tabindex="-1" hidden aria-label="Material"></section>
+<script src="lib/muat.js"></script>
 <script src="lib/kilang.js"></script>
 <script src="app.js"></script>
+<script src="lib/tetapan.js"></script>
 <script src="lib/material.js"></script>
 <script src="lib/baru.js"></script>
 <script src="lib/review.js"></script>

@@ -1,5 +1,19 @@
 # Pasang sambungan Google (Settings bersama + gambar)
 
+> ## Dah pasang sebelum ni? Kemas kini 22 Dis 2026 (5 minit, sekali sahaja)
+>
+> Kod baru perlu untuk **peratus upload sebenar** dan untuk halang dua staff tertindih simpanan.
+>
+> 1. Buka Google Sheet **Katalog MYR** → **Extensions → Apps Script**.
+> 2. Tekan dalam kotak kod, **Ctrl+A**, **Delete**. Tampal semua isi fail `google/Code.gs` yang baru.
+> 3. Tekan ikon **Save** (disket). **Jangan tekan Run.** PIN pasukan tidak berubah.
+> 4. **Deploy → Manage deployments →** ikon pensel **→ Version: New version → Deploy**.
+> 5. Dalam app: **Settings → Sambungan Google → Uji**. Keluar "Sambungan OK, PIN betul" = siap.
+>
+> URL kekal sama, jadi peranti tak perlu disambung semula. Gambar dan settings tidak hilang. Kalau langkah ini belum dibuat, app tetap boleh simpan dan upload, cuma tunjuk bilangan fail, bukan peratus.
+>
+> Video dan lagu besar disimpan sebentar dalam folder **MYR Katalog upload sementara**. Bahagian itu dibuang sendiri selepas siap; jangan padam semasa upload.
+
 Sekali je, lebih kurang 10 minit. Guna akaun Google syarikat (contoh akaun Gmail MYR), bukan akaun peribadi staff.
 
 ## 1. Buat Google Sheet
@@ -35,21 +49,21 @@ Sekali je, lebih kurang 10 minit. Guna akaun Google syarikat (contoh akaun Gmail
 Ada dua cara:
 
 - **Untuk semua telefon sekali gus (disyorkan):** buka `data.js`, cari `const CONFIG={api:''};`, tampal URL antara tanda petik, dan push ke GitHub.
-- **Untuk satu telefon je:** dalam app, buka **Settings → Sambungan** dan tampal URL tu.
+- **Untuk satu telefon je:** dalam app, buka **Settings → Lanjutan** dan tampal URL tu.
 
 Lepas tu, setiap staff kena:
 
-1. Buka **Settings → Sambungan**.
-2. Isi **PIN pasukan**, nama sendiri dan no telefon (untuk brochure).
-3. Tekan **Uji sambungan**. Kalau keluar "Sambungan OK, PIN betul", dah siap.
+1. Buka **Settings → Sambungan Google** dan isi **PIN pasukan**.
+2. Buka **Settings → Brochure** dan isi nama sendiri dan no telefon.
+3. Balik ke **Sambungan Google**, tekan **Uji**. Kalau keluar "Sambungan OK, PIN betul", dah siap.
 
 ## Guna harian
 
 - **Upload gambar / video projek:** tekan ✎ sebelah nama design, atau butang **+** kat atas gambar. Boleh pilih banyak sekali. Gambar dikecilkan sendiri; video maksimum 35MB.
 - **Tengok gambar:** tekan ikon kamera. Gambar keluar skrin penuh, leret kiri kanan.
-- **Padam gambar:** dalam gallery, tekan 🗑 dua kali.
-- **Gambar handle:** Settings → Handle → Upload gambar.
-- Gambar juga boleh diletak terus dalam folder Google Drive **MYR Katalog Gambar**, ikut susunan `kategori/gaya/design`. Contoh: `dapur/japandi/oak-lurus-tall-unit`. Dalam app, tekan **Settings → Sambungan → Muat semula gambar**.
+- **Padam gambar:** dalam gallery, tekan 🗑, kemudian **Padam**.
+- **Gambar handle:** Settings → Material & warna → Handle → Ubah → Upload gambar handle.
+- Gambar juga boleh diletak terus dalam folder Google Drive **MYR Katalog Gambar**, ikut susunan `kategori/gaya/design`. Contoh: `dapur/japandi/oak-lurus-tall-unit`. Dalam app, tekan **Settings → App & kemas kini → Muat semula gambar**.
 - Semua perubahan Settings dan upload direkod dalam tab **log** dalam Sheet: siapa buat dan bila.
 
 ## Tukar PIN
@@ -60,21 +74,21 @@ Buka Apps Script, tukar `PIN_PASUKAN` di atas sekali, tekan Save, kemudian pilih
 
 Tampal kod baru, kemudian **Deploy → Manage deployments → Edit (pensel) → Version: New version → Deploy**. URL kekal sama.
 
-## Kemas kini Disember 2026: Settings → Media (sekali sahaja)
-Tab **Media** dalam Settings senaraikan semua video dan lagu dalam Drive, semak fail yang tak boleh main, dan padam fail rosak atau tak digunakan.
+## Kemas kini Disember 2026: Bersihkan Drive (sekali sahaja)
+**Bersihkan Drive** (Settings → Lanjutan) senaraikan semua video dan lagu dalam Drive, semak fail yang tak boleh main, dan padam fail yang tak digunakan.
 
 1. Buka Google Sheet katalog → **Extensions → Apps Script**.
 2. Ganti semua kod dengan isi fail `google/Code.gs` yang baru, kemudian tekan **Save**. Jangan ubah baris `PIN_PASUKAN`.
 3. **Deploy → Manage deployments → ✏️ (Edit) → Version: New version → Deploy.** URL kekal sama; peranti tak perlu disambung semula.
 
-Sebelum langkah ni, tab Media hanya senaraikan video dalam folder design, tanpa saiz dan tanpa lagu.
+Sebelum langkah ni, Bersihkan Drive hanya senaraikan video dalam folder design, tanpa saiz dan tanpa lagu.
 
 ### Pilihan: padam terus, bukan ke Trash
 Biasanya fail yang dipadam masuk **Trash** Google Drive dan hilang sendiri selepas 30 hari, dan masih guna ruang sampai masa tu. Untuk padam terus dan kosongkan ruang serta-merta:
 1. Dalam Apps Script, di sebelah kiri tekan **Services (+)** → pilih **Drive API** → **Add**.
 2. Ulang langkah 3 di atas (Deploy versi baru). Google mungkin minta kebenaran sekali lagi: tekan **Allow**.
 
-Tab Media akan tunjuk "ruang terus kosong" bila ini sudah aktif.
+Bersihkan Drive akan tulis "terus dibuang dari Google Drive" bila ini sudah aktif.
 
 ## Kemas kini 19 Dis 2026: lagu latar lebih stabil (sekali sahaja)
 

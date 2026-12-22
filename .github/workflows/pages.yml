@@ -32,6 +32,18 @@ jobs:
           cp -r icons lib _site/
           for d in kilang showroom; do if [ -d "$d" ]; then cp -r "$d" _site/; fi; done
           if [ -f lagu.mp3 ]; then cp lagu.mp3 _site/; fi
+      # saiz setiap fail app, supaya kad "Kemas kini app" boleh tunjuk peratus sebenar
+      - name: Tulis saiz fail app
+        run: |
+          python3 - <<'PY'
+          import os, re, json
+          p = '_site/sw.js'
+          s = open(p, encoding='utf-8').read()
+          files = re.findall(r"'([^']+)'", re.search(r'const SHELL=\[(.*?)\]', s, re.S).group(1))
+          size = {f: os.path.getsize('_site/' + ('index.html' if f == './' else f)) for f in files}
+          s = s.replace('const SAIZ=null;', 'const SAIZ=' + json.dumps(size, separators=(',', ':')) + ';')
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
