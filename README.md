@@ -346,8 +346,8 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - **Back remote**: setiap tekan = satu langkah ke belakang (detail → karusel, 360 jalan → senarai → karusel). Di karusel, Back buka dialog **"Keluar dari Katalog MYR?"** (Tidak / Keluar). Fokus mula di **Tidak**, jadi tak terkeluar tak sengaja.
 - **Home di TV**: app tutup terus (buka semula mula dari karusel). Perlu APK baru (dibina sendiri lepas push).
 - **Lagu latar**: sokong MP3, M4A, AAC, WAV, OGG, OPUS, FLAC. WMA / AMR ditolak dengan pesanan "tukar ke MP3". Kalau link Drive tak main, TV cuba link kedua, kemudian ambil fail melalui Code.gs dan simpan satu salinan dalam TV. Perlu deploy semula Code.gs sekali (lihat PASANG-GOOGLE.md).
-- **360 gaya FPS**: tahan ▲ terus jalan stesen demi stesen, tahan ◀ ▶ pusing licin, pandangan lebar paras mata, goyang langkah lebih jelas, skrin bersih semasa bergerak. Tak tekan: zoom out sikit dan pusing perlahan. Phone: tahan butang ›. Web: tahan kekunci anak panah.
-- **360 toleh kepala**: tekan ◀ / ▶ sekali = kepala menoleh (~40°); tekan lagi arah sama = badan ikut pusing (langkah + bunyi tapak); arah bertentangan = pandang depan semula.
+- **360 gaya FPS**: tahan ▲ terus jalan stesen demi stesen, tahan ◀ ▶ pusing licin, pandangan lebar paras mata, skrin bersih semasa bergerak. Tak tekan: pusing perlahan. Phone: tahan butang ›. Web: tahan kekunci anak panah.
+- **360 toleh kepala**: tekan ◀ / ▶ sekali = kepala menoleh (~40°); tekan lagi arah sama = badan ikut pusing (tiada bunyi); arah bertentangan = pandang depan semula.
 - **Nama ruang macam game**: tiada tulisan tetap semasa berjalan. Nama ruang keluar besar di atas bila sampai tempat baru, hilang sendiri lepas ~3 saat.
 
 ## Kemas kini 20 Dis 2026: tema karusel, kad besar, lokasi & tahun siap
@@ -400,3 +400,12 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - **Kemas kini app lebih selamat:** kalau internet putus separuh jalan, versi lama yang lengkap terus dipakai. Saiz fail ditulis oleh `.github/workflows/pages.yml` setiap kali diterbitkan.
 - **Notis lagu TV:** keluar hanya bila lagu asal memang sedang main sebagai ganti, sekali sahaja untuk setiap lagu.
 - **Animasi:** 14 animasi diringankan (guna `transform` dan `opacity` sahaja), supaya lebih lancar di TV box, tablet dan phone lama.
+
+## Kemas kini 22 Dis 2026 (3): 360 lebih natural, lencana Google berterusan
+
+- **Kurang fish eye:** sudut mata tetap 54° (skrin melintang) dan 60° (skrin menegak); dulu 72–86°. Ubah di `FV` dalam `lib/kilang.js`. Web: roda tetikus untuk zum.
+- **Jalan:** laju naik perlahan, tetap, kemudian brek lembut. Tahan ▲ = terus jalan tanpa berhenti di stesen. Goyang badan sikit sahaja dan ufuk kekal rata. Laju: `LAJU`.
+- **Ruang berbentuk silinder** (`geo`): pintu dan tiang kekal lurus semasa berjalan.
+- **Pusing dan seret:** mula dan berhenti lembut; lepas jari, pandangan meluncur sikit.
+- **Bunyi tapak kaki dibuang.**
+- **Lencana "Nilaikan kami di Google":** riak dan bintang bergerak berterusan, dan berehat bila tertutup skrin lain.
