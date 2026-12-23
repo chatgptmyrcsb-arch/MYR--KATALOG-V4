@@ -44,7 +44,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='22 Dis (2) · 360: jalan lebih natural, kurang fish eye, tiada bunyi. Lencana Google bergerak berterusan';
+const APPV='23 Dis · 7 tema paparan dengan preview, latar cerah/gelap, anatomi dan 3D dalam kad, karusel TV lebih lancar';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -62,10 +62,15 @@ document.documentElement.classList.add('dev-'+DEV);
 let SET=ls.get('myr-set',{});
 const API=()=>(LOCAL.api||D.CONFIG.api||new URLSearchParams(location.search).get('a')||'').trim();
 let M,WARNA,HANDLE,ADDON,COMPANY,AVAIL,POS={};
-const TVDEF={hold:6,glide:3,side:58,big:64,slide:4,allPics:1,musicOn:1,music:'lagu.mp3',vol:60,theme:'asal',card:'biasa',cardSz:100};
+const TVDEF={hold:6,glide:3,side:58,big:64,slide:4,allPics:1,musicOn:1,music:'lagu.mp3',vol:60,theme:'asal',cerah:0,card:'biasa',cardSz:100};
 let TV={...TVDEF};
+/* tema yang dipilih dengan remote disimpan dalam TV itu sahaja (tak perlu PIN). Bila staff tukar tema dari phone, pilihan TV dibuang */
+const tmKod=o=>o.theme+'|'+(+o.cerah?1:0);
+function tvEf(t){const o={...TVDEF,...(t||{})},p=DEV==='tv'&&LOCAL.tema;if(p){if(p.asas===tmKod(o)){o.theme=p.t;o.cerah=p.c}else if(SET.v){delete LOCAL.tema;ls.set('myr-local',LOCAL)}}return o}
+const cubaTema=(t,c)=>{TV={...TV,theme:t,cerah:c};if(window.MYRNK)MYRNK.refresh()};
+function simpanTema(t,c){const o={...TVDEF,...(SET.tv||{})};if(t===o.theme&&!!c===!!+o.cerah)delete LOCAL.tema;else LOCAL.tema={t,c,asas:tmKod(o)};ls.set('myr-local',LOCAL);cubaTema(t,c);toast('Tema TV ini ditukar.')}
 function apply(){
- TV={...TVDEF,...(SET.tv||{})};
+ TV=tvEf(SET.tv);
  M={...clone(DEF.M),...clone(SET.mats||{})};
  /* material asal baru (cth. Kaca 4G/5G) tak diduplikasi kalau staff dah buat material sendiri dengan nama sama */
  {const nn=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,''),own=SET.mats||{};for(const k of Object.keys(DEF.M))if(!own[k]&&Object.keys(own).some(j=>j!==k&&nn(own[j]&&own[j].n)===nn(DEF.M[k].n)))delete M[k]}
@@ -396,7 +401,7 @@ async function precache(){
    PRE.done++;await new Promise(r=>setTimeout(r,250));
   }
   /* buang gambar yang dah tiada dalam galeri (jimat storan) */
-  if(Object.keys(G).length)for(const q of await c.keys()){const m=/[?&]id=([^&]+)/.exec(q.url);if(m&&!ids.has(decodeURIComponent(m[1])))await c.delete(q)}
+  if(Object.keys(G).length)for(const q of await c.keys()){const m=/[?&]id=([^&]+)/.exec(q.url);if(m&&!ids.has(decodeURIComponent(m[1]))||DEV==='tv'&&px!==1000&&/[?&]sz=w1000\b/.test(q.url))await c.delete(q)}/* TV: buang salinan saiz lama (w1000) */
  }catch(er){}
  PRE.busy=false;if(PRE.again){PRE.again=false;precache()}
 }
@@ -519,7 +524,7 @@ window.addEventListener('popstate',ev=>{/* dah dikendali di sini: jangan biar pa
 /* Butang Back remote (APK): MainActivity tanya MYRBack dulu. true = app dah tutup sesuatu, false = boleh keluar app */
 /* Gambaran keadaan skrin: berubah bila apa-apa dibuka / ditutup. Untuk tahu sama ada keydown Back dah buat kerja */
 const bkSig=()=>{try{const q=id=>{const e=document.getElementById(id);return e&&!e.hidden?1:0},d=document.getElementById('nkdet'),vx=document.getElementById('vrx'),nr=document.getElementById('nk');
- return [d&&d.classList.contains('on')?1:0,(document.getElementById('nkp')||{}).childElementCount||0,q('matx'),q('matdlg'),q('gal'),q('setdlg'),q('brodlg'),q('qrdlg'),q('exdlg'),typeof SH!=='undefined'?SH.mode:'',window.MYRKilang&&MYRKilang.isOpen()?'v'+(vx&&vx.classList.contains('walk')?'w':''):'',nr&&nr.dataset.zone||'',window.MYRSet?MYRSet.kunci():'',(document.getElementById('rvo')||{}).className||''].join('|')}catch(er){return String(Math.random())}};
+ return [d&&d.classList.contains('on')?1:0,(document.getElementById('nkp')||{}).childElementCount||0,q('matx'),q('matdlg'),q('gal'),q('setdlg'),q('brodlg'),q('qrdlg'),q('exdlg'),typeof SH!=='undefined'?SH.mode:'',window.MYRKilang&&MYRKilang.isOpen()?'v'+(vx&&vx.classList.contains('walk')?'w':''):'',nr&&nr.dataset.zone||'',nr&&nr.dataset.langkah||'',document.getElementById('tmp')?1:0,window.MYRSet?MYRSet.kunci():'',(document.getElementById('rvo')||{}).className||''].join('|')}catch(er){return String(Math.random())}};
 let BK={t:0,s:''};
 window.MYRBackMark=()=>{BK={t:Date.now(),s:bkSig()}};
 /* TV lambat (Mi Box dll): keydown Back sampai dulu dan dah tutup sesuatu, MYRBack sampai lewat. Token sekali guna, tahan 4 saat, supaya satu tekan = satu langkah sahaja */
@@ -545,6 +550,7 @@ function exitGo(){try{if(window.MYRAndroid&&MYRAndroid.exit){MYRAndroid.exit();r
  EXOK=Date.now();const d=$('exdlg');if(d)d.hidden=true;toast('Tekan Back sekali lagi untuk keluar.',4000)}
 function backStep(){
  const ex=$('exdlg');if(ex&&!ex.hidden){exitClose();return true}
+ if(window.MYRTema&&MYRTema.batal())return true;
  if(window.MYRSet&&MYRSet.tanya())return true;
  if(window.MYRReview&&MYRReview.isOpen()){MYRReview.close();return true}
  if(window.MYRKilang&&MYRKilang.isOpen()){(MYRKilang.back||MYRKilang.close)();return true}
@@ -608,7 +614,9 @@ $('qrdlg').addEventListener('click',ev=>{if(ev.target.id==='qrdlg')closeSheets()
 /* ---------- shell: karusel (lib/baru.js) + skrin Ubah warna & material ---------- */
 const SH={mode:'nk',pushed:false,cfgT:0,lock:null,kb:false};
 function SLIDE(){const v=+TV.slide;return (v>=1.5&&v<=30?v:4)*1000}
-const cardPx=()=>DEV==='tv'?1000:Math.min(2400,Math.max(1000,Math.ceil(800*Math.min(2.5,devicePixelRatio||1)*1.15/200)*200));
+/* lebar gambar kad (piksel). Karusel dan simpanan dalam peranti guna saiz SAMA; dulu TV simpan w1000 tapi karusel minta w900, jadi gambar dimuat turun dua kali dan karusel tak pernah guna simpanan.
+   TV: ikut saiz kad sebenar di skrin (1080p: 600) */
+const cardPx=()=>DEV==='tv'?(()=>{const W=innerWidth,H=innerHeight,big=TV.card==='besar'&&TV.theme!=='h',tm=W>H&&{pentas:.52,senarai:.6,tindan:.42}[TV.theme],w=tm?W*tm:big?Math.min(W*.6,(H-16)/.5,1100)*.62:Math.min(W*.28,H/1.3,460);return Math.min(1600,Math.max(400,Math.ceil(w*(devicePixelRatio||1)/100)*100))})():Math.min(2400,Math.max(1000,Math.ceil(800*Math.min(2.5,devicePixelRatio||1)*1.15/200)*200));
 async function keepAwake(){try{if('wakeLock' in navigator&&!SH.lock){SH.lock=await navigator.wakeLock.request('screen');SH.lock.addEventListener('release',()=>{SH.lock=null})}}catch(er){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
 /* buka design dari karusel ke skrin Ubah (phone dan web) */
@@ -662,7 +670,7 @@ new MutationObserver(()=>{const s=$('pic').querySelector('.stage');if(s&&s!==stg
 {let t0=null;$('pic').addEventListener('touchstart',e=>{t0=e.touches.length===1&&!e.target.closest('button')?e.touches[0]:null},{passive:true});
  $('pic').addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],dx=t.clientX-t0.clientX,dy=t.clientY-t0.clientY;t0=null;if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy))return;
   const L=[...$('pic').querySelectorAll('.slides img')];if(L.length<2)return;const i=Math.max(0,L.findIndex(x=>x.classList.contains('on'))),n=L[(i+(dx<0?1:-1)+L.length)%L.length];L[i].classList.remove('on');n.loading='eager';n.classList.add('on')},{passive:true})}
-window.MYRApp={gal:openGal,galPop,DEV,NK,S,CATS,get M(){return M},get SET(){return SET},get TV(){return TV},get COMPANY(){return COMPANY},phEx,img,vurl,matsFor,palFor,swStyle,art,esc,pathEx,viewUrl,qrSvg,toast,open:nkOpen,
+window.MYRApp={cubaTema,simpanTema,cardPx,gal:openGal,galPop,DEV,NK,S,CATS,get M(){return M},get SET(){return SET},get TV(){return TV},get COMPANY(){return COMPANY},phEx,img,vurl,matsFor,palFor,swStyle,art,esc,pathEx,viewUrl,qrSvg,toast,open:nkOpen,
  share:(c,y,e)=>{const u=viewUrl(c,y,e);if(navigator.share){navigator.share({title:`${e.n} · ${COMPANY.nama}`,url:u}).catch(()=>{});return}const ok=()=>toast('Link disalin. Tampal dalam WhatsApp untuk hantar kepada customer.',4000);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,()=>prompt('Salin link ni:',u));else prompt('Salin link ni:',u)}};
 if(VIEW){SH.mode='view';document.body.className='mode-view';$('view').hidden=false;renderView()}
 else if(VMATK){SH.mode='view';document.body.className='mode-view';$('view').hidden=false;if(window.MYRMaterial)renderMatPage();else addEventListener('DOMContentLoaded',renderMatPage,{once:true})} /* lib/material.js dimuat selepas app.js */

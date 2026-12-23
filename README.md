@@ -111,7 +111,7 @@ Settings dikongsi dengan semua staff. Perlu PIN pasukan. **Tiada butang Simpan:*
 |---|---|
 | **Gambar & design** | Kad bergambar setiap design. Tekan kad untuk ubah: gambar dan nama di atas, lokasi, tahun, tag dan material dalam **Butiran lagi**. Tekan satu gambar untuk jadikan gambar utama, laras atau padam. Tambah design dan gaya baru. |
 | **Material & warna** | Material (dengan warnanya sekali), Handle, dan Item tambahan. |
-| **Paparan TV** | Tema dan laju karusel, saiz kad, QR semua katalog. |
+| **Paparan TV** | Tema (7 pilihan) dan latar cerah / gelap, laju karusel, QR semua katalog. |
 | **Muzik** | Lagu latar TV, kuat bunyi. |
 | **Brochure** | Nama dan telefon sales (peranti ini sahaja), maklumat syarikat (semua staff). |
 | **Sambungan Google** | PIN pasukan, uji sambungan, QR untuk sambung peranti lain. |
@@ -409,3 +409,17 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - **Pusing dan seret:** mula dan berhenti lembut; lepas jari, pandangan meluncur sikit.
 - **Bunyi tapak kaki dibuang.**
 - **Lencana "Nilaikan kami di Google":** riak dan bintang bergerak berterusan, dan berehat bila tertutup skrin lain.
+
+## Kemas kini 23 Dis 2026: tema paparan, latar cerah, anatomi dan 3D dalam kad
+
+- **7 tema paparan** (TV, tablet, web; phone kekal kad): Karusel asal, Kad rata, Pentas besar, Penuh skrin, Menu nama, Kad bertindan, Kipas. Hanya tema yang dipilih berjalan. Tablet menegak guna Kad rata.
+- **Pilih tema dari phone / tablet / web:** Settings → Paparan TV → Tema paparan. Setiap tema ada contoh kecil yang bergerak; tekan **Guna**. Terpakai untuk semua TV, tablet dan web.
+- **Pilih tema dari remote TV:** di karusel, tahan ▲ 2 saat (atau Settings → Paparan TV → Pilih tema di skrin). ▲ ▼ tukar tema dan skrin sebenar terus bertukar, ◀ ▶ gelap / cerah, OK guna, Back batal. Pilihan ini untuk TV itu sahaja dan tak perlu PIN. Bila staff tukar tema dari phone, TV ikut yang baru.
+- **Latar Gelap / Cerah** untuk semua tema, kecuali Penuh skrin.
+- **Semua dalam kad yang sama:** gambar → **Lapisan** (anatomi bernombor) → **Lihat 3D** → Back undur satu langkah. Tak lagi keluar ke skrin Material.
+  - Anatomi: ▲ ▼ atau tekan nombor untuk tengok satu lapisan.
+  - 3D: baris Lapisan, Profil pintu (Shaker HDF / Ply 7, Nyatoh 2) dan Contoh warna. OK = Rapatkan / Pecahkan. Phone dan tablet: seret untuk pusing, cubit untuk zum.
+- **Cara kad dibuka ikut tema.** Latar dan butang luar berhenti dan disorok semasa kad terbuka. Butang dalam kad sentiasa nampak.
+- **Karusel TV lebih lancar:** kad jauh tak lagi bergerak, gambar ikut saiz kad sebenar.
+- **Bug dibetulkan:** model 3D terhenti bila warna ditukar (`lib/mat3d.js`).
+- Fail baru: `lib/tema.js`, `lib/kad3d.js`.

@@ -2648,3 +2648,206 @@ html.tv .kinik{left:auto;right:24px;bottom:24px;transform:none;width:350px;point
  .upk{right:12px;left:12px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom))}
  #setdlg .sln .btn{padding:0 14px}
 }
+
+/* ===== Tema paparan (Settings → Paparan TV → Tema) ===== */
+.nk.tmx .nkdeck{perspective:none}
+.nk.tv.tmx .nkdeck{top:20.5%;bottom:19%}
+.nk.tv.tmx .nkrls{display:none}
+.nk.tmx .nkcount{display:none}
+.nk.tmx .nkc:not(.rvad){border-radius:16px}
+.nk.tmx .nkc .im{aspect-ratio:auto;height:var(--ch)}
+.nk.tmx .nkc .tx{display:none}
+.nk.tmx .nkc.rvad{height:var(--ch);min-height:0}
+.nk:is([data-tema=pentas],[data-tema=senarai]) .nkc{transition:opacity 0s .5s,visibility 0s .5s}
+.nk:is([data-tema=pentas],[data-tema=senarai]) .nkc.on{transition:opacity .5s,visibility 0s;box-shadow:none}
+.nk:is([data-tema=pentas],[data-tema=senarai]) .nkc::after{opacity:0!important}
+.nk:is([data-tema=pentas],[data-tema=senarai]) .nkc .im>img{transform:scale(1.05);transition:transform 0s .5s}
+.nk:is([data-tema=pentas],[data-tema=senarai]) .nkc.on .im>img{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.nk[data-tema=tindan] .nkc{border-radius:16px}
+.nk[data-tema=tindan] .nkc.side::after{opacity:.25}
+.nk[data-tema=roda] .nkc{transition-duration:.7s}
+.nk[data-tema=roda] .nkc .tx{display:block;padding:7px 12px 9px}
+.nk[data-tema=roda] .nkc .tx>:not(b){display:none}
+.nk[data-tema=roda] .nkc .tx b{display:block;font-size:max(12px,calc(1.25*var(--u)))}
+.nk[data-tema=roda] .nkc.rvad{height:calc(var(--ch) + 32px)}
+.nk[data-tema=roda] .nkc.side::after{opacity:.5}
+.nk.tv[data-tema=roda] .nkdeck{bottom:10%}
+.nk.tv[data-tema=roda]:not([data-zone=sty]) .nksty{opacity:0}
+.nkinf{position:absolute;z-index:40;pointer-events:none;color:var(--ink)}
+.nkinf>*{transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.nkinf.out>*{opacity:0;transform:translateY(8px)}
+.nkinf .ey{font-size:max(11px,calc(1.15*var(--u)));font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ff5a64}
+.nkinf h3{margin:6px 0 12px;font-size:max(22px,calc(3.1*var(--u)));line-height:1.08;letter-spacing:-.02em;font-weight:800}
+.nkinf p{margin:0 0 8px;font-size:max(12px,calc(1.35*var(--u)));color:var(--ink2);line-height:1.4}
+.nkinf p svg{width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:6px;color:var(--mut)}
+.nkinf p .sw{width:1.1em;height:1.1em;border-radius:4px;vertical-align:-.18em;margin-right:7px}
+.nkinf .ms small{display:block;font-size:.82em;color:var(--mut)}
+.nkinf .kk{display:flex;align-items:center;gap:14px;margin-top:14px}
+.nkinf .no{font-size:max(12px,calc(1.25*var(--u)));color:var(--mut)}
+.nk .nkinf .go{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#111;font-weight:800;font-size:max(13px,calc(1.35*var(--u)));border-radius:10px;padding:9px 16px}
+.nkinf .go kbd{font:inherit;font-size:.82em;background:#111;color:#fff;border-radius:5px;padding:1px 7px}
+.nk[data-tema=senarai] .nkinf{text-shadow:0 1px 8px #000;color:#fff}
+.nk[data-tema=senarai] .nkinf>:is(p,.kk){display:inline-block;margin:0 16px 0 0;color:#eceded}
+.nk[data-tema=senarai] .nkinf :is(.go,.ms){display:none}
+.nk[data-tema=senarai] .nkinf p svg{color:#fff}.nk[data-tema=senarai] .nkinf .no{color:#fff}
+.nk[data-tema=senarai] .nkinf h3{margin:2px 0 8px}
+.nk[data-tema=senarai] .nkc:not(.rvad) .im::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,#0000 50%);z-index:1}
+.nk[data-tema=roda] .nkinf{text-align:center}
+.nk[data-tema=roda] .nkinf>:is(p,.kk){display:inline-block;margin:0 9px}
+.nk[data-tema=roda] .nkinf :is(.go,.ms){display:none}
+.nk[data-tema=roda] .nkinf h3{margin:2px 0 6px}
+.nkrel{position:absolute;bottom:0;overflow:hidden}
+.nkrel .rl{display:flex;gap:10px;height:100%;padding:2px;box-sizing:border-box;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nk .nkrel button{flex:none;width:var(--bw);border-radius:9px;overflow:hidden;opacity:.5;background:#1d1e21;transition:opacity .3s;position:relative}
+.nkrel button.on{opacity:1!important;box-shadow:0 0 0 2px #fff}
+.nkrel img{width:100%;height:100%;object-fit:cover;display:block}
+.nkrel .adt{display:grid;place-items:center;height:100%;background:#fff;color:#f5a800;font-size:11px}
+.nkls{position:absolute;top:0;overflow:hidden}
+.nkls .rl{transition:transform .4s cubic-bezier(.2,.8,.2,1);position:relative}
+.nk .nkls button{display:block;width:100%;height:var(--lh);padding:0 16px;text-align:left;font-size:max(13px,calc(1.55*var(--u)));font-weight:600;color:#ffffff80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.nkls button.on{color:#fff!important;font-weight:800!important}
+.nkls .hl{position:absolute;left:0;right:0;top:0;height:var(--lh);border-radius:10px;background:#ffffff17;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.nkls .hl::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:2px;background:var(--red)}
+/* ===== Kad besar: gambar → anatomi → 3D, butang sentiasa dalam kad ===== */
+.nk.buka :is(.nkhd,.nkdock,.nksty,.nkkeys,.nkrl,.nkcount,.nkchips){opacity:0!important;visibility:hidden;transition:none}
+.nk.buka :is(.nkhd,.nkhb,.nkdeck) *{animation-play-state:paused!important}
+.nkp .bd{overflow:hidden}
+.nkp .bd>.fade:first-child{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.nkp .bd>.fade:first-child::-webkit-scrollbar{display:none}
+.nkp .bd>.acts,.nkp .bd>.qrb{flex:none}
+.nkp .bd>.acts{flex-wrap:wrap;padding:14px 3px 3px;margin-top:0!important}
+.nkp .acts .btn{min-width:0;max-width:100%}
+.nkp.mat .acts{position:static;background:none}
+.anat{position:absolute;inset:0;margin:auto}
+.anat img{width:100%;height:100%;display:block;object-fit:contain}
+.nk .anat .pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:800;line-height:26px;text-align:center;box-shadow:0 0 0 2px #fff;transition:transform .25s,opacity .25s}
+.nk .anat .pin::before{content:"";position:absolute;inset:-9px}
+.lhi .anat .pin{opacity:.35}.nk .lhi .anat .pin.on{opacity:1;transform:scale(1.45);z-index:1}
+.nkly li{cursor:pointer;transition:opacity .2s}
+.lhi .nkly li{opacity:.4}.lhi .nkly li.on{opacity:1}
+.nkly li.on::before,.nkly li::before{transition:background .2s}.nkly li.on::before{background:var(--red);color:#fff}
+.nkp .ph.d3{background:radial-gradient(circle at 50% 42%,#4a4c53,#1d1e22 78%);touch-action:none;cursor:grab}
+.nkp .ph.d3:active{cursor:grabbing}
+.k3s{position:absolute;inset:0;display:grid;place-items:center}
+.k3s canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.k3x{color:#eceded;text-align:center;font-size:15px;line-height:1.5}
+.k3p{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s}
+.k3p i{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#fff;color:#111;font:800 12px/24px inherit;font-style:normal;font-size:12px;font-weight:800;line-height:24px;text-align:center}
+.k3p i[hidden]{display:none}.k3p i.on{background:var(--red);color:#fff}
+.k3r{margin-top:max(12px,calc(1.5*var(--u)));padding-left:12px;box-shadow:inset 3px 0 0 #ffffff1a;transition:opacity .2s}
+.nk.tv .k3r{opacity:.55}.nk.tv .k3r.on{opacity:1;box-shadow:inset 3px 0 0 var(--red)}
+.k3r p{margin:0 0 8px;font-size:max(12px,calc(1.25*var(--u)));color:var(--mut)}.k3r p b{color:var(--ink)}
+.k3n,.k3b,.k3c{display:flex;flex-wrap:wrap;gap:8px;padding:3px}
+.nk .k3n button{width:44px;height:44px;border-radius:12px;background:var(--line);font-weight:800;font-size:15px}
+.nk .k3n button[aria-pressed=true]{background:var(--red);color:#fff}
+.nk .k3b button{width:46px;height:52px;border-radius:9px;overflow:hidden;background:#cfcac3}
+.k3b img{width:100%;height:100%;object-fit:cover;display:block}
+.nk .k3c button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.k3c i{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px #8888}
+.nk :is(.k3b button,.k3c i){transition:box-shadow .15s}
+.nk .k3b button[aria-pressed=true],.nk .k3c button[aria-pressed=true] i{box-shadow:0 0 0 2px #17181b,0 0 0 4px var(--ink)}
+.k3t{margin-top:6px;min-height:3.1em;font-size:max(13px,calc(1.3*var(--u)));line-height:1.35}.k3t b{display:block}.k3t span{color:var(--mut)}
+.nk.tv .k3n button{width:34px;height:34px;border-radius:9px;font-size:14px}.nk.tv .k3b button{width:42px;height:46px}.nk.tv .k3c button{width:32px;height:32px}.nk.tv .k3c i{width:26px;height:26px}
+.nk.tv .k3n,.nk.tv .k3b,.nk.tv .k3c{gap:7px}
+.k3k{flex:none;margin:10px 0 0;font-size:max(11px,calc(1.05*var(--u)));color:var(--mut);white-space:nowrap}
+.k3k kbd{font:inherit;font-weight:700;color:var(--ink);background:var(--line);border-radius:5px;padding:1px 6px;margin:0 3px 0 6px}.k3k kbd:first-child{margin-left:0}
+/* ===== Cerah (Settings → Paparan TV → Latar). Penuh skrin kekal gelap sebab gambar jadi latar ===== */
+.nk.lt:not(.hb){--ink:#17181b;--ink2:#3a3c42;--mut:#66686f;--line:rgba(0,0,0,.13);--redt:#c5121f;background:#f3f1ec}
+.nk.lt:not(.hb) .nkbg{opacity:.2}
+.nk.lt:not(.hb) .nkbg::after{background:radial-gradient(ellipse at 50% 40%,rgba(243,241,236,.35) 0,#f3f1ec 78%)}
+.nk.lt:not(.hb) .nkc:not(.rvad){background:#fff;box-shadow:0 0 0 1px #0000001a}
+.nk.lt:not(.hb) .nkc::after{background:#f3f1ec}
+.nk.tv.lt:not(.hb) .nkc.on,.nk.lt:not(.hb) .nkc.on:focus-visible{box-shadow:0 0 0 3px #17181b!important;outline:0!important}
+.nk.lt:not(.hb) .nkib{background:#0000000d}
+.nk.lt:not(.hb) .nkdock .cats button{color:#17181ba6}
+.nk.lt:not(.hb) .nkdock .cats button[aria-current=true]{color:#17181b}
+.nk.lt:not(.hb) .nkrl,.nk.lt:not(.hb) .nkkeys{color:#17181ba6}
+.nk.lt[data-zone=sty]:not(.hb) .nkrls,.nk.lt[data-zone=dock]:not(.hb) .nkrld,.nk.lt:not(.tv):not(.hb) .nkrld{color:#17181b}
+.nk.lt:not(.hb) .nkkeys kbd{color:#17181b;background:#0000001a}
+.nk.lt:not(.hb) .nksty button{background:#fff;color:#3a3c42;box-shadow:inset 0 0 0 1px #0000001f}
+.nk.lt:not(.hb) .nksty button[aria-pressed=true]{background:#fff;color:#111}
+.nk.lt:not(.hb) :is(.nksty,.nkdock .cats) button.kf{background:#17181b!important;color:#fff!important}
+.nk.lt:not(.hb) .nkinf .ey{color:#c5121f}
+.nk.lt:not(.hb) .nkinf .go{background:#17181b;color:#fff}.nk.lt:not(.hb) .nkinf .go kbd{background:#fff;color:#111}
+.nk.lt[data-tema=senarai] .nkinf .ey{color:#ff7a82!important}
+.nk.lt:not(.hb) .nkls button{color:#17181b99}.nk.lt:not(.hb) .nkls button.on{color:#17181b!important}
+.nk.lt:not(.hb) .nkls .hl{background:#00000012}
+.nk.lt:not(.hb) .nkrel button.on{box-shadow:0 0 0 2px #17181b}
+.nk.lt:not(.hb) .nkfb{color:#a50f1b}.nk.lt:not(.hb) .nkfb.ok{color:#14653a}
+.nk.lt:not(.hb) .nkdet .scrim{background:#dcd9d2}
+.nk.lt:not(.hb) .nkp{background:#fff}
+.nk.lt:not(.hb) .nkp .btn.p{background:#17181b;color:#fff}.nk.lt:not(.hb) .nkp .btn.g{background:#0000000d}
+.nk.lt:not(.hb) .nkp :is(.x,.nv,.pc){color:#fff}
+.nk.lt:not(.hb) .nkp .row .ic,.nk.lt:not(.hb) .nkly li::before{background:#0000000f}
+.nk.lt:not(.hb) .nkly li.on::before{background:var(--red)}
+.nk.lt:not(.hb) .nkmb{background:#00000008}.nk.lt:not(.hb) .nkbars i{background:#0000001f}.nk.lt:not(.hb) .nkbars i.f{background:#17181b}
+.nk.lt:not(.hb) .k3r{box-shadow:inset 3px 0 0 #0000001f}.nk.lt.tv:not(.hb) .k3r.on{box-shadow:inset 3px 0 0 var(--red)}
+.nk.lt:not(.hb) .k3b button[aria-pressed=true],.nk.lt:not(.hb) .k3c button[aria-pressed=true] i{box-shadow:0 0 0 2px #fff,0 0 0 4px #17181b}
+.nk.lt:not(.hb) .nkp .btn:focus,.nk.lt:not(.hb) .nkp .btn:focus-visible{outline-color:#17181b!important}
+/* lencana Google: pindah ke ruang kosong supaya tak tindih susun atur tema */
+@media(min-width:760px){
+.nk[data-tema=pentas] button.rvb.rvb,.nk[data-tema=tindan] button.rvb.rvb,.nk[data-tema=senarai] button.rvb.rvb{position:fixed;left:var(--rvx)!important;top:var(--rvy)!important;margin:0}}
+.nk:not(.tv).tmx:not([data-tema=roda]) .nkrld{visibility:hidden}
+.nk[data-tema=pentas] .nkinf h3,.nk[data-tema=tindan] .nkinf h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nk.tv[data-tema=pentas] .nkinf p~p~.ms{display:none}
+.nk .nkdeck{isolation:isolate}
+.nk.buka .nkinf{opacity:0}
+.nkp.mat>.x{left:auto;right:14px}
+.nkp.mat .bd>.fade>h2{padding-right:52px}
+.nk.ph .nkp.mat .anat{margin-left:0}
+.nk.tv .k3r{margin-top:9px}.nk.tv .k3r p{margin-bottom:4px}.nk.tv .k3n,.nk.tv .k3b,.nk.tv .k3c{padding:2px 3px}
+.nk.tv .k3t{min-height:2.7em;margin-top:3px}
+.nk.tv .nkp.mat .bd{padding:calc(2.2*var(--u)) calc(2.8*var(--u))}
+.nk.tv .nkp.mat .btn{height:44px}
+.nk.tv .nkp.mat .bd>.acts{padding-top:10px}
+/* ===== Tema: contoh kecil dan pemilih TV ===== */
+.tmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.tmk{display:grid;gap:4px;align-content:start;justify-items:start}
+.tmk small{color:var(--mut);font-size:12.5px;line-height:1.35;min-height:2.7em}
+.setbody .tmk .btn{width:100%;min-height:44px}
+.tmt{position:relative;display:block;width:160px;height:90px;border-radius:10px;overflow:hidden;background:#0d0e11;box-shadow:0 0 0 1px #ffffff24;flex:none;isolation:isolate}
+.tmk.on .tmt{box-shadow:0 0 0 2px #e11d2a}
+.lt .tmt{background:#f3f1ec}
+.tmt i{position:absolute;left:57px;top:18px;width:46px;height:56px;border-radius:5px;background:linear-gradient(#0000 64%,#1c1d21 0),var(--k);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.lt .tmt i{background:linear-gradient(#0000 64%,#fff 0),var(--k)}
+.tmt i:nth-of-type(1){--k:#c9a47b}.tmt i:nth-of-type(2){--k:#a9b8a2}.tmt i:nth-of-type(3){--k:#5b7189}.tmt i:nth-of-type(4){--k:#e6dfd0}.tmt i:nth-of-type(5){--k:#3e5247}
+.t-pentas i{left:8px;top:14px;width:88px;height:48px;background:var(--k)!important}
+.t-h i{inset:0;width:auto;height:auto;left:0;top:0;border-radius:0;background:linear-gradient(#0000 40%,#000b),var(--k)!important}
+.t-senarai i{left:58px;top:14px;width:94px;height:64px;background:var(--k)!important}
+.t-tindan i{left:80px;top:14px;width:68px;height:52px;background:var(--k)!important}
+.t-roda i{left:60px;top:44px;width:40px;height:38px;background:linear-gradient(#0000 72%,#1c1d21 0),var(--k)}
+.lt .t-roda i{background:linear-gradient(#0000 72%,#fff 0),var(--k)}
+.tmt u{position:absolute;z-index:10;text-decoration:none;height:4px;width:34px;border-radius:2px;background:#fff;box-shadow:0 9px 0 -1px #fff8,0 17px 0 -1px #fff5}
+.lt .tmt:not(.t-h) u{background:#17181b;box-shadow:0 9px 0 -1px #0007,0 17px 0 -1px #0004}
+.t-asal u,.t-rata u{display:none}
+.t-pentas u{left:104px;top:20px}.t-pentas::after{content:"";position:absolute;left:8px;bottom:8px;width:144px;height:14px;background:repeating-linear-gradient(90deg,#8a8c92 0 22px,#0000 0 26px);opacity:.6}
+.t-h u{left:12px;top:56px;width:60px}
+.t-senarai u{left:14px;top:18px;width:28px;height:3px;box-shadow:0 13px 0 #fff7,0 26px 0 #fff7,0 39px 0 #fff7,0 52px 0 #fff7;background:#fff7}
+.lt .t-senarai u{background:#0006!important;box-shadow:0 13px 0 #0006,0 26px 0 #0006,0 39px 0 #0006,0 52px 0 #0006!important}
+.tmt s{display:none}.t-senarai s{display:block;position:absolute;left:7px;top:14px;width:44px;height:11px;border-radius:3px;background:#8884;border-left:2px solid #e11d2a;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.t-tindan u{left:12px;top:26px;width:48px}
+.t-roda u{left:58px;top:12px;width:44px}
+.tmp{position:fixed;z-index:80;left:0;top:0;bottom:0;width:264px;box-sizing:border-box;padding:18px 16px 14px;display:flex;flex-direction:column;gap:10px;background:#141519;color:#fff;box-shadow:30px 0 60px -20px #000;animation:tmp .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes tmp{from{transform:translateX(-100%)}}
+.tmp h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.tmp button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.tml{margin:0;display:flex;align-items:center;gap:6px;font-size:13px;color:#b9bac0}.tml span{margin-right:auto}
+.tml button{padding:7px 14px;border-radius:9px;background:#ffffff14}.tml button[aria-pressed=true]{background:#fff;color:#111;font-weight:800}
+.tms{flex:1;min-height:0;overflow:auto;scrollbar-width:none;display:grid;gap:6px;align-content:start;padding:3px}
+.tms button{display:flex;align-items:center;gap:10px;text-align:left;padding:5px;border-radius:12px;opacity:.6}
+.tms .tmt{zoom:.56}
+.tms b{display:block;font-size:14px}.tms small{font-size:12px;color:#b9bac0}
+.tms button.on{background:#fff;color:#111;opacity:1}.tms button.on small{color:#55565c}
+.tmh{margin:0;font-size:12px;line-height:2;color:#b9bac0}.tmh kbd{font:inherit;font-weight:700;color:#fff;background:#ffffff26;border-radius:5px;padding:2px 7px;margin:0 5px 0 0}
+@media(prefers-reduced-motion:reduce){.tmt i,.tmt s,.tmp{transition:none;animation:none}}
+html.tm-on .nk{transform:translateX(264px) scale(var(--tmk));transform-origin:0 50%}
+html.tm-on,html.tm-on body{background:#141519}
+.nk.lt:not(.hb) .sw{box-shadow:inset 0 0 0 1px #0000002e}
+@media(max-width:560px){.tmg{grid-template-columns:1fr 1fr;gap:18px 10px}.tmg .tmt{zoom:.93}}
+.nk.tmx .nkc.rvad .rvface{aspect-ratio:auto;height:100%;box-sizing:border-box}
+.nk.tmx .nkc.rvad :is(h3,p,.rvgo){display:none}
+.nk .ph.d3{background:radial-gradient(circle at 50% 42%,#777a83,#2b2c31 80%)}
+.k3p i{box-shadow:0 0 0 2px #17181b}
+.nk.ph .k3b,.nk.ph .k3c{gap:5px;flex-wrap:nowrap}.nk.ph .k3b button{flex:0 1 41px;width:41px;height:48px}.nk.ph .k3c button{flex:0 1 41px;min-width:0;width:41px}
+.nk.ph .k3c{overflow-x:auto;scrollbar-width:none}.nk.ph .k3c button{flex-shrink:0}
+.nkmb .mh>span:not(.nkfb){min-width:0;flex:1}.nkmb .mh .nkfb{flex:none}.nk.ph .nkmb .mh .nkfb{padding:4px 8px;font-size:11px}
