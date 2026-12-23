@@ -44,7 +44,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let LOCAL={api:'',pin:'',sales:{n:'Faris',p:''},...ls.get('myr-local',{})};
 let JUSTLINKED=false;
 /* TV showroom: main sahaja, tiada butang ubah. Auto kesan Android tanpa skrin sentuh. */
-const APPV='23 Dis · 7 tema paparan dengan preview, latar cerah/gelap, anatomi dan 3D dalam kad, karusel TV lebih lancar';
+const APPV='23 Dis (2) · Google Review: 4 gaya buka QR yang ringan, kad ulasan bergilir gaya, QR muat penuh di TV';
 /* Kenal TV: nama yang memang TV sahaja, dan jenama TV popular di Malaysia (bila skrin besar melintang) */
 const TV_PASTI=/MYRTV|Android ?TV|Google ?TV|SMART-?TV|HbbTV|NetCast|NETTV|CrKey|Tizen|Web0S|webOS|VIDAA|BRAVIA|AQUOS|VIERA|MIBOX|Mi ?Box|MiTV|AFT[A-Z]|SHIELD Android TV|TV ?Box|Coocaa|Skyworth|Changhong|Devant|Amlogic|\bMXQ|\bX96|\bH96|\bT95|\bTX3|Astro ?(Ulti|TV|Box)|Unifi ?(TV|Plus)|Beyond ?TV/i;
 const TV_JENAMA=/Samsung|LG|Sony|Sharp|Panasonic|Toshiba|TCL|Hisense|Philips|Haier|Xiaomi|Redmi|Realme|Acer|Polytron|Prism|Nokia|Pensonic|Akira|ISONIC/i;
@@ -62,7 +62,7 @@ document.documentElement.classList.add('dev-'+DEV);
 let SET=ls.get('myr-set',{});
 const API=()=>(LOCAL.api||D.CONFIG.api||new URLSearchParams(location.search).get('a')||'').trim();
 let M,WARNA,HANDLE,ADDON,COMPANY,AVAIL,POS={};
-const TVDEF={hold:6,glide:3,side:58,big:64,slide:4,allPics:1,musicOn:1,music:'lagu.mp3',vol:60,theme:'asal',cerah:0,card:'biasa',cardSz:100};
+const TVDEF={hold:6,glide:3,side:58,big:64,slide:4,allPics:1,musicOn:1,music:'lagu.mp3',vol:60,theme:'asal',cerah:0,rv:'semua',card:'biasa',cardSz:100};
 let TV={...TVDEF};
 /* tema yang dipilih dengan remote disimpan dalam TV itu sahaja (tak perlu PIN). Bila staff tukar tema dari phone, pilihan TV dibuang */
 const tmKod=o=>o.theme+'|'+(+o.cerah?1:0);

@@ -423,3 +423,13 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - **Karusel TV lebih lancar:** kad jauh tak lagi bergerak, gambar ikut saiz kad sebenar.
 - **Bug dibetulkan:** model 3D terhenti bila warna ditukar (`lib/mat3d.js`).
 - Fail baru: `lib/tema.js`, `lib/kad3d.js`.
+
+## Kemas kini 23 Dis 2026 (2): Google Review lebih ringan, 4 gaya
+
+- **4 gaya buka kod QR:** Kad kembar, Baris MYR Furniture (latar kabur), Buka penutup, Jalur logo MYR.
+- **Bergilir (asal):** setiap kad ulasan dalam karusel guna gaya berbeza, dan lencana bawah logo bertukar gaya setiap kali ditekan.
+- **Settings → Paparan TV → Google Review:** pilih Bergilir atau satu gaya sahaja. **Cuba** buka paparan sebenar sebelum pilih. Untuk TV, tablet dan web.
+- Animasi pada kad main sekali bila kad sampai di tengah, lepas tu diam. Gelombang, habuk bintang, kaca kabur dan cahaya berlari dibuang.
+- Di TV, kad QR sekarang muat penuh (dulu atas dan bawah terpotong). Butang **Tulis ulasan di Google** hanya di phone, tablet dan web.
+- Karusel berhenti bergerak semasa kod QR terbuka.
+

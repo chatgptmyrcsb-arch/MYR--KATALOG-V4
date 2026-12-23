@@ -2851,3 +2851,8 @@ html.tm-on,html.tm-on body{background:#141519}
 .nk.ph .k3b,.nk.ph .k3c{gap:5px;flex-wrap:nowrap}.nk.ph .k3b button{flex:0 1 41px;width:41px;height:48px}.nk.ph .k3c button{flex:0 1 41px;min-width:0;width:41px}
 .nk.ph .k3c{overflow-x:auto;scrollbar-width:none}.nk.ph .k3c button{flex-shrink:0}
 .nkmb .mh>span:not(.nkfb){min-width:0;flex:1}.nkmb .mh .nkfb{flex:none}.nk.ph .nkmb .mh .nkfb{padding:4px 8px;font-size:11px}
+/* gaya Google Review */
+html.rv-penuh #nk{visibility:hidden}
+.rvset{display:grid}.rvsl{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.rvsl:first-child{border-top:0}.rvsl>span{flex:1;min-width:0}.rvsl b{display:block}.rvsl small{display:block;color:var(--mut);font-size:13px;line-height:1.4}.rvsl .btn{flex:none}
+@media(max-width:560px){.rvsl{flex-wrap:wrap}.rvsl>span{flex:1 0 100%}}
+.rvsl .btn.btn{min-height:44px;height:44px;padding:0 18px}
