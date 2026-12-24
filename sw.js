@@ -5,7 +5,7 @@ const V='myr-v1';
 const FONT='myr-font';
 /* saiz setiap fail (bait, selepas nyahmampat): GitHub isi sendiri setiap kali katalog diterbitkan. Kalau null, app tunjuk bilangan fail sahaja */
 const SAIZ=null;
-const SHELL=['./','index.html','styles.css','data.js','draw.js','app.js','lib/material.js','lib/mat3d.js','lib/tema.js','lib/kad3d.js','lib/baru.js','lib/ukir.js','lib/mtv.js','lib/logo.js','lib/musim.js','lib/review.js','lib/kilang.js','lib/qrcode.js','lib/gerak.js','lib/muat.js','lib/tetapan.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
+const SHELL=['./','index.html','styles.css','data.js','draw.js','app.js','lib/material.js','lib/mat3d.js','lib/tema.js','lib/kad3d.js','lib/baru.js','lib/ukir.js','lib/cara.js','lib/mtv.js','lib/logo.js','lib/musim.js','lib/review.js','lib/kilang.js','lib/qrcode.js','lib/gerak.js','lib/muat.js','lib/tetapan.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{
  /* cache:'reload' supaya tak ambil salinan lama dari cache browser. Kemajuan sebenar dihantar ke app (lib/muat.js).
     Kalau satu fail gagal, pemasangan dibatalkan: versi lama yang lengkap terus dipakai, tiada fail bercampur. */

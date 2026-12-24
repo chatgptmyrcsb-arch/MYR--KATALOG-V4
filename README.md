@@ -489,3 +489,11 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - **Gaya baru: K. Pasang kabinet.** Jadi 12 gaya bergilir. Kalau gaya pernah dipilih sendiri dalam Settings, tandakan K di situ.
 - **Tulisan bawah logo** lebih nipis dan kemas.
 - **Logo hari biasa** rupa baru: pintu dan laci terbuka satu-satu, kemudian jadi peti ais, dapur, sinki dan ketuhar.
+
+## Kemas kini 25 Dis 2026 (3): 15 gaya, 15 cara morph
+
+- **Setiap gaya ada cara bertukar sendiri** (`lib/cara.js`, mesti dimuat sebelum `lib/mtv.js`): blok melompat, krayon conteng, kulit dikupas, titik komik, pensel lukis semula, melambai macam bendera, kabinet 3D berpusing, pintu terbuka, neon arus elektrik, pasang kabinet, kaca berpusing, jeli kenyal, kertas lipat, logam cair dan benang songket.
+- **Setiap gaya bergerak cara sendiri** masa duduk (melompat, beralun, bergoyang, berdenyut dan lain-lain).
+- **Gaya baru: S. Kertas lipat, T. Logam cair, U. Songket.** Jadi 15 gaya bergilir. Kalau gaya pernah dipilih sendiri dalam Settings, tandakan S, T dan U di situ.
+- **Logo hari biasa** tunjuk logo MYR sebenar dulu (kabinet merah, panel putih dan garis perspektif), kemudian baru pintu dan laci terbuka.
+- Atas latar cerah, garis hitam nipis keliling logo dibuat sekali pada gambar siap, supaya tepi kekal tajam masa morph.
