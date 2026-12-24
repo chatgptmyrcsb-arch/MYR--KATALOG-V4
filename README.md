@@ -459,3 +459,8 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - **Bila kad dibuka, semua di belakang berhenti** termasuk logo. Buka Anatomi, gambar berhenti. Buka 3D, Anatomi berhenti. Tutup kad, semua sambung dari tempat berhenti.
 - **Lencana "Nilaikan kami di Google" dibuang** di semua peranti. Kad Google Review dan kod QR kekal.
 - **Bug dibetulkan:** model 3D pintu tertutup dulu nampak ke tepi, sekarang di tengah (`lib/mat3d.js`).
+
+## Kemas kini 24 Dis 2026 (2): logo tanpa kotak
+
+- Kotak hitam belakang logo di latar cerah dibuang. Logo sekarang ada garis hitam nipis sendiri di latar cerah dan tema Penuh skrin, supaya huruf putih tak tenggelam (`garis` dalam `lib/logo.js`).
+- Logo kecil sikit dan duduk tepat di tengah antara dinding kiri dan tulisan Kabinet dapur, di semua saiz skrin (`logoTengah` dalam `lib/baru.js`, saiz `#nkmyr` dalam `styles.css`).

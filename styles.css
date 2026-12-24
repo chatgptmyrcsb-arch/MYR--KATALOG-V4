@@ -2826,14 +2826,14 @@ html.rv-penuh #nk{visibility:hidden}
 
 /* ===== Logo MYR hidup ikut musim (lib/logo.js). Kanvas terapung, jadi susun atur header tak berubah ===== */
 .nklogo{position:relative}
-#nkmyr{position:absolute;left:calc(-2.5*var(--u));top:calc(-3.8*var(--u));width:calc(14.5*var(--u));aspect-ratio:190/150;pointer-events:none}
+#nkmyr{position:absolute;left:calc(-.2*var(--u));top:calc(-2.6*var(--u));width:calc(11.4*var(--u));aspect-ratio:190/150;pointer-events:none}
 #nkmyr[hidden]{display:none}
 .nk.myr .nklt{visibility:hidden}
-/* latar cerah: logo duduk atas kad gelap kecil, sebab tulisan MYR putih */
-.nk.lt:not(.hb) #nkmyr{background:#17181b;border-radius:calc(1.6*var(--u));width:calc(12.4*var(--u));left:calc(-1*var(--u));top:calc(-1.2*var(--u))}
-.nk.myr:not(.ph).tmx .nkdeck{top:22%}
-.nk.myr:not(.tv):not(.ph) .nkrld{top:calc(12.8*var(--u))}
-.nk.ph #nkmyr{width:104px;left:-19px;top:-26px}
+.nk.myr:not(.ph).tmx .nkdeck{top:20.5%}
+.nk.myr:not(.tv):not(.ph) .nkrld{left:0;width:calc(2*var(--lx,12.8vw));padding:0 24px;text-align:center;text-wrap:balance;line-height:1.5;top:calc(11.2*var(--u))}
+/* --lx = tengah antara dinding kiri dan "Kabinet dapur" (logoTengah dalam lib/baru.js) */
+.nk:not(.ph) #nkmyr{position:fixed;left:calc(var(--lx,12.8vw) - 5.7*var(--u));top:calc(.6*var(--u));pointer-events:auto}
+.nk.ph #nkmyr{width:98px;left:-14px;top:-25px}
 .nk.ph .nkttl{margin-top:15px}.nk.ph .nkttl b{line-height:1.12}
 .nkchips{top:calc(136px + env(safe-area-inset-top,0px))}
 
