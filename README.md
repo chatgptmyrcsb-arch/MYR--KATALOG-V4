@@ -433,3 +433,16 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Di TV, kad QR sekarang muat penuh (dulu atas dan bawah terpotong). Butang **Tulis ulasan di Google** hanya di phone, tablet dan web.
 - Karusel berhenti bergerak semasa kod QR terbuka.
 
+## Kemas kini 23 Dis 2026 (3): iklan ukiran dalam kad Google Review
+
+- **Gaya kelima "Iklan ukiran":** iklan 16 saat bermain dalam kad ulasan: logo MYR, ukur, 3D, QC, pasang, QC, warranty, kemudian soalan ulasan dengan bintang ukiran.
+- Dalam mod Bergilir, gaya ini kad ulasan **pertama** setiap kategori. Settings → Paparan TV → Google Review → Iklan ukiran → **Guna** kalau nak semua kad.
+- Main hanya bila kad di tengah. Berhenti bila QR, Settings atau skrin lain dibuka. Karusel tunggu iklan habis sekali sebelum bergerak.
+- Fail baru: `lib/ukir.js` dan folder `lib/img/ukir` (gambar daripada showroom dan profil pintu MYR, logo `logo.svg`). Tempoh setiap babak: senarai `B` dalam `lib/ukir.js`.
+- Huruf Libre Caslon, lesen SIL OFL dalam `lib/img/ukir/huruf-LICENSE.txt`.
+- **Bug dibetulkan:** tema Penuh skrin tunjuk nombor design lama semasa kad ulasan.
+
+## Kemas kini 23 Dis 2026 (4): TV lebih lancar
+
+- Lencana kecil "Nilaikan kami di Google" dibuang di **TV sahaja** (`badge()` dalam `lib/review.js`). Web dan tablet kekal dan terus bergerak.
+- Ruang lencana dalam tema Pentas besar, Menu nama dan Kad bertindan di TV diguna untuk gambar kecil, senarai dan maklumat.
