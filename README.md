@@ -446,3 +446,16 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 
 - Lencana kecil "Nilaikan kami di Google" dibuang di **TV sahaja** (`badge()` dalam `lib/review.js`). Web dan tablet kekal dan terus bergerak.
 - Ruang lencana dalam tema Pentas besar, Menu nama dan Kad bertindan di TV diguna untuk gambar kecil, senarai dan maklumat.
+
+## Kemas kini 24 Dis 2026: logo MYR ikut musim, kad Gambar / Anatomi / 3D
+
+- **Logo atas kiri hidup dan ikut musim** (`lib/logo.js`): 18 musim, antaranya salji, tengkujuh, banjir, puasa, Raya Puasa, Raya Haji, Raya Cina, Deepavali, Merdeka dan cuti sekolah. Logo bertukar bentuk ke ikon musim dan balik semula.
+- **7 gaya bergilir rawak:** Lukis tangan, Tekstur hidup, Kabinet 3D, Pintu buka, Neon, Kaca warna, Jeli. Blok mainan, TV rosak dan Piksel ditutup sebab berat, boleh dibuka dalam Settings.
+- **Settings → Paparan TV** (`lib/musim.js`): suis logo hidup, logo banjir dan setiap gaya, tarikh musim setiap tahun, cuti sekolah.
+- **Tarikh musim disemak sendiri:** GitHub ambil Google Calendar Malaysia setiap kali terbit dan sekali sebulan (`.github/musim.py` tulis `musim.json`), app baca sebulan sekali dan simpan dalam peranti. Kalau tak dapat, app guna jadual kiraan sendiri sampai 2045. Tarikh Google yang lari lebih 3 hari dari kiraan tidak dipakai. Tarikh yang ditukar dalam Settings sentiasa menang.
+- **Cuti sekolah tak boleh dikira:** 2027 dah ada (Kumpulan A). Tahun lain masukkan dalam Settings bila KPM keluarkan takwim.
+- **Kad besar ada 3 tab: Gambar | Anatomi | 3D** (`lib/kad3d.js` ditulis semula). Boleh tukar material terus dalam Anatomi dan 3D.
+- **Remote TV:** ◀ ▶ tukar pilihan, ▲ ▼ tukar baris, OK masuk zum. Dalam 3D: ◀ ▶ pusing, ▲ ▼ zum, OK rapat atau pecah, Back keluar.
+- **Bila kad dibuka, semua di belakang berhenti** termasuk logo. Buka Anatomi, gambar berhenti. Buka 3D, Anatomi berhenti. Tutup kad, semua sambung dari tempat berhenti.
+- **Lencana "Nilaikan kami di Google" dibuang** di semua peranti. Kad Google Review dan kod QR kekal.
+- **Bug dibetulkan:** model 3D pintu tertutup dulu nampak ke tepi, sekarang di tengah (`lib/mat3d.js`).

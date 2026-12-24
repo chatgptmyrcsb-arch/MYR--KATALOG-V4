@@ -1724,28 +1724,14 @@ body:not(.mode-nk) .nk{display:none!important}
 .nkbars div{font-size:max(12px,calc(1.15*var(--u)));color:var(--mut)}
 .nkbars b{display:flex;gap:4px;margin-top:5px}
 .nkbars i{flex:1;height:6px;border-radius:4px;background:#ffffff1a}.nkbars i.f{background:var(--ink)}
-.nkmb{margin-top:calc(1.6*var(--u));border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);padding:12px 14px}
-.nkmb .mh{display:flex;align-items:center;gap:10px}
-.nkmb .sw{width:30px;height:30px;border-radius:8px;flex:none;background-size:cover}
-.nkmb .mh b{font-size:max(14px,calc(1.4*var(--u)));display:block}.nkmb .mh small{display:block;color:var(--mut);font-size:12px}
-.nkmb .mh .nkfb{margin:0 0 0 auto;white-space:nowrap}
-.nkmb .nkbars{margin-top:10px;gap:8px 16px}
-.nkmb .pl{margin-top:10px;font-size:max(12px,calc(1.15*var(--u)))}
 .nkp.swap .bd,.nkp.swap .ph>*{opacity:0;transition:opacity .15s}
 .nkp .bd,.nkp .ph>*{transition:opacity .2s}
 .nk.tv .nkp{grid-template-columns:50% 1fr}
-.nk.tv .nkp.mat{grid-template-columns:44% 1fr}
 .nk.tv .nkp .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nkp .acts.tvf{display:flex;align-items:center;gap:14px}
 .nkp .acts.tvf .btn.p{flex:none}
 .nkp .acts.tvf .qrb{margin:0}
 .nkp .acts.tvf .qrb svg{width:56px;height:56px}
-.nkly{margin:8px 0 0;padding:0;list-style:none;counter-reset:ly;display:grid;gap:8px}
-.nkly li{counter-increment:ly;display:grid;grid-template-columns:24px 1fr;column-gap:8px;font-size:max(13px,calc(1.25*var(--u)));color:var(--ink2)}
-.nkly li::before{content:counter(ly);grid-row:span 2;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink)}
-.nkly li span{color:var(--mut);font-size:12px;line-height:1.35}
-.nkp.mat{grid-template-columns:44% 1fr}
-.nkp.mat .acts{position:sticky;bottom:calc(-3*var(--u));background:linear-gradient(transparent,#17181b 30%);padding-bottom:4px}
 .nkp .acts{margin-top:auto;padding-top:18px;display:flex;gap:10px;align-items:center}
 .nkp .btn{height:max(46px,calc(4.6*var(--u)));border-radius:999px;padding:0 calc(2*var(--u));font-weight:700;font-size:max(14px,calc(1.35*var(--u)));display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
 .nkp .btn.p{background:#fff;color:#000;flex:1}
@@ -2717,15 +2703,11 @@ html.tv .kinik{left:auto;right:24px;bottom:24px;transform:none;width:350px;point
 .nkp .bd>.acts,.nkp .bd>.qrb{flex:none}
 .nkp .bd>.acts{flex-wrap:wrap;padding:14px 3px 3px;margin-top:0!important}
 .nkp .acts .btn{min-width:0;max-width:100%}
-.nkp.mat .acts{position:static;background:none}
 .anat{position:absolute;inset:0;margin:auto}
 .anat img{width:100%;height:100%;display:block;object-fit:contain}
 .nk .anat .pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:800;line-height:26px;text-align:center;box-shadow:0 0 0 2px #fff;transition:transform .25s,opacity .25s}
 .nk .anat .pin::before{content:"";position:absolute;inset:-9px}
 .lhi .anat .pin{opacity:.35}.nk .lhi .anat .pin.on{opacity:1;transform:scale(1.45);z-index:1}
-.nkly li{cursor:pointer;transition:opacity .2s}
-.lhi .nkly li{opacity:.4}.lhi .nkly li.on{opacity:1}
-.nkly li.on::before,.nkly li::before{transition:background .2s}.nkly li.on::before{background:var(--red);color:#fff}
 .nkp .ph.d3{background:radial-gradient(circle at 50% 42%,#4a4c53,#1d1e22 78%);touch-action:none;cursor:grab}
 .nkp .ph.d3:active{cursor:grabbing}
 .k3s{position:absolute;inset:0;display:grid;place-items:center}
@@ -2734,9 +2716,7 @@ html.tv .kinik{left:auto;right:24px;bottom:24px;transform:none;width:350px;point
 .k3p{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s}
 .k3p i{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#fff;color:#111;font:800 12px/24px inherit;font-style:normal;font-size:12px;font-weight:800;line-height:24px;text-align:center}
 .k3p i[hidden]{display:none}.k3p i.on{background:var(--red);color:#fff}
-.k3r{margin-top:max(12px,calc(1.5*var(--u)));padding-left:12px;box-shadow:inset 3px 0 0 #ffffff1a;transition:opacity .2s}
 .nk.tv .k3r{opacity:.55}.nk.tv .k3r.on{opacity:1;box-shadow:inset 3px 0 0 var(--red)}
-.k3r p{margin:0 0 8px;font-size:max(12px,calc(1.25*var(--u)));color:var(--mut)}.k3r p b{color:var(--ink)}
 .k3n,.k3b,.k3c{display:flex;flex-wrap:wrap;gap:8px;padding:3px}
 .nk .k3n button{width:44px;height:44px;border-radius:12px;background:var(--line);font-weight:800;font-size:15px}
 .nk .k3n button[aria-pressed=true]{background:var(--red);color:#fff}
@@ -2746,11 +2726,8 @@ html.tv .kinik{left:auto;right:24px;bottom:24px;transform:none;width:350px;point
 .k3c i{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px #8888}
 .nk :is(.k3b button,.k3c i){transition:box-shadow .15s}
 .nk .k3b button[aria-pressed=true],.nk .k3c button[aria-pressed=true] i{box-shadow:0 0 0 2px #17181b,0 0 0 4px var(--ink)}
-.k3t{margin-top:6px;min-height:3.1em;font-size:max(13px,calc(1.3*var(--u)));line-height:1.35}.k3t b{display:block}.k3t span{color:var(--mut)}
 .nk.tv .k3n button{width:34px;height:34px;border-radius:9px;font-size:14px}.nk.tv .k3b button{width:42px;height:46px}.nk.tv .k3c button{width:32px;height:32px}.nk.tv .k3c i{width:26px;height:26px}
 .nk.tv .k3n,.nk.tv .k3b,.nk.tv .k3c{gap:7px}
-.k3k{flex:none;margin:10px 0 0;font-size:max(11px,calc(1.05*var(--u)));color:var(--mut);white-space:nowrap}
-.k3k kbd{font:inherit;font-weight:700;color:var(--ink);background:var(--line);border-radius:5px;padding:1px 6px;margin:0 3px 0 6px}.k3k kbd:first-child{margin-left:0}
 /* ===== Cerah (Settings → Paparan TV → Latar). Penuh skrin kekal gelap sebab gambar jadi latar ===== */
 .nk.lt:not(.hb){--ink:#17181b;--ink2:#3a3c42;--mut:#66686f;--line:rgba(0,0,0,.13);--redt:#c5121f;background:#f3f1ec}
 .nk.lt:not(.hb) .nkbg{opacity:.2}
@@ -2784,22 +2761,13 @@ html.tv .kinik{left:auto;right:24px;bottom:24px;transform:none;width:350px;point
 .nk.lt:not(.hb) .k3r{box-shadow:inset 3px 0 0 #0000001f}.nk.lt.tv:not(.hb) .k3r.on{box-shadow:inset 3px 0 0 var(--red)}
 .nk.lt:not(.hb) .k3b button[aria-pressed=true],.nk.lt:not(.hb) .k3c button[aria-pressed=true] i{box-shadow:0 0 0 2px #fff,0 0 0 4px #17181b}
 .nk.lt:not(.hb) .nkp .btn:focus,.nk.lt:not(.hb) .nkp .btn:focus-visible{outline-color:#17181b!important}
-/* lencana Google: pindah ke ruang kosong supaya tak tindih susun atur tema */
-@media(min-width:760px){
-.nk[data-tema=pentas] button.rvb.rvb,.nk[data-tema=tindan] button.rvb.rvb,.nk[data-tema=senarai] button.rvb.rvb{position:fixed;left:var(--rvx)!important;top:var(--rvy)!important;margin:0}}
 .nk:not(.tv).tmx:not([data-tema=roda]) .nkrld{visibility:hidden}
 .nk[data-tema=pentas] .nkinf h3,.nk[data-tema=tindan] .nkinf h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nk.tv[data-tema=pentas] .nkinf p~p~.ms{display:none}
 .nk .nkdeck{isolation:isolate}
 .nk.buka .nkinf{opacity:0}
-.nkp.mat>.x{left:auto;right:14px}
-.nkp.mat .bd>.fade>h2{padding-right:52px}
-.nk.ph .nkp.mat .anat{margin-left:0}
 .nk.tv .k3r{margin-top:9px}.nk.tv .k3r p{margin-bottom:4px}.nk.tv .k3n,.nk.tv .k3b,.nk.tv .k3c{padding:2px 3px}
 .nk.tv .k3t{min-height:2.7em;margin-top:3px}
-.nk.tv .nkp.mat .bd{padding:calc(2.2*var(--u)) calc(2.8*var(--u))}
-.nk.tv .nkp.mat .btn{height:44px}
-.nk.tv .nkp.mat .bd>.acts{padding-top:10px}
 /* ===== Tema: contoh kecil dan pemilih TV ===== */
 .tmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
 .tmk{display:grid;gap:4px;align-content:start;justify-items:start}
@@ -2850,9 +2818,110 @@ html.tm-on,html.tm-on body{background:#141519}
 .k3p i{box-shadow:0 0 0 2px #17181b}
 .nk.ph .k3b,.nk.ph .k3c{gap:5px;flex-wrap:nowrap}.nk.ph .k3b button{flex:0 1 41px;width:41px;height:48px}.nk.ph .k3c button{flex:0 1 41px;min-width:0;width:41px}
 .nk.ph .k3c{overflow-x:auto;scrollbar-width:none}.nk.ph .k3c button{flex-shrink:0}
-.nkmb .mh>span:not(.nkfb){min-width:0;flex:1}.nkmb .mh .nkfb{flex:none}.nk.ph .nkmb .mh .nkfb{padding:4px 8px;font-size:11px}
 /* gaya Google Review */
 html.rv-penuh #nk{visibility:hidden}
 .rvset{display:grid}.rvsl{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.rvsl:first-child{border-top:0}.rvsl>span{flex:1;min-width:0}.rvsl b{display:block}.rvsl small{display:block;color:var(--mut);font-size:13px;line-height:1.4}.rvsl .btn{flex:none}
 @media(max-width:560px){.rvsl{flex-wrap:wrap}.rvsl>span{flex:1 0 100%}}
 .rvsl .btn.btn{min-height:44px;height:44px;padding:0 18px}
+
+/* ===== Logo MYR hidup ikut musim (lib/logo.js). Kanvas terapung, jadi susun atur header tak berubah ===== */
+.nklogo{position:relative}
+#nkmyr{position:absolute;left:calc(-2.5*var(--u));top:calc(-3.8*var(--u));width:calc(14.5*var(--u));aspect-ratio:190/150;pointer-events:none}
+#nkmyr[hidden]{display:none}
+.nk.myr .nklt{visibility:hidden}
+/* latar cerah: logo duduk atas kad gelap kecil, sebab tulisan MYR putih */
+.nk.lt:not(.hb) #nkmyr{background:#17181b;border-radius:calc(1.6*var(--u));width:calc(12.4*var(--u));left:calc(-1*var(--u));top:calc(-1.2*var(--u))}
+.nk.myr:not(.ph).tmx .nkdeck{top:22%}
+.nk.myr:not(.tv):not(.ph) .nkrld{top:calc(12.8*var(--u))}
+.nk.ph #nkmyr{width:104px;left:-19px;top:-26px}
+.nk.ph .nkttl{margin-top:15px}.nk.ph .nkttl b{line-height:1.12}
+.nkchips{top:calc(136px + env(safe-area-inset-top,0px))}
+
+/* ===== Kad besar: tab Gambar | Anatomi | 3D (lib/kad3d.js). --k = 1px pada TV 960x540, membesar ikut skrin ===== */
+.nkp.kad{--k:max(1px,calc(var(--u)/12.5));--tm:#26272c;--tp:#4a4c54;grid-template-columns:47% 1fr;outline:0}
+.nk.tv .nkp.kad{--k:calc(var(--u)/9.6);grid-template-columns:45% 1fr}
+.nk.ph .nkp.kad{--k:1px;grid-template-columns:1fr;grid-template-rows:43% 1fr}
+@media (orientation:portrait) and (min-width:600px){.nk:not(.ph) .nkp.kad{grid-template-columns:1fr;grid-template-rows:46% 1fr}}
+.nk.lt:not(.hb) .nkp.kad{--tm:#0000000f;--tp:#0000002b}
+.kad .klp{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+.kad .ph[data-t=g] .kg,.kad .ph[data-t=a] .ka,.kad .ph[data-t='3'] .k3{opacity:1;visibility:visible}
+.kad .klp.ka{background:#f1eee9;overflow:hidden}
+.kad .klp.k3{background:radial-gradient(circle at 50% 42%,#5a5c64,#25262b 78%);touch-action:none;cursor:grab}.kad .klp.k3:active{cursor:grabbing}
+.kad .anat{transition:transform .28s cubic-bezier(.2,.8,.2,1)}.kad .anat .mxsw{position:absolute;inset:0}
+.nk.ph .kad .anat .pin{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:11px;line-height:20px}
+.nkp.kad .bd{padding:calc(18*var(--k)) calc(24*var(--k)) calc(14*var(--k));overflow:hidden}
+.kad .kbd{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.kad .krs{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:calc(9*var(--k));overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;padding-left:calc(14*var(--k));margin-left:calc(-14*var(--k))}
+.kad .krs::-webkit-scrollbar,.kad .kbd::-webkit-scrollbar{display:none}
+.kad .kr{flex:none;min-width:0;position:relative}
+.nk.tv .kad .kr{opacity:.8;transition:opacity .15s}.nk.tv .kad .kr.on{opacity:1}
+.nk.tv .kad .kr.on::before{content:'';position:absolute;left:calc(-13*var(--k));top:0;bottom:0;width:calc(3*var(--k));border-radius:2px;background:var(--red)}
+.nk.tv .kad .kbd{overflow:visible}
+.ktb{display:grid;gap:4px;background:var(--tm);border-radius:calc(13*var(--k));padding:4px}
+.nk .ktb button{min-height:calc(38*var(--k));border-radius:calc(10*var(--k));font-weight:700;font-size:calc(15*var(--k));color:var(--ink2)}
+.nk .ktb button[aria-selected=true]{background:var(--tp);color:var(--ink)}
+.nk.tv .kad .kr.on .ktb button[aria-selected=true],.nk:not(.tv) .ktb button[aria-selected=true]{background:#fff;color:#111;box-shadow:0 1px 3px #0003}
+.nk:not(.tv) .kad .kr[data-r=tab]{margin-right:56px}
+.nk:not(.tv) .ktb button{min-height:max(44px,calc(40*var(--k)))}
+.nkp.kad>.x{left:auto;right:calc(22*var(--k));top:calc(18*var(--k) + 4px);background:var(--tm)}
+.nk.lt:not(.hb) .nkp.kad>.x{color:var(--ink)}
+.nk.ph .nkp.kad>.x{right:14px;top:calc(43% + 18px)}
+@media (orientation:portrait) and (min-width:600px){.nk:not(.ph) .nkp.kad>.x{top:calc(46% + 22px)}}
+.khd{flex:none;display:flex;gap:calc(14*var(--k));align-items:flex-start;margin:calc(12*var(--k)) 0 calc(9*var(--k))}
+.khd>div{flex:1;min-width:0}
+.kad .khd h2{margin:0;font-size:calc(25*var(--k));letter-spacing:-.025em;line-height:1.1}
+.khd p{margin:calc(4*var(--k)) 0 0;font-size:calc(13*var(--k));color:var(--mut);line-height:1.4}
+.kad em{font-style:normal;font-weight:700;color:#ffb3b8}.kad em.ok{color:#8fd6a8}
+.nk.lt:not(.hb) .kad em{color:#b3131f}.nk.lt:not(.hb) .kad em.ok{color:#17693a}
+.kqr{margin:0;flex:none;text-align:center;font-size:calc(11.5*var(--k));color:var(--ink2);line-height:1.2}
+.kqr svg{display:block;width:calc(62*var(--k));height:calc(62*var(--k));margin:0 auto calc(4*var(--k));background:#fff;padding:4px;border-radius:calc(7*var(--k))}
+.kad .kkt{font-size:calc(13.5*var(--k));color:var(--ink2)}
+.nk.tv .kad .kkt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.klb{display:flex;gap:6px;margin:0 0 calc(5*var(--k));font-size:calc(12.5*var(--k));line-height:1.3;color:var(--mut)}.klb b{color:var(--ink);font-weight:600}.klb i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.klb span{margin-left:auto;flex:none}
+.kch{display:flex;gap:calc(7*var(--k));overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px;position:relative}.kch::-webkit-scrollbar{display:none}
+.nk .kch button{flex:none;display:flex;align-items:center;gap:calc(8*var(--k));min-height:calc(42*var(--k));padding:calc(4*var(--k)) calc(12*var(--k)) calc(4*var(--k)) calc(4*var(--k));border-radius:calc(11*var(--k));background:var(--tm);font-size:calc(14*var(--k));font-weight:600;white-space:nowrap}
+.kch img{width:calc(34*var(--k));height:calc(34*var(--k));border-radius:calc(8*var(--k));object-fit:cover;display:block}
+.nk .kch button[aria-pressed=true]{background:var(--tp)}
+.nk.tv .kad .kr.on .kch button[aria-pressed=true],.nk:not(.tv) .kch button[aria-pressed=true]{background:#fff;color:#111}
+.nk.lt:not(.hb) .kad .kr.on .kch button[aria-pressed=true],.nk.lt:not(.hb):not(.tv) .kch button[aria-pressed=true]{background:#17181b;color:#fff}
+.kad .k3n,.kad .k3b,.kad .k3c{gap:calc(7*var(--k));padding:3px;margin:-3px}
+.nk .kad .k3n button{width:calc(34*var(--k));height:calc(34*var(--k));border-radius:calc(9*var(--k));font-size:calc(14*var(--k));background:var(--tm)}
+.nk .kad .k3n button[aria-pressed=true]{background:var(--red);color:#fff}
+.nk .kad .k3b button{width:calc(38*var(--k));height:calc(42*var(--k));flex:none}
+.nk .kad .k3c{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px;margin:-4px}.kad .k3c::-webkit-scrollbar{display:none}
+.nk .kad .k3c button{width:calc(30*var(--k));height:calc(30*var(--k));flex:none}.nk .kad .k3c i{width:calc(26*var(--k));height:calc(26*var(--k))}
+.nk:not(.tv) .kad .k3n button,.nk:not(.tv) .kad .k3c button{width:44px;height:44px}.nk:not(.tv) .kad .k3c i{width:34px;height:34px}.nk:not(.tv) .kad .k3b button{width:46px;height:52px}
+.nk.ph .kad .k3b{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.klt{margin:calc(5*var(--k)) 0 0;font-size:calc(13*var(--k));line-height:1.35;min-height:1.35em;color:var(--mut)}
+.nk.tv .klt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kad .nkbars{flex:none;margin:calc(2*var(--k)) 0 0;gap:calc(9*var(--k)) calc(22*var(--k))}
+.kad .nkbars div{font-size:calc(12.5*var(--k));color:var(--ink2);line-height:1.3}.kad .nkbars b{margin-top:calc(5*var(--k))}.kad .nkbars i{height:calc(6*var(--k));background:#ffffff26}.kad .nkbars i.f{background:var(--ink)}
+.kad .pl{flex:none;margin:calc(4*var(--k)) 0 0;font-size:calc(14*var(--k));line-height:1.35;gap:calc(6*var(--k))}
+.kmt{flex:none}.kad .kmt h3{margin:0;font-size:calc(18*var(--k));letter-spacing:-.02em;line-height:1.15}.kmt .kmc{margin:calc(3*var(--k)) 0 calc(9*var(--k));font-size:calc(13*var(--k));color:var(--mut)}.kmt .pl{margin-top:calc(10*var(--k))}
+.kkh{flex:none;display:flex;gap:calc(10*var(--k));margin:calc(8*var(--k)) 0 0;font-size:calc(11.5*var(--k));color:var(--mut);white-space:nowrap}
+.kkh kbd,.kzh kbd{font:inherit;font-weight:700;color:var(--ink);background:var(--line);border-radius:calc(5*var(--k));padding:1px calc(6*var(--k));margin-right:calc(5*var(--k))}
+.nkp.kad .acts{flex:none;margin:0!important;padding:14px 3px 3px;display:flex;flex-wrap:wrap}
+.nk .nkp.kad .acts .btn{flex:0 0 auto}.nk .nkp.kad .acts .btn.p{flex:1 1 auto}
+.nk.ph .nkp.kad .bd{padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px))}
+.nk.ph .kad .krs{gap:14px}
+.nk.tv .khd{margin:calc(9*var(--k)) 0 calc(7*var(--k))}.nk.tv .kqr svg{width:calc(54*var(--k));height:calc(54*var(--k))}.nk.tv .kad .krs{gap:calc(8*var(--k))}.nk.tv .ktb button{min-height:calc(35*var(--k))}.nk.tv .nkp.kad .bd{padding-top:calc(15*var(--k));padding-bottom:calc(12*var(--k))}
+.nk.tv .kch button{min-height:calc(40*var(--k))}.nk.tv .kad .pl{gap:calc(4*var(--k))}
+/* TV: OK = besarkan. Kiri jadi penuh, kad pilihan disorok, petunjuk di bawah */
+.nkp.kad.kzm{grid-template-columns:1fr 0!important}.kad.kzm .bd{visibility:hidden}.kad.kzm .ph{height:calc(100% - 52*var(--k))}
+.kzh{position:absolute;left:0;right:0;bottom:0;height:calc(52*var(--k));display:flex;align-items:center;justify-content:center;gap:calc(16*var(--k));font-size:calc(13.5*var(--k));color:var(--ink2);white-space:nowrap}.kzh[hidden]{display:none}.kzh b{color:var(--ink);font-size:calc(15*var(--k))}
+.kad.kzm .anat .pin{transform:scale(.45)}.kad.kzm.lhi .anat .pin.on{transform:scale(.65)}
+@media (prefers-reduced-motion:reduce){.kad .klp,.kad .anat{transition:none}}
+
+/* Settings: gaya logo dan tarikh musim (lib/musim.js) */
+.lgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.lgk{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.lgk canvas{width:84px;height:66px;border-radius:9px;background:#101114;opacity:.45;transition:opacity .15s}.lgk.on canvas{opacity:1}
+.lgk b{display:block;font-size:14px}.lgk small{display:block;color:var(--mut);font-size:12px;line-height:1.3}
+.lgt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.lgs{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin:0 0 10px}
+@media(max-width:560px){.lgg{grid-template-columns:1fr}.lgs{grid-template-columns:1fr 1fr}.lgs .btn{grid-column:1/-1}}
+/* nombor lapisan 3D ikut saiz TV (1920x1080 dulu nampak kecil) */
+.nk.tv .kad .k3p i{width:calc(24*var(--k));height:calc(24*var(--k));line-height:calc(24*var(--k));font-size:calc(12.5*var(--k))}
+/* laptop: jarak antara 360 View dan ikon muat turun */
+@media (min-width:1200px) and (max-width:1439px){.nk:not(.tv):not(.ph) .cats{translate:-22px 0}}
+.nk.tv .kad:not(.kzm) .anat .pin{width:calc(24*var(--k));height:calc(24*var(--k));margin:calc(-12*var(--k)) 0 0 calc(-12*var(--k));line-height:calc(24*var(--k));font-size:calc(12.5*var(--k))}

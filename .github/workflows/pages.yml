@@ -5,6 +5,9 @@ on:
     paths-ignore:
       - 'android/**'
       - '.github/workflows/build-apk.yml'
+  # sekali sebulan: semak semula tarikh perayaan untuk logo ikut musim. App tidak dimuat turun semula sebab versi sama
+  schedule:
+    - cron: '17 19 1 * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +35,9 @@ jobs:
           cp -r icons lib _site/
           for d in kilang showroom; do if [ -d "$d" ]; then cp -r "$d" _site/; fi; done
           if [ -f lagu.mp3 ]; then cp lagu.mp3 _site/; fi
+      - name: Tarikh musim dari Google Calendar Malaysia
+        run: python3 .github/musim.py _site/musim.json
+        continue-on-error: true
       # saiz setiap fail app, supaya kad "Kemas kini app" boleh tunjuk peratus sebenar
       - name: Tulis saiz fail app
         run: |

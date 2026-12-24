@@ -5,7 +5,7 @@ const V='myr-v1';
 const FONT='myr-font';
 /* saiz setiap fail (bait, selepas nyahmampat): GitHub isi sendiri setiap kali katalog diterbitkan. Kalau null, app tunjuk bilangan fail sahaja */
 const SAIZ=null;
-const SHELL=['./','index.html','styles.css','data.js','draw.js','app.js','lib/material.js','lib/mat3d.js','lib/tema.js','lib/kad3d.js','lib/baru.js','lib/ukir.js','lib/review.js','lib/kilang.js','lib/qrcode.js','lib/gerak.js','lib/muat.js','lib/tetapan.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
+const SHELL=['./','index.html','styles.css','data.js','draw.js','app.js','lib/material.js','lib/mat3d.js','lib/tema.js','lib/kad3d.js','lib/baru.js','lib/ukir.js','lib/logo.js','lib/musim.js','lib/review.js','lib/kilang.js','lib/qrcode.js','lib/gerak.js','lib/muat.js','lib/tetapan.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{
  /* cache:'reload' supaya tak ambil salinan lama dari cache browser. Kemajuan sebenar dihantar ke app (lib/muat.js).
     Kalau satu fail gagal, pemasangan dibatalkan: versi lama yang lengkap terus dipakai, tiada fail bercampur. */
@@ -32,7 +32,7 @@ const put=(name,r,res)=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clo
 self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET')return;
  const u=new URL(r.url);
- if(u.pathname.endsWith('/version.txt')||u.pathname.endsWith('/sw.js'))return;
+ if(u.pathname.endsWith('/version.txt')||u.pathname.endsWith('/musim.json')||u.pathname.endsWith('/sw.js'))return;
  /* lagu / video besar (cth lagu.mp3 70 MB): jangan lalu simpanan app. Browser main terus sambil muat turun
     (boleh main dalam beberapa saat), dan cache biasa browser simpan fail tu supaya tak download semula setiap kali */
  if(r.headers.has('range')||/\.(mp3|m4a|aac|ogg|wav|mp4|webm)$/i.test(u.pathname))return;
