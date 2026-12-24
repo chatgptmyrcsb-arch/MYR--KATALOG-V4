@@ -464,3 +464,13 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 
 - Kotak hitam belakang logo di latar cerah dibuang. Logo sekarang ada garis hitam nipis sendiri di latar cerah dan tema Penuh skrin, supaya huruf putih tak tenggelam (`garis` dalam `lib/logo.js`).
 - Logo kecil sikit dan duduk tepat di tengah antara dinding kiri dan tulisan Kabinet dapur, di semua saiz skrin (`logoTengah` dalam `lib/baru.js`, saiz `#nkmyr` dalam `styles.css`).
+
+## Kemas kini 24 Dis 2026 (3): 11 gaya logo dan tulisan ikut musim
+
+- **11 gaya bergilir rawak:** Blok jatuh, Krayon, Tukar kulit, Komik, Lukis tangan, Tekstur hidup, Kabinet 3D, Pintu buka, Neon, Kaca warna, Jeli. Sembilan gaya lain tertutup, boleh dibuka dalam Settings → Paparan TV. Pilihan gaya yang disimpan sebelum versi ini tidak dipakai lagi.
+- **Tulisan kecil bawah logo** ikut musim (`UCAP` dalam `lib/mtv.js`).
+- **Setiap musim diselang dengan logo hari biasa** yang bawa 4 ayat MYR ikut turutan (`BIJAK` dalam `lib/mtv.js`). Kalau tiada musim, logo hari biasa sahaja yang jalan.
+- **Hari baru:** Hari Malaysia, Agong, Sultan Kelantan, Nuzul Al-Quran, Maal Hijrah, Israk Mikraj, Hari Pekerja, Guru, Polis, Jururawat, Wanita, Ibu dan Bapa.
+- **Logo banjir** keluar hanya bila dibuka dalam Settings.
+- **Tarikh dibetulkan** (`CUACA` dan `SEK` dalam `lib/logo.js`): Pesta Wau 16 hingga 31 Mei, hujan 27 Okt hingga 31 Jan, panas Mac hingga Mei, durian 20 Jun hingga 31 Ogos, cuti akhir tahun 2026 bermula 4 Dis.
+- Israk Mikraj, Nuzul Al-Quran dan Maal Hijrah ikut tarikh mula puasa dan Raya Haji, jadi berubah sekali bila Google atau Settings betulkan tarikh itu.
