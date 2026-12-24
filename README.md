@@ -474,3 +474,10 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - **Logo banjir** keluar hanya bila dibuka dalam Settings.
 - **Tarikh dibetulkan** (`CUACA` dan `SEK` dalam `lib/logo.js`): Pesta Wau 16 hingga 31 Mei, hujan 27 Okt hingga 31 Jan, panas Mac hingga Mei, durian 20 Jun hingga 31 Ogos, cuti akhir tahun 2026 bermula 4 Dis.
 - Israk Mikraj, Nuzul Al-Quran dan Maal Hijrah ikut tarikh mula puasa dan Raya Haji, jadi berubah sekali bila Google atau Settings betulkan tarikh itu.
+
+## Kemas kini 25 Dis 2026: logo cair terus
+
+- Logo dilukis masuk sekali sahaja bila app dibuka. Lepas tu bersambung tanpa putus: kabinet MYR dalam suasana musim, cair jadi benda musim, terus cair jadi logo biasa, kemudian musim seterusnya. Bentuk, warna, bahan, tulisan dan hiasan luar bertukar serentak (`class Logo` dalam `lib/logo.js`).
+- Bila gaya bertukar, dua gaya larut pada bentuk yang sama, jadi tiada potong.
+- Neon berkelip menyala hanya masa mula, bukan setiap giliran.
+- **Bug dibetulkan:** logo dalam app dulu tersangkut pada gaya Lukis tangan sahaja selagi pilihan gaya dalam Settings tak pernah diubah (24 Dis 2 dan 3). Sekarang semua gaya yang dibuka bergilir.
