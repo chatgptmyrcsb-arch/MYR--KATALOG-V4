@@ -481,3 +481,11 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - Bila gaya bertukar, dua gaya larut pada bentuk yang sama, jadi tiada potong.
 - Neon berkelip menyala hanya masa mula, bukan setiap giliran.
 - **Bug dibetulkan:** logo dalam app dulu tersangkut pada gaya Lukis tangan sahaja selagi pilihan gaya dalam Settings tak pernah diubah (24 Dis 2 dan 3). Sekarang semua gaya yang dibuka bergilir.
+
+## Kemas kini 25 Dis 2026 (2): morph logo dibuat semula
+
+- **Morph ikut mokap pusingan 2:** empat kabinet kekal pejal, melentur dan bertindih sekejap, terus jadi benda musim dalam 1 saat. Hiasan luar keluar dulu supaya latar bersih masa bertukar.
+- **Lebih licin dan tajam:** dulu 12 gambar sesaat. Sekarang sekurang-kurangnya 30 kalau peranti mampu, dan sampai 60 kalau kuat. Kalau TV berat, app turunkan ketajaman logo sendiri.
+- **Gaya baru: K. Pasang kabinet.** Jadi 12 gaya bergilir. Kalau gaya pernah dipilih sendiri dalam Settings, tandakan K di situ.
+- **Tulisan bawah logo** lebih nipis dan kemas.
+- **Logo hari biasa** rupa baru: pintu dan laci terbuka satu-satu, kemudian jadi peti ais, dapur, sinki dan ketuhar.
