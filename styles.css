@@ -2928,3 +2928,10 @@ html.rv-penuh #nk{visibility:hidden}
 /* laptop: jarak antara 360 View dan ikon muat turun */
 @media (min-width:1200px) and (max-width:1439px){.nk:not(.tv):not(.ph) .cats{translate:-22px 0}}
 .nk.tv .kad:not(.kzm) .anat .pin{width:calc(24*var(--k));height:calc(24*var(--k));margin:calc(-12*var(--k)) 0 0 calc(-12*var(--k));line-height:calc(24*var(--k));font-size:calc(12.5*var(--k))}
+
+/* TV: kad bertukar dalam 0.3 saat supaya remote terus rasa laju */
+.nk.tv .nkc,.nk.tv[data-tema=roda] .nkc{transition-duration:.3s}
+.nk.tv:is([data-tema=pentas],[data-tema=senarai]) .nkc{transition:opacity 0s .3s,visibility 0s .3s}
+.nk.tv:is([data-tema=pentas],[data-tema=senarai]) .nkc.on{transition:opacity .3s,visibility 0s}
+.nk.tv:is([data-tema=pentas],[data-tema=senarai]) .nkc .im>img{transition:transform 0s .3s}
+.nk.tv:is([data-tema=pentas],[data-tema=senarai]) .nkc.on .im>img{transition:transform .3s cubic-bezier(.2,.8,.2,1)}

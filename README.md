@@ -497,3 +497,10 @@ Kandungan material (lapisan, kelebihan, markah) ada di atas `lib/material.js` (`
 - **Gaya baru: S. Kertas lipat, T. Logam cair, U. Songket.** Jadi 15 gaya bergilir. Kalau gaya pernah dipilih sendiri dalam Settings, tandakan S, T dan U di situ.
 - **Logo hari biasa** tunjuk logo MYR sebenar dulu (kabinet merah, panel putih dan garis perspektif), kemudian baru pintu dan laci terbuka.
 - Atas latar cerah, garis hitam nipis keliling logo dibuat sekali pada gambar siap, supaya tepi kekal tajam masa morph.
+
+## Kemas kini 30 Dis 2026: TV lebih lancar
+
+- **Logo dilukis dalam pekerja sendiri (Web Worker) di TV** (`lib/logo-kerja.js`, dipanggil dari `mulaKerja` dalam `lib/baru.js`). Dulu logo dan kad berkongsi satu pekerja, jadi kad tersekat setiap kali logo dilukis. Rupa logo sama, sebab fail lukisan yang sama dipakai.
+- **TV lama yang tak sokong, atau pekerja gagal:** app guna cara lama secara automatik.
+- **Kad TV bertukar dalam 0.3 saat** (dulu 0.55 hingga 0.7 saat). Ubah di hujung `styles.css`.
+- Phone, tablet dan PC tak berubah.
